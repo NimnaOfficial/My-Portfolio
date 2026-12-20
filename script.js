@@ -223,13 +223,46 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================
-  // // 3. SCROLL PROGRESS, STICKY NAVBAR & ACTIVE SCROLLSPY
+  // // 3. SCROLL PROGRESS, STICKY NAVBAR, SLIDING SPY & TIMELINE BEAM
   // =========================================================
   const progressBar = document.getElementById("scroll-progress");
   const backToTopBtn = document.getElementById("back-to-top");
   const navbar = document.getElementById("navbar");
+  const navLinksWrap = document.getElementById("nav-links");
+  const navActivePill = document.getElementById("nav-active-pill");
   const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
   const observedSections = document.querySelectorAll("section[id]");
+  const timelineContainer = document.getElementById("timeline-container");
+  const timelineLineProgress = document.getElementById("timeline-line-progress");
+  const timelineDots = document.querySelectorAll(".timeline-dot");
+
+  function moveNavActivePill(activeLink) {
+    if (!navActivePill || !navLinksWrap) return;
+    if (!activeLink || window.innerWidth <= 900) {
+      navActivePill.style.opacity = "0";
+      return;
+    }
+    const left = activeLink.offsetLeft;
+    const width = activeLink.offsetWidth;
+    navActivePill.style.width = `${width}px`;
+    navActivePill.style.transform = `translate3d(${left}px, 0, 0)`;
+    navActivePill.style.opacity = "1";
+  }
+
+  function updateTimelineBeam() {
+    if (!timelineContainer || !timelineLineProgress) return;
+    const rect = timelineContainer.getBoundingClientRect();
+    const triggerPoint = window.innerHeight * 0.58;
+    const rawPct = ((triggerPoint - rect.top) / Math.max(rect.height, 1)) * 100;
+    const clampedPct = Math.min(100, Math.max(0, rawPct));
+    timelineLineProgress.style.height = `${clampedPct}%`;
+
+    const beamY = rect.top + (rect.height * clampedPct) / 100;
+    timelineDots.forEach((dot) => {
+      const dotY = dot.getBoundingClientRect().top + 9;
+      dot.classList.toggle("lit", dotY <= beamY + 12);
+    });
+  }
 
   function updateScrollState() {
     const scrollY = window.scrollY || document.documentElement.scrollTop;
@@ -250,9 +283,16 @@ document.addEventListener("DOMContentLoaded", () => {
       if (scrollY > 400) backToTopBtn.classList.add("visible");
       else backToTopBtn.classList.remove("visible");
     }
+
+    updateTimelineBeam();
   }
 
   window.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", () => {
+    const current = document.querySelector(".nav-links a.active");
+    moveNavActivePill(current);
+    updateTimelineBeam();
+  });
   updateScrollState();
 
   if ("IntersectionObserver" in window && observedSections.length > 0) {
@@ -261,13 +301,13 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute("id");
+            let matched = null;
             navAnchors.forEach((link) => {
-              if (link.getAttribute("href") === `#${id}`) {
-                link.classList.add("active");
-              } else {
-                link.classList.remove("active");
-              }
+              const isMatch = link.getAttribute("href") === `#${id}`;
+              link.classList.toggle("active", isMatch);
+              if (isMatch) matched = link;
             });
+            moveNavActivePill(matched);
           }
         });
       },
@@ -364,6 +404,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const copyEmailBtn = document.getElementById("copy-email-btn");
   const primaryEmail = "sandanimne01@gmail.com";
+  let copyBtnResetTimer = null;
+
+  function markEmailCopied() {
+    showToast("SYS.CLIPBOARD // EMAIL COPIED");
+    if (copyEmailBtn) {
+      const span = copyEmailBtn.querySelector("span");
+      if (span) span.textContent = "Copied ✓";
+      copyEmailBtn.classList.add("is-copied");
+      clearTimeout(copyBtnResetTimer);
+      copyBtnResetTimer = setTimeout(() => {
+        if (span) span.textContent = "Copy ⧉";
+        copyEmailBtn.classList.remove("is-copied");
+      }, 1900);
+    }
+  }
 
   function fallbackCopyText(text) {
     try {
@@ -377,11 +432,8 @@ document.addEventListener("DOMContentLoaded", () => {
       textarea.select();
       const successful = document.execCommand("copy");
       document.body.removeChild(textarea);
-      showToast(
-        successful
-          ? "SYS.CLIPBOARD // EMAIL COPIED"
-          : `EMAIL: ${primaryEmail}`,
-      );
+      if (successful) markEmailCopied();
+      else showToast(`EMAIL: ${primaryEmail}`);
     } catch {
       showToast(`EMAIL: ${primaryEmail}`);
     }
@@ -394,7 +446,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
       navigator.clipboard
         .writeText(primaryEmail)
-        .then(() => showToast("SYS.CLIPBOARD // EMAIL COPIED"))
+        .then(markEmailCopied)
         .catch(() => fallbackCopyText(primaryEmail));
     } else {
       fallbackCopyText(primaryEmail);
@@ -405,13 +457,16 @@ document.addEventListener("DOMContentLoaded", () => {
   if (modalCopyEmail) modalCopyEmail.addEventListener("click", copyEmailAction);
 
   // =========================================================
-  // // 7. THEME TOGGLE (DARK/LIGHT WITH META SYNC)
+  // // 7. THEME TOGGLE (ZERO-SMEAR TRANSITION SUPPRESSION)
   // =========================================================
   const themeBtn = document.getElementById("theme-toggle");
   const htmlEl = document.documentElement;
   const themeColorMeta = document.getElementById("theme-color-meta");
 
-  function applyTheme(isLight) {
+  function applyTheme(isLight, suppressTransitions = false) {
+    if (suppressTransitions) {
+      htmlEl.classList.add("theme-switching");
+    }
     if (isLight) {
       htmlEl.setAttribute("data-theme", "light");
       if (themeColorMeta) themeColorMeta.setAttribute("content", "#f8fafc");
@@ -421,16 +476,22 @@ document.addEventListener("DOMContentLoaded", () => {
       if (themeColorMeta) themeColorMeta.setAttribute("content", "#000000");
       setSafeStorage("theme", "dark");
     }
+    if (suppressTransitions) {
+      void htmlEl.offsetHeight;
+      requestAnimationFrame(() => {
+        htmlEl.classList.remove("theme-switching");
+      });
+    }
   }
 
   if (getSafeStorage("theme") === "light") {
-    applyTheme(true);
+    applyTheme(true, false);
   }
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const isCurrentlyLight = htmlEl.getAttribute("data-theme") === "light";
-      applyTheme(!isCurrentlyLight);
+      applyTheme(!isCurrentlyLight, true);
     });
   }
 
@@ -838,8 +899,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const projDesc = document.getElementById("proj-desc");
   const projTags = document.getElementById("proj-tags");
   const projCounter = document.getElementById("proj-counter");
+  const projProgressFill = document.getElementById("proj-progress-fill");
   const repoBtn = document.getElementById("proj-repo-btn");
   const liveBtn = document.getElementById("proj-live-btn");
+
+  // Sliding FLIP Pill Engine for Filter Groups
+  const slidingGroups = document.querySelectorAll("[data-sliding-group]");
+  function syncSlidingPills() {
+    slidingGroups.forEach((group) => {
+      const pill = group.querySelector(".sliding-pill");
+      const activeBtn = group.querySelector(".filter-chip.active");
+      if (!pill || !activeBtn || window.innerWidth <= 900) {
+        if (pill) pill.style.opacity = "0";
+        return;
+      }
+      pill.style.width = `${activeBtn.offsetWidth}px`;
+      pill.style.height = `${activeBtn.offsetHeight}px`;
+      pill.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+      pill.style.opacity = "1";
+    });
+  }
+  window.addEventListener("resize", syncSlidingPills);
+  window.addEventListener("load", syncSlidingPills);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(syncSlidingPills));
+  }
+  requestAnimationFrame(syncSlidingPills);
 
   let swapTimer = null;
   let transitionToken = 0;
@@ -913,6 +998,10 @@ document.addEventListener("DOMContentLoaded", () => {
       const total = String(projectDatabase.length).padStart(2, "0");
       projCounter.textContent = `${num} / ${total}`;
     }
+    if (projProgressFill) {
+      const pct = ((index + 1) / projectDatabase.length) * 100;
+      projProgressFill.style.width = `${pct}%`;
+    }
 
     const animatedElements = [
       projTags,
@@ -971,18 +1060,19 @@ document.addEventListener("DOMContentLoaded", () => {
         if (typeof el.animate === "function" && !prefersReducedMotion) {
           el.animate(
             [
-              { opacity: 0, transform: "translateY(20px)" },
-              { opacity: 1, transform: "translateY(0px)" },
+              { opacity: 0, transform: "translateY(12px)", filter: "blur(4px)" },
+              { opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" },
             ],
             {
-              duration: 420,
+              duration: 320,
               easing: "cubic-bezier(0.16, 1, 0.3, 1)",
-              delay: i * 45,
+              delay: i * 40,
             },
           );
         }
         el.style.opacity = "1";
         el.style.transform = "none";
+        el.style.filter = "none";
       });
     };
 
@@ -998,14 +1088,14 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof el.animate === "function") {
         el.animate(
           [
-            { opacity: 1, transform: "translateY(0px)" },
-            { opacity: 0, transform: "translateY(-12px)" },
+            { opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" },
+            { opacity: 0, transform: "translateY(-10px)", filter: "blur(4px)" },
           ],
           {
-            duration: 180,
-            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            duration: 145,
+            easing: "ease-out",
             fill: "forwards",
-            delay: i * 25,
+            delay: i * 20,
           },
         );
       } else {
@@ -1013,7 +1103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    swapTimer = setTimeout(swapContent, 230);
+    swapTimer = setTimeout(swapContent, 195);
   }
 
   thumbCards.forEach((card) => {
@@ -1052,6 +1142,7 @@ document.addEventListener("DOMContentLoaded", () => {
           selectProject(firstMatch, true);
         }
 
+        syncSlidingPills();
         showToast(`FILTER.APPLIED // ${chip.textContent.trim()}`);
       });
     });
@@ -1192,7 +1283,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // // 15. RADIATING PARTICLE VORTEX CANVAS (OPTIMIZED)
+  // // 15. INTERACTIVE NEURAL-PACKET CONSTELLATION CANVAS
   // =========================================================
   const canvas = document.getElementById("antigravity-canvas");
   if (
@@ -1204,8 +1295,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ctx) {
       let width = 0;
       let height = 0;
+      let dpr = 1;
       let particles = [];
-      const mouse = { x: -1000, y: -1000, radius: 150 };
+      const ripples = [];
+      const mouse = { x: -1000, y: -1000, radius: 155 };
 
       window.addEventListener(
         "mousemove",
@@ -1220,6 +1313,16 @@ document.addEventListener("DOMContentLoaded", () => {
         mouse.x = -1000;
         mouse.y = -1000;
       });
+
+      window.addEventListener(
+        "click",
+        (e) => {
+          if (ripples.length < 4) {
+            ripples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.42 });
+          }
+        },
+        { passive: true },
+      );
 
       window.addEventListener(
         "touchstart",
@@ -1256,8 +1359,8 @@ document.addEventListener("DOMContentLoaded", () => {
         reset() {
           this.angle = Math.random() * Math.PI * 2;
           this.radius = Math.random() * 100;
-          this.speed = Math.random() * 0.35 + 0.04;
-          this.size = Math.random() * 1.9 + 0.5;
+          this.speed = Math.random() * 0.32 + 0.04;
+          this.size = Math.random() * 1.8 + 0.55;
           this.spin = (Math.random() - 0.5) * 0.0004;
           this.x = 0;
           this.y = 0;
@@ -1266,7 +1369,7 @@ document.addEventListener("DOMContentLoaded", () => {
         update() {
           this.radius += this.speed;
           this.angle += this.spin;
-          this.speed = Math.min(this.speed * 1.0018, 2.2);
+          this.speed = Math.min(this.speed * 1.0016, 2.0);
 
           const centerX = width / 2;
           const centerY = height / 2;
@@ -1280,8 +1383,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
           if (distance > 0.001 && distance < mouse.radius) {
             const force = (mouse.radius - distance) / mouse.radius;
-            targetX -= (dx / distance) * force * 14;
-            targetY -= (dy / distance) * force * 14;
+            targetX -= (dx / distance) * force * 13;
+            targetY -= (dy / distance) * force * 13;
           }
 
           this.x = targetX;
@@ -1295,20 +1398,24 @@ document.addEventListener("DOMContentLoaded", () => {
         draw(isLight) {
           ctx.beginPath();
           ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          const opacity = Math.min(isLight ? 0.55 : 0.9, this.radius / 320);
+          const opacity = Math.min(isLight ? 0.5 : 0.88, this.radius / 320);
           ctx.fillStyle = isLight
             ? `rgba(126, 34, 206, ${opacity})`
-            : `rgba(147, 51, 234, ${opacity})`;
+            : `rgba(168, 85, 247, ${opacity})`;
           ctx.fill();
         }
       }
 
       function initCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         particles = [];
 
-        const count = window.innerWidth < 900 ? 95 : 320;
+        const count = width < 900 ? 85 : 260;
         for (let i = 0; i < count; i++) {
           const p = new VortexParticle();
           p.radius = Math.random() * (Math.max(width, height) / 2);
@@ -1320,9 +1427,60 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!document.hidden) {
           ctx.clearRect(0, 0, width, height);
           const isLight = htmlEl.getAttribute("data-theme") === "light";
+          const nearCursor = [];
+
           for (let i = 0; i < particles.length; i++) {
-            particles[i].update();
-            particles[i].draw(isLight);
+            const p = particles[i];
+            p.update();
+            p.draw(isLight);
+
+            if (mouse.x > 0 && nearCursor.length < 22) {
+              const mdx = p.x - mouse.x;
+              const mdy = p.y - mouse.y;
+              if (mdx * mdx + mdy * mdy < 19600) {
+                nearCursor.push(p);
+              }
+            }
+          }
+
+          // Delicate constellation synapse links strictly around pointer
+          if (nearCursor.length > 1) {
+            ctx.lineWidth = 0.75;
+            for (let i = 0; i < nearCursor.length; i++) {
+              for (let j = i + 1; j < nearCursor.length; j++) {
+                const dx = nearCursor[i].x - nearCursor[j].x;
+                const dy = nearCursor[i].y - nearCursor[j].y;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < 12100) {
+                  const alpha = (1 - Math.sqrt(d2) / 110) * (isLight ? 0.2 : 0.32);
+                  ctx.strokeStyle = isLight
+                    ? `rgba(126, 34, 206, ${alpha})`
+                    : `rgba(168, 85, 247, ${alpha})`;
+                  ctx.beginPath();
+                  ctx.moveTo(nearCursor[i].x, nearCursor[i].y);
+                  ctx.lineTo(nearCursor[j].x, nearCursor[j].y);
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+
+          // Click signal packet ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 3.2;
+            rp.alpha *= 0.94;
+            if (rp.alpha < 0.015) {
+              ripples.splice(i, 1);
+              continue;
+            }
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.strokeStyle = isLight
+              ? `rgba(126, 34, 206, ${rp.alpha})`
+              : `rgba(168, 85, 247, ${rp.alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
         }
         requestAnimationFrame(animateCanvas);
@@ -1335,7 +1493,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("resize", () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
-          // Avoid resetting particles during minor mobile address-bar height changes
           if (
             Math.abs(window.innerWidth - width) > 20 ||
             Math.abs(window.innerHeight - height) > 160
@@ -1346,4 +1503,214 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
+
+  // =========================================================
+  // // 16. SPECULAR CURSOR GLASS SPOTLIGHT (FINE POINTER)
+  // =========================================================
+  if (isFinePointer() && !prefersReducedMotion) {
+    const spotSelector =
+      ".timeline-card, .archive-card, .paper-card, .about-stat, .arsenal-matrix";
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        const card = e.target && e.target.closest ? e.target.closest(spotSelector) : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
+      },
+      { passive: true },
+    );
+  }
+
+  // =========================================================
+  // // 17. INTERACTIVE CS COMMAND PALETTE (CTRL+K / CMD+K)
+  // =========================================================
+  const cmdOverlay = document.getElementById("cmd-palette");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdResults = document.getElementById("cmd-results");
+  const cmdTrigger = document.getElementById("cmd-palette-trigger");
+  const heroCmdBtn = document.getElementById("hero-cmd-btn");
+
+  if (cmdOverlay && cmdInput && cmdResults) {
+    const commandCatalog = [
+      { group: "Navigation", badge: "SEC", title: "About & Telemetry", meta: "#about", run: () => smoothScrollToTarget("#about") },
+      { group: "Navigation", badge: "SEC", title: "Engineering Journey (11 Milestones)", meta: "#journey", run: () => smoothScrollToTarget("#journey") },
+      { group: "Navigation", badge: "SEC", title: "Core Focus & Tech Arsenal", meta: "#skills", run: () => smoothScrollToTarget("#skills") },
+      { group: "Navigation", badge: "SEC", title: "Flagship Systems Matrix (13)", meta: "#projects", run: () => smoothScrollToTarget("#projects") },
+      { group: "Navigation", badge: "SEC", title: "CSx-PEDIA Scientific Research Bridge", meta: "#research", run: () => smoothScrollToTarget("#research") },
+      { group: "Navigation", badge: "SEC", title: "Contact & Direct Transmission", meta: "#contact", run: () => smoothScrollToTarget("#contact") },
+      { group: "Actions", badge: "CV", title: "Open Curriculum Vitae Modal", meta: "Resume", run: openResume },
+      {
+        group: "Actions",
+        badge: "PDF",
+        title: "Download Official CV PDF (Dec 2026)",
+        meta: "ResumeFNL.pdf",
+        run: () => {
+          const a = document.createElement("a");
+          a.href = "K_G_L_Sandanimne_ResumeFNL.pdf";
+          a.download = "K_G_L_Sandanimne_ResumeFNL.pdf";
+          a.click();
+          showToast("SYS.DOWNLOAD // CV PDF INITIATED");
+        },
+      },
+      {
+        group: "Actions",
+        badge: "UI",
+        title: "Toggle Dark / Light Appearance",
+        meta: "Theme",
+        run: () => {
+          const isLight = htmlEl.getAttribute("data-theme") === "light";
+          applyTheme(!isLight, true);
+          showToast(`THEME.SET // ${isLight ? "DARK MODE" : "LIGHT MODE"}`);
+        },
+      },
+      { group: "Actions", badge: "COPY", title: "Copy Primary Email Address", meta: primaryEmail, run: copyEmailAction },
+      ...projectDatabase.map((proj, idx) => ({
+        group: "Flagship Projects",
+        badge: String(idx + 1).padStart(2, "0"),
+        title: proj.title,
+        meta: proj.tags.slice(0, 2).join(" • "),
+        run: () => {
+          smoothScrollToTarget("#projects");
+          const allChip = document.querySelector('.project-filter-top .project-filter-chip[data-filter="all"]');
+          if (allChip && !allChip.classList.contains("active")) allChip.click();
+          const targetCard = document.querySelector(`.thumb-card[data-index="${idx}"]`);
+          if (targetCard) selectProject(targetCard, true);
+        },
+      })),
+      { group: "External Platforms", badge: "LIVE", title: "HyperII v3.0 Documentation Portal", meta: "hyperii.pages.dev", run: () => window.open("https://hyperii.pages.dev/", "_blank", "noopener,noreferrer") },
+      { group: "External Platforms", badge: "LIVE", title: "AgentGate Zero-Trust Tactical HUD", meta: "agentgatex.vercel.app", run: () => window.open("https://agentgatex.vercel.app", "_blank", "noopener,noreferrer") },
+      { group: "External Platforms", badge: "LIVE", title: "CSx-PEDIA Cyber Warfare Research Lab", meta: "csx-pedia.vercel.app", run: () => window.open("https://csx-pedia.vercel.app", "_blank", "noopener,noreferrer") },
+      { group: "External Platforms", badge: "GIT", title: "GitHub Profile (@NimnaOfficial)", meta: "github.com", run: () => window.open("https://github.com/NimnaOfficial", "_blank", "noopener,noreferrer") },
+      { group: "External Platforms", badge: "GIT", title: "GitLab Profile (@nimna9c)", meta: "gitlab.com", run: () => window.open("https://gitlab.com/nimna9c", "_blank", "noopener,noreferrer") },
+    ];
+
+    let filteredCommands = [...commandCatalog];
+    let selectedCmdIdx = 0;
+    let lastFocusedEl = null;
+
+    function renderCommands(query = "") {
+      const q = query.trim().toLowerCase();
+      filteredCommands = q
+        ? commandCatalog.filter(
+            (c) =>
+              c.title.toLowerCase().includes(q) ||
+              c.meta.toLowerCase().includes(q) ||
+              c.group.toLowerCase().includes(q) ||
+              c.badge.toLowerCase().includes(q),
+          )
+        : [...commandCatalog];
+
+      selectedCmdIdx = 0;
+      cmdResults.innerHTML = "";
+
+      if (filteredCommands.length === 0) {
+        cmdResults.innerHTML =
+          '<div class="cmd-empty">NO MATCHING SYSTEM COMMANDS FOUND</div>';
+        return;
+      }
+
+      let currentGroup = "";
+      filteredCommands.forEach((cmd, idx) => {
+        if (cmd.group !== currentGroup) {
+          currentGroup = cmd.group;
+          const label = document.createElement("div");
+          label.className = "cmd-group-label";
+          label.textContent = currentGroup;
+          cmdResults.appendChild(label);
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cmd-item${idx === 0 ? " selected" : ""}`;
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+        btn.dataset.cmdIdx = String(idx);
+        btn.innerHTML = `<span class="cmd-item-left"><span class="cmd-item-badge">${cmd.badge}</span><span class="cmd-item-title">${cmd.title}</span></span><span class="cmd-item-meta">${cmd.meta}</span>`;
+
+        btn.addEventListener("mouseenter", () => setSelectedCmd(idx));
+        btn.addEventListener("click", () => executeCmd(idx));
+        cmdResults.appendChild(btn);
+      });
+    }
+
+    function setSelectedCmd(idx) {
+      const items = cmdResults.querySelectorAll(".cmd-item");
+      if (items.length === 0) return;
+      selectedCmdIdx = (idx + items.length) % items.length;
+      items.forEach((el, i) => {
+        const active = i === selectedCmdIdx;
+        el.classList.toggle("selected", active);
+        el.setAttribute("aria-selected", String(active));
+        if (active) el.scrollIntoView({ block: "nearest" });
+      });
+    }
+
+    function executeCmd(idx) {
+      const target = filteredCommands[idx];
+      closeCmdPalette();
+      if (target && typeof target.run === "function") {
+        target.run();
+      }
+    }
+
+    function openCmdPalette() {
+      lastFocusedEl = document.activeElement;
+      if (resumeModal && resumeModal.classList.contains("active")) closeResume();
+      cmdOverlay.classList.add("active");
+      cmdOverlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      if (lenis) lenis.stop();
+      cmdInput.value = "";
+      renderCommands("");
+      requestAnimationFrame(() => cmdInput.focus());
+    }
+
+    function closeCmdPalette() {
+      if (!cmdOverlay.classList.contains("active")) return;
+      cmdOverlay.classList.remove("active");
+      cmdOverlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lenis) lenis.start();
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        lastFocusedEl.focus();
+      }
+    }
+
+    if (cmdTrigger) cmdTrigger.addEventListener("click", openCmdPalette);
+    if (heroCmdBtn) heroCmdBtn.addEventListener("click", openCmdPalette);
+    cmdOverlay.addEventListener("click", (e) => {
+      if (e.target === cmdOverlay) closeCmdPalette();
+    });
+    cmdInput.addEventListener("input", () => renderCommands(cmdInput.value));
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (cmdOverlay.classList.contains("active")) closeCmdPalette();
+        else openCmdPalette();
+        return;
+      }
+      if (!cmdOverlay.classList.contains("active")) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmdPalette();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setSelectedCmd(selectedCmdIdx + 1);
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setSelectedCmd(selectedCmdIdx - 1);
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeCmd(selectedCmdIdx);
+      }
+    });
+  }
+
+  // Sync timeline sliding pill when clicking timeline filter chips
+  timelineFilterChips.forEach((chip) => {
+    chip.addEventListener("click", () => requestAnimationFrame(syncSlidingPills));
+  });
 });

@@ -20,7 +20,7 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="style.css">
     
@@ -69,6 +69,7 @@
     </script>
 </head>
 <body>
+    <a href="#main-content" class="skip-to-content">Skip to main content</a>
 
     <!-- Scroll Progress Indicator -->
     <div class="scroll-progress-container" aria-hidden="true">
@@ -95,16 +96,21 @@
     <nav class="navbar" id="navbar">
         <a href="#home" class="nav-logo">SANDANIMNE<span class="brand-dot">.</span></a>
         
-        <div class="nav-links desktop-only">
-            <a href="#about" class="hover-underline magnetic-link">About</a>
-            <a href="#journey" class="hover-underline magnetic-link">Journey</a>
-            <a href="#skills" class="hover-underline magnetic-link">Skills</a>
-            <a href="#projects" class="hover-underline magnetic-link">Projects</a>
-            <a href="#research" class="hover-underline magnetic-link">Research</a>
-            <a href="#contact" class="hover-underline magnetic-link">Contact</a>
+        <div class="nav-links desktop-only" id="nav-links">
+            <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+            <a href="#about" class="magnetic-link">About</a>
+            <a href="#journey" class="magnetic-link">Journey</a>
+            <a href="#skills" class="magnetic-link">Skills</a>
+            <a href="#projects" class="magnetic-link">Projects</a>
+            <a href="#research" class="magnetic-link">Research</a>
+            <a href="#contact" class="magnetic-link">Contact</a>
         </div>
 
         <div class="nav-actions">
+            <button id="cmd-palette-trigger" class="cmd-trigger-pill magnetic-btn desktop-only" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
+                <span class="cmd-trigger-label">Command</span>
+                <kbd class="cmd-kbd">⌘K</kbd>
+            </button>
             <button id="resume-btn" class="resume-pill magnetic-btn desktop-only" aria-label="Open Curriculum Vitae">
                 <span>CV / Resume ↗</span>
             </button>
@@ -150,6 +156,7 @@
         </div>
     </div>
 
+    <main id="main-content">
     <section class="hero" id="home">
         <div class="hero-badge reveal-up">SYS.KERNEL // ACTIVE // CS.PORTFOLIO.V3</div>
         <h1 class="huge-text" id="hero-text">HI, I'M <br> SANDANIMNE</h1>
@@ -158,6 +165,11 @@
             <a href="#projects" class="btn-primary magnetic-btn">Explore Systems ↗</a>
             <button class="btn-secondary magnetic-btn hero-resume-trigger" id="hero-resume-btn">Curriculum Vitae ↗</button>
             <a href="https://github.com/NimnaOfficial" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn">GitHub Matrix ↗</a>
+        </div>
+        <div class="hero-status-bar reveal-up delay-2">
+            <span class="hero-status-item"><span class="status-led"></span> OPEN FOR INTERNSHIPS &amp; SYSTEMS ROLES</span>
+            <span class="hero-status-sep" aria-hidden="true">//</span>
+            <button type="button" class="hero-cmd-hint" id="hero-cmd-btn">PRESS <kbd>CTRL+K</kbd> FOR QUICK NAVIGATION</button>
         </div>
     </section>
 
@@ -240,7 +252,8 @@
             <p class="section-subtext">From computer architecture fundamentals and enterprise UML panels to datathon lakehouses, air-gapped neural speech AI, dual-core IoT SCADA, and Zero-Trust AI agent security.</p>
             
             <div class="timeline-filter-row">
-                <div class="timeline-filters" id="timeline-filters">
+                <div class="timeline-filters" id="timeline-filters" data-sliding-group>
+                    <span class="sliding-pill" aria-hidden="true"></span>
                     <button class="filter-chip timeline-filter-chip active" data-tfilter="all">ALL TURNING POINTS (11)</button>
                     <button class="filter-chip timeline-filter-chip" data-tfilter="academic">ACADEMIC &amp; EXPERIENCE</button>
                     <button class="filter-chip timeline-filter-chip" data-tfilter="research">RESEARCH, AI &amp; IEEE</button>
@@ -249,8 +262,10 @@
             </div>
         </div>
 
-        <div class="timeline-container reveal-up delay-1">
-            <div class="timeline-line"></div>
+        <div class="timeline-container reveal-up delay-1" id="timeline-container">
+            <div class="timeline-line" aria-hidden="true">
+                <div class="timeline-line-progress" id="timeline-line-progress"></div>
+            </div>
 
             <!-- MILESTONE 1 -->
             <div class="timeline-item reveal-up" data-index="0" data-tcategory="academic">
@@ -592,14 +607,18 @@
         <!-- TOP ARCHITECTURE FILTER MATRIX -->
         <div class="project-filter-container project-filter-top reveal-up">
             <div class="project-filter-header">
-                <span class="filter-label">SYSTEMS.MATRIX // <span id="proj-counter">01 / 13</span></span>
-                <div class="project-filters">
+                <span class="filter-label">SYSTEMS.MATRIX // <span id="proj-counter" class="tabular-num">01 / 13</span></span>
+                <div class="project-filters" data-sliding-group>
+                    <span class="sliding-pill" aria-hidden="true"></span>
                     <button class="filter-chip project-filter-chip active" data-filter="all">ALL FLAGSHIPS (13)</button>
                     <button class="filter-chip project-filter-chip" data-filter="ai-security">AI &amp; SECURITY</button>
                     <button class="filter-chip project-filter-chip" data-filter="systems-iot">SYSTEMS &amp; IOT</button>
                     <button class="filter-chip project-filter-chip" data-filter="microservices">MICROSERVICES</button>
                     <button class="filter-chip project-filter-chip" data-filter="edge-mobile">EDGE &amp; MOBILE</button>
                 </div>
+            </div>
+            <div class="proj-progress-rail" aria-hidden="true">
+                <div class="proj-progress-fill" id="proj-progress-fill"></div>
             </div>
         </div>
 
@@ -1074,19 +1093,23 @@
                     
                     <div class="input-row">
                         <div class="input-group">
-                            <input type="text" name="name" placeholder="Your Name *" required aria-label="Enter your name">
+                            <label for="contact-name" class="sr-only">Your Name</label>
+                            <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Your Name *" required>
                         </div>
                         <div class="input-group">
-                            <input type="email" name="email" placeholder="Your Email *" required aria-label="Enter your email address">
+                            <label for="contact-email" class="sr-only">Your Email</label>
+                            <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="Your Email *" required>
                         </div>
                     </div>
                     
                     <div class="input-group">
-                        <input type="text" name="website" placeholder="Website / Portfolio Link (Optional)" aria-label="Enter your website or portfolio link">
+                        <label for="contact-website" class="sr-only">Website or Portfolio Link</label>
+                        <input type="url" id="contact-website" name="website" autocomplete="url" placeholder="Website / Portfolio Link (Optional)">
                     </div>
                     
                     <div class="input-group">
-                        <textarea name="message" placeholder="Your Comment *" required rows="4" aria-label="Enter your message"></textarea>
+                        <label for="contact-message" class="sr-only">Your Message</label>
+                        <textarea id="contact-message" name="message" placeholder="Your Comment *" required rows="4"></textarea>
                     </div>
                     
                     <button type="submit" class="btn-primary magnetic-btn form-submit-btn" id="contact-submit-btn">Get In Touch</button>
@@ -1094,6 +1117,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <footer class="mega-footer">
         <div class="container footer-grid reveal-up">
@@ -1243,6 +1267,24 @@
                 <button class="btn-secondary magnetic-btn" id="modal-copy-email">
                     Copy Email ⧉
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Command Palette (Ctrl+K / Cmd+K) -->
+    <div class="cmd-overlay" id="cmd-palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="System Command Palette">
+        <div class="cmd-dialog" data-lenis-prevent>
+            <div class="cmd-search-row">
+                <span class="cmd-prompt-prefix" aria-hidden="true">&gt;_</span>
+                <label for="cmd-input" class="sr-only">Search commands, sections, or projects</label>
+                <input type="text" id="cmd-input" class="cmd-input" placeholder="Jump to project, section, CV, or action..." autocomplete="off" spellcheck="false">
+                <kbd class="cmd-esc-hint">ESC</kbd>
+            </div>
+            <div class="cmd-results" id="cmd-results" role="listbox" aria-label="Available commands"></div>
+            <div class="cmd-footer-bar">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+                <span><kbd>↵</kbd> Execute</span>
+                <span><kbd>ESC</kbd> Dismiss</span>
             </div>
         </div>
     </div>
