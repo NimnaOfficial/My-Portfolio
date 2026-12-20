@@ -295,29 +295,29 @@ document.addEventListener("DOMContentLoaded", () => {
     navActivePill.style.opacity = "1";
   }
 
-  // Liquid Glass 3D Motion Tilt & Specular Caustic Sheen on Floating Navbar
-  const navGlassShell = document.getElementById("nav-glass-shell");
-  if (navGlassShell && isFinePointer && !prefersReducedMotion) {
-    navGlassShell.addEventListener(
+  // iPhone Crystal Liquid Glass 3D Tilt & Caustic Sheen on Center Nav Lens
+  const navLinksLens = document.getElementById("nav-links");
+  if (navLinksLens && isFinePointer && !prefersReducedMotion) {
+    navLinksLens.addEventListener(
       "pointermove",
       (e) => {
-        const rect = navGlassShell.getBoundingClientRect();
+        const rect = navLinksLens.getBoundingClientRect();
         const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
         const relY = (e.clientY - rect.top) / Math.max(rect.height, 1);
-        const rotY = (relX - 0.5) * 4.2;
-        const rotX = (0.5 - relY) * 5.2;
-        navGlassShell.style.setProperty("--nav-x", `${(relX * 100).toFixed(1)}%`);
-        navGlassShell.style.setProperty("--nav-y", `${(relY * 100).toFixed(1)}%`);
-        navGlassShell.style.setProperty("--nav-rx", `${rotX.toFixed(2)}deg`);
-        navGlassShell.style.setProperty("--nav-ry", `${rotY.toFixed(2)}deg`);
+        const rotY = (relX - 0.5) * 6.5;
+        const rotX = (0.5 - relY) * 7.5;
+        navLinksLens.style.setProperty("--nav-x", `${(relX * 100).toFixed(1)}%`);
+        navLinksLens.style.setProperty("--nav-y", `${(relY * 100).toFixed(1)}%`);
+        navLinksLens.style.setProperty("--nav-rx", `${rotX.toFixed(2)}deg`);
+        navLinksLens.style.setProperty("--nav-ry", `${rotY.toFixed(2)}deg`);
       },
       { passive: true }
     );
-    navGlassShell.addEventListener("pointerleave", () => {
-      navGlassShell.style.setProperty("--nav-x", "50%");
-      navGlassShell.style.setProperty("--nav-y", "50%");
-      navGlassShell.style.setProperty("--nav-rx", "0deg");
-      navGlassShell.style.setProperty("--nav-ry", "0deg");
+    navLinksLens.addEventListener("pointerleave", () => {
+      navLinksLens.style.setProperty("--nav-x", "50%");
+      navLinksLens.style.setProperty("--nav-y", "50%");
+      navLinksLens.style.setProperty("--nav-rx", "0deg");
+      navLinksLens.style.setProperty("--nav-ry", "0deg");
     });
   }
 
@@ -1191,6 +1191,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (el.classList.contains("thumb-card")) actionText = "[ ACCESS_PROJECT_DB ]";
         if (el.classList.contains("index-row")) actionText = "[ REPOSITORY_NODE ]";
         if (el.classList.contains("pub-row")) actionText = "[ CSx_RESEARCH_NODE ]";
+        if (el.id === "csx-portal-orb" || el.classList.contains("csx-pillar"))
+          actionText = "[ CSx_PORTAL_GATE ]";
         if (el.closest("#proof")) actionText = "[ LIVE_PROOF_TRACE ]";
         if (el.id === "bg-pattern-btn") actionText = "[ SWITCH_FIELD_PATTERN ]";
         if (el.tagName === "INPUT" || el.tagName === "TEXTAREA")
@@ -1476,6 +1478,63 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (csxWindowBtn) {
     csxWindowBtn.addEventListener("click", () =>
+      openDemoWindow({ key: "csxpedia" })
+    );
+  }
+
+  // Interactive CSx-PEDIA Dimensional Portal Gate (#research)
+  const csxApertureStage = document.getElementById("csx-aperture-stage");
+  const csxPortalOrb = document.getElementById("csx-portal-orb");
+  const csxPortalStat = document.getElementById("csx-portal-stat");
+  const csxPortalSummary = document.getElementById("csx-portal-summary");
+  const csxSourceLink = document.getElementById("csx-source-link");
+  const csxPillarBtns = Array.from(document.querySelectorAll(".csx-pillar"));
+
+  const csxPillarData = {
+    security: {
+      stat: ">90% MARKOV BIAS",
+      summary:
+        "Modeling human password creation via Cowan's 4-chunk memory limits, keyboard-walk spatial graphs, and zero-heap byte sanitization inside CSx-PEDIA.",
+      source: "https://github.com/NimnaOfficial/CSx-PEDIA",
+    },
+    empirical: {
+      stat: "R² = 0.518 · N=322",
+      summary:
+        "32-page NIBM sociotechnical computing study in IBM SPSS v27 validating algorithmic recommendation loops via OLS Regression (F = 85.009, p < 0.001).",
+      source: "https://github.com/NimnaOfficial/StatisticsForComputing",
+    },
+    neural: {
+      stat: "4 PROTOCOLS · INT8",
+      summary:
+        "Quad-Protocol REST / GraphQL / gRPC-Web / SOAP 1.2 command engine fused with air-gapped 90.5 MB INT8 ONNX ASR & PyTorch SIREN/KAN blueprints.",
+      source: "https://github.com/NimnaOfficial/CSx-PEDIA",
+    },
+  };
+
+  function selectCsxPillar(key) {
+    const info = csxPillarData[key];
+    if (!info) return;
+    if (csxApertureStage) csxApertureStage.setAttribute("data-pillar", key);
+    if (csxPortalStat) csxPortalStat.textContent = info.stat;
+    if (csxPortalSummary) csxPortalSummary.textContent = info.summary;
+    if (csxSourceLink) csxSourceLink.href = info.source;
+    csxPillarBtns.forEach((btn) => {
+      const active = btn.getAttribute("data-pillar") === key;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+
+  csxPillarBtns.forEach((btn) => {
+    const key = btn.getAttribute("data-pillar");
+    btn.addEventListener("click", () => selectCsxPillar(key));
+    btn.addEventListener("mouseenter", () => {
+      if (isFinePointer) selectCsxPillar(key);
+    });
+  });
+
+  if (csxPortalOrb) {
+    csxPortalOrb.addEventListener("click", () =>
       openDemoWindow({ key: "csxpedia" })
     );
   }

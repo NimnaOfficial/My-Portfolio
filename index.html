@@ -896,6 +896,8 @@
          5. FULL-BLEED AUTOMATED CINEMA SHOWCASE + OPEN ARCHIVE
          ========================================================= -->
     <section id="projects" class="immersive-projects">
+        <div class="smoke-veil smoke-veil-top" aria-hidden="true"></div>
+        <div class="smoke-veil smoke-veil-bottom" aria-hidden="true"></div>
         
         <div class="project-bg-container" aria-hidden="true">
             <div class="proj-bg-layer active bg-proj-13"></div>
@@ -1113,75 +1115,77 @@
     </section>
 
     <!-- =========================================================
-         6. BORDERLESS ATMOSPHERIC CSx-PEDIA SCIENTIFIC PORTAL
+         6. CREATIVE INTERACTIVE CSx-PEDIA DIMENSIONAL PORTAL GATE
          ========================================================= -->
     <section id="research" class="research-portal container section-padding">
-        <div class="portal-live-strip reveal-up">
-            <div class="portal-node">
-                <span class="pulse-beacon" aria-hidden="true"></span>
-                <span class="mono-meta">LIVE RESEARCH NODE // csx-pedia.vercel.app</span>
+        <div class="csx-gate-grid reveal-up">
+            <!-- Left: Interactive Living Quantum Portal Aperture -->
+            <div class="csx-aperture-stage" id="csx-aperture-stage" data-pillar="security">
+                <button type="button" class="csx-portal-orb" id="csx-portal-orb" aria-label="Open CSx-PEDIA Live Portal Window">
+                    <span class="portal-smoke-halo" aria-hidden="true"></span>
+                    <svg class="portal-rings-svg" viewBox="0 0 360 360" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="portal-grad-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#a78bfa"/>
+                                <stop offset="50%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#f472b6"/>
+                            </linearGradient>
+                            <linearGradient id="portal-grad-b" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#34d399"/>
+                                <stop offset="55%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="180" cy="180" r="164" class="p-ring p-ring-outer" stroke="url(#portal-grad-a)"/>
+                        <circle cx="180" cy="180" r="134" class="p-ring p-ring-mid" stroke="url(#portal-grad-b)"/>
+                        <circle cx="180" cy="180" r="104" class="p-ring p-ring-inner" stroke="url(#portal-grad-a)"/>
+                    </svg>
+                    <span class="portal-core-content">
+                        <span class="portal-core-status"><span class="pulse-beacon" aria-hidden="true"></span>LIVE NODE</span>
+                        <span class="portal-core-name">CSx-PEDIA</span>
+                        <span class="portal-core-stat tabular-num" id="csx-portal-stat">&gt;90% MARKOV BIAS</span>
+                        <span class="portal-core-cta">CLICK TO ENTER ⧉</span>
+                    </span>
+                </button>
             </div>
-            <div class="portal-protocols desktop-only">
-                <span>REST</span><span>·</span><span>GRAPHQL</span><span>·</span><span>GRPC-WEB</span><span>·</span><span>SOAP 1.2</span><span>·</span><span>TURSO LIBSQL</span>
-            </div>
-        </div>
 
-        <div class="portal-split reveal-up delay-1">
-            <div class="portal-manifesto">
-                <span class="section-index">05 // SCIENTIFIC LAB BRIDGE</span>
-                <h2 class="portal-headline">Where Theoretical CS Meets Production Systems.</h2>
-                <p class="portal-copy">
-                    <strong>CSx-PEDIA</strong> is my independent cybersecurity research engine and Quad-Protocol command platform—uniting a Three.js Quantum WebGL viewport on Vercel Edge with Express 5, Prisma 7, Turso Cloud libSQL, DEFCON-1 platform lockdown &amp; database quarantine, and Port 443 HTTPS mail relays.
+            <!-- Right: Minimal Interactive 3-Pillar Research Switcher -->
+            <div class="csx-gate-content">
+                <span class="section-index">05 // RESEARCH GATEWAY</span>
+                <h2 class="portal-headline">CSx-PEDIA<br>Research Portal.</h2>
+                <p class="portal-lead" id="csx-portal-summary">
+                    My independent computer science &amp; cybersecurity lab—bridging cognitive password models, empirical computing statistics, and Quad-Protocol edge architecture.
                 </p>
 
-                <div class="portal-actions">
-                    <button type="button" class="btn-primary magnetic-btn" id="csx-window-btn">Preview CSx-PEDIA Window ⧉</button>
-                    <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="hero-text-action">Open External Tab ↗</a>
-                    <a href="https://github.com/NimnaOfficial/CSx-PEDIA" target="_blank" rel="noopener noreferrer" class="hero-text-action">Explore Repository ⧉</a>
+                <div class="csx-pillars" role="tablist" aria-label="CSx-PEDIA Research Pillars">
+                    <button type="button" class="csx-pillar active" role="tab" aria-selected="true" data-pillar="security">
+                        <span class="pillar-num tabular-num">01</span>
+                        <span class="pillar-copy">
+                            <strong>Cognitive Security &amp; NLP</strong>
+                            <span>Password psychology, 4-chunk limits &amp; Markov spatial bias</span>
+                        </span>
+                    </button>
+                    <button type="button" class="csx-pillar" role="tab" aria-selected="false" data-pillar="empirical">
+                        <span class="pillar-num tabular-num">02</span>
+                        <span class="pillar-copy">
+                            <strong>Empirical Computing (N = 322)</strong>
+                            <span>NIBM SPSS v27 OLS regression model (R² = 0.518, p &lt; 0.001)</span>
+                        </span>
+                    </button>
+                    <button type="button" class="csx-pillar" role="tab" aria-selected="false" data-pillar="neural">
+                        <span class="pillar-num tabular-num">03</span>
+                        <span class="pillar-copy">
+                            <strong>Neural Edge &amp; Quad-Protocol</strong>
+                            <span>INT8 ONNX ASR, PyTorch SIREN/KAN &amp; REST / GraphQL / gRPC / SOAP</span>
+                        </span>
+                    </button>
                 </div>
 
-                <p class="portal-advisory">
-                    ▲ Desktop Workstation Advisory — CSx-PEDIA enforces a hardware viewport firewall (&gt;=1024px) for full Three.js Quantum immersion.
-                </p>
-            </div>
-
-            <!-- Borderless Publication Rows (Zero Nested Cards) -->
-            <div class="pub-list">
-                <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="pub-row">
-                    <div class="pub-row-head">
-                        <span class="pub-tag">CYBERSECURITY // COGNITIVE NLP</span>
-                        <span class="pub-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>Cognitive Psychology of Password Creation</h3>
-                    <p>Modeling Cowan's 4-chunk working memory limits, anchor heuristics, keyboard-walk spatial topography, and leetspeak Markov transition matrices (&gt;90% positional bias).</p>
-                </a>
-
-                <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="pub-row">
-                    <div class="pub-row-head">
-                        <span class="pub-tag">DATA ENGINEERING // STREAMING</span>
-                        <span class="pub-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>High-Throughput Corpora Pipeline &amp; Guessing Curves</h3>
-                    <p>Zero-heap byte sanitization, automated Mojibake repair via ftfy, external merge sort, and LP bounds on optimal attacker guessing curves under Kerckhoffs's principle.</p>
-                </a>
-
-                <a href="https://github.com/NimnaOfficial/StatisticsForComputing" target="_blank" rel="noopener noreferrer" class="pub-row">
-                    <div class="pub-row-head">
-                        <span class="pub-tag">EMPIRICAL // IBM SPSS V27</span>
-                        <span class="pub-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>Algorithmic Social Media &amp; Digital Addiction</h3>
-                    <p>32-page NIBM sociotechnical study (<i>N</i> = 322) validating algorithmic recommendation loops and parasocial attachment via OLS Regression (<i>R</i><sup>2</sup> = 0.518, <i>F</i> = 85.009, <i>p</i> &lt; 0.001).</p>
-                </a>
-
-                <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="pub-row">
-                    <div class="pub-row-head">
-                        <span class="pub-tag">AI SYSTEMS // NEURAL &amp; VISION</span>
-                        <span class="pub-arrow" aria-hidden="true">↗</span>
-                    </div>
-                    <h3>PixMath, VitalFlow &amp; Air-Gapped Neural ASR</h3>
-                    <p>System blueprints spanning 6-round curriculum Whisper+LoRA INT8 ONNX speech recognition (0.1225 loss, 90.5 MB), SIREN/KAN symbolic extraction, and clinical telemetry AI.</p>
-                </a>
+                <div class="portal-actions">
+                    <button type="button" class="btn-primary magnetic-btn" id="csx-window-btn">Open Portal Window ⧉</button>
+                    <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="hero-text-action">Visit Full Site ↗</a>
+                    <a href="https://github.com/NimnaOfficial/CSx-PEDIA" target="_blank" rel="noopener noreferrer" class="hero-text-action" id="csx-source-link">Source ↗</a>
+                </div>
             </div>
         </div>
     </section>
@@ -1278,9 +1282,10 @@
     </main>
 
     <!-- =========================================================
-         8. MONUMENTAL BORDERLESS FOOTER
+         8. DEEP SMOKED ABYSSAL BORDERLESS FOOTER
          ========================================================= -->
     <footer class="mega-footer">
+        <div class="footer-smoke-veil" aria-hidden="true"></div>
         <div class="container footer-grid reveal-up">
             <div class="footer-col">
                 <h4>Disciplines</h4>
