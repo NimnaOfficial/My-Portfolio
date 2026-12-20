@@ -78,6 +78,23 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("site-loaded");
   }
 
+  // Helper for state-driven dynamic inline SVG icon swaps
+  function setDynamicIcon(svgEl, symbolId, roleClass) {
+    if (!svgEl) return;
+    const useEl = svgEl.querySelector("use");
+    if (useEl) {
+      useEl.setAttribute("href", `#${symbolId}`);
+    }
+    if (roleClass) {
+      svgEl.setAttribute("class", `dyn-icon ${roleClass}`);
+    }
+    if (!prefersReducedMotion) {
+      svgEl.classList.remove("icon-swapped");
+      void svgEl.getBoundingClientRect();
+      svgEl.classList.add("icon-swapped");
+    }
+  }
+
   // =========================================================
   // 1. ZERO-SMEAR THEME ENGINE (DARK OBSIDIAN / ALABASTER PEARL)
   // =========================================================
@@ -1414,11 +1431,21 @@ document.addEventListener("DOMContentLoaded", () => {
       if (projLiveBtn) {
         if (data.liveLink) {
           projLiveBtn.href = data.liveLink;
+          const isTelegram = data.liveLink.includes("t.me/");
           const isExternalOnly =
-            data.liveLink.includes("t.me/") || data.liveLink.includes("streamable.com/");
-          projLiveBtn.textContent = isExternalOnly
+            isTelegram || data.liveLink.includes("streamable.com/");
+          const labelEl = document.getElementById("proj-live-label");
+          const iconEl = document.getElementById("proj-live-icon");
+          const nextText = isExternalOnly
             ? data.liveLabel || "Launch Live ↗"
-            : "Preview Live Demo ⧉";
+            : "Preview Live Demo";
+          if (labelEl) labelEl.textContent = nextText;
+          else projLiveBtn.textContent = nextText;
+          if (iconEl) {
+            if (isTelegram) setDynamicIcon(iconEl, "ic-telegram", "icon-telegram");
+            else if (isExternalOnly) setDynamicIcon(iconEl, "ic-globe", "icon-globe");
+            else setDynamicIcon(iconEl, "ic-window", "icon-window");
+          }
           projLiveBtn.setAttribute("data-open-demo", isExternalOnly ? "false" : "true");
           projLiveBtn.style.display = "inline-flex";
         } else {
@@ -2114,32 +2141,42 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalCopyEmailBtn = document.getElementById("modal-copy-email");
 
   async function copyEmail(sourceBtn) {
+    let copied = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(EMAIL_ADDR);
-      } else {
+        copied = true;
+      }
+    } catch (_) {
+      copied = false;
+    }
+    if (!copied) {
+      try {
         const tmp = document.createElement("textarea");
         tmp.value = EMAIL_ADDR;
         tmp.style.position = "fixed";
         tmp.style.opacity = "0";
         document.body.appendChild(tmp);
         tmp.select();
-        document.execCommand("copy");
+        copied = document.execCommand("copy");
         document.body.removeChild(tmp);
+      } catch (_) {
+        copied = false;
       }
-      showToast("COPIED // sandanimne01@gmail.com");
-      if (sourceBtn) {
-        const span = sourceBtn.querySelector("span") || sourceBtn;
-        const original = span.textContent;
-        sourceBtn.classList.add("copied");
-        span.textContent = "Copied ✓";
-        setTimeout(() => {
-          sourceBtn.classList.remove("copied");
-          span.textContent = original;
-        }, 2000);
-      }
-    } catch (_) {
-      showToast("EMAIL // sandanimne01@gmail.com");
+    }
+    showToast(copied ? "COPIED // sandanimne01@gmail.com" : "EMAIL // sandanimne01@gmail.com");
+    if (sourceBtn) {
+      const span = sourceBtn.querySelector("span") || sourceBtn;
+      const iconEl = sourceBtn.querySelector("svg.dyn-icon");
+      const original = span.textContent;
+      sourceBtn.classList.add("copied");
+      span.textContent = "Copied";
+      if (iconEl) setDynamicIcon(iconEl, "ic-check", "icon-check");
+      setTimeout(() => {
+        sourceBtn.classList.remove("copied");
+        span.textContent = original;
+        if (iconEl) setDynamicIcon(iconEl, "ic-copy", "icon-copy");
+      }, 2000);
     }
   }
 
@@ -2245,7 +2282,20 @@ document.addEventListener("DOMContentLoaded", () => {
           .join('<span class="lens-sep" aria-hidden="true">·</span>');
       }
       if (heroPrimaryCta) {
-        heroPrimaryCta.textContent = profile.ctaLabel;
+        const ctaLabelEl = document.getElementById("hero-cta-label");
+        const ctaIconEl = document.getElementById("hero-cta-icon");
+        if (ctaLabelEl) ctaLabelEl.textContent = profile.ctaLabel;
+        else heroPrimaryCta.textContent = profile.ctaLabel;
+        if (ctaIconEl) {
+          const iconMap = {
+            all: ["ic-flask", "icon-flask"],
+            client: ["ic-send", "icon-send"],
+            tech: ["ic-shield", "icon-shield"],
+            research: ["ic-orbit", "icon-orbit"],
+          };
+          const [sym, cls] = iconMap[lensKey] || iconMap.all;
+          setDynamicIcon(ctaIconEl, sym, cls);
+        }
         heroPrimaryCta.setAttribute("href", profile.ctaHref);
       }
       if (heroSubtitle) heroSubtitle.classList.remove("lens-swap-out");
@@ -2965,11 +3015,21 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     if (bgPatternBtn) {
+      const bgPatternIcon = document.getElementById("bg-pattern-icon");
+      const modeIcons = [
+        ["ic-orbit", "icon-orbit"],
+        ["ic-grid", "icon-grid"],
+        ["ic-flux", "icon-flux"],
+      ];
       bgPatternBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         patternModeIdx = (patternModeIdx + 1) % PATTERN_MODES.length;
         const mode = PATTERN_MODES[patternModeIdx];
         if (bgPatternLabel) bgPatternLabel.textContent = mode.label;
+        if (bgPatternIcon) {
+          const [sym, cls] = modeIcons[patternModeIdx] || modeIcons[0];
+          setDynamicIcon(bgPatternIcon, sym, cls);
+        }
         spawnRipple(window.innerWidth / 2, window.innerHeight / 2);
         showToast(mode.toast);
       });

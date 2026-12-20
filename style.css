@@ -6086,6 +6086,205 @@ code {
 }
 
 /* ==========================================================================
+   DYNAMIC VECTOR ICON SYSTEM (CURRENTCOLOR + STATE-DRIVEN MICRO-MOTION)
+   ========================================================================== */
+
+.svg-icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dyn-icon {
+    width: 1.08em;
+    height: 1.08em;
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.14em;
+    color: currentColor;
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease,
+        filter 260ms ease;
+}
+
+.icon-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-heading-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.info-heading-icon .dyn-icon {
+    color: var(--accent-cyan);
+    width: 1.15em;
+    height: 1.15em;
+}
+
+.skill-title-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.skill-title-with-icon .dyn-icon {
+    width: 1.05em;
+    height: 1.05em;
+    color: var(--accent-cyan);
+    opacity: 0.85;
+}
+
+.accordion-item.active .skill-title-with-icon .dyn-icon {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.55));
+}
+
+.pillar-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pillar-title-row .dyn-icon {
+    color: var(--accent-cyan);
+    width: 1.05em;
+    height: 1.05em;
+}
+
+.proof-tab-btn,
+.mobile-action-ghost,
+.nav-ghost-btn,
+.contact-pill,
+.copy-email-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.back-to-top .dyn-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* State-swap spring pop when JS dynamically changes an icon */
+@keyframes iconStateSwap {
+    0%   { opacity: 0.25; transform: scale(0.35) rotate(-16deg); }
+    65%  { opacity: 1; transform: scale(1.16) rotate(4deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.dyn-icon.icon-swapped {
+    animation: iconStateSwap 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Slow ambient living motion on Orbital, Wave & Sparkles icons */
+@keyframes iconSlowSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+@keyframes iconWaveBreathe {
+    0%, 100% { transform: scaleY(1); }
+    50%      { transform: scaleY(1.18); }
+}
+
+@keyframes iconPhoneRing {
+    0%, 100% { transform: rotate(0deg); }
+    20%      { transform: rotate(-14deg); }
+    40%      { transform: rotate(12deg); }
+    60%      { transform: rotate(-8deg); }
+    80%      { transform: rotate(5deg); }
+}
+
+.icon-orbit {
+    animation: iconSlowSpin 16s linear infinite;
+}
+
+.proof-tab-btn.active .icon-wave,
+.accordion-item.active .icon-wave {
+    animation: iconWaveBreathe 2.2s ease-in-out infinite;
+}
+
+.copy-email-chip.copied .icon-check {
+    color: #10b981;
+}
+
+/* Hover Micro-Interactions strictly gated for hover-capable pointers */
+@media (hover: hover) {
+    a:hover .icon-github,
+    button:hover .icon-github {
+        transform: rotate(-10deg) scale(1.18);
+        filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.55));
+    }
+
+    a:hover .icon-gitlab,
+    a:hover .icon-linkedin,
+    a:hover .icon-stackoverflow,
+    a:hover .icon-globe,
+    a:hover .icon-layers,
+    button:hover .icon-terminal,
+    button:hover .icon-flask {
+        transform: translateY(-2px) scale(1.15);
+    }
+
+    a:hover .icon-send,
+    button:hover .icon-send,
+    a:hover .icon-telegram {
+        transform: translate3d(3px, -3px, 0) scale(1.14);
+    }
+
+    a:hover .icon-mail,
+    button:hover .icon-cv,
+    a:hover .icon-cv {
+        transform: translateY(-1.5px) rotate(-6deg) scale(1.12);
+    }
+
+    a:hover .icon-phone {
+        animation: iconPhoneRing 480ms ease-in-out;
+    }
+
+    .info-block:hover .icon-map-pin,
+    .footer-col:hover .icon-map-pin {
+        transform: translateY(-3px) scale(1.12);
+    }
+
+    button:hover .icon-window,
+    a:hover .icon-window {
+        transform: scale(1.16);
+    }
+
+    button:hover .icon-search {
+        transform: rotate(-12deg) scale(1.15);
+    }
+
+    .back-to-top:hover .icon-arrow-up {
+        transform: translateY(-3px);
+    }
+
+    .accordion-header:hover .dyn-icon,
+    .csx-pillar:hover .dyn-icon {
+        transform: scale(1.16);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .footer-col p.icon-inline-link,
+    .info-heading-icon,
+    .pillar-title-row {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
    REDUCED MOTION ACCESSIBILITY
    ========================================================================== */
 
@@ -6094,6 +6293,10 @@ code {
         scroll-behavior: auto;
     }
 
+    .icon-orbit,
+    .proof-tab-btn.active .icon-wave,
+    .accordion-item.active .icon-wave,
+    .dyn-icon.icon-swapped,
     .smoke-veil,
     .footer-smoke-veil,
     .footer-smoke-plume,
