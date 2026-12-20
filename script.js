@@ -124,26 +124,43 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // // 1. SMOOTH SCROLL REVEAL ENGINE (GLITCH-FREE)
+  // // 1. SMOOTH SCROLL REVEAL ENGINE (GLITCH-FREE + JUMP-SAFE)
   // =========================================================
-  const hiddenElements = document.querySelectorAll(".reveal-up");
+  const hiddenElements = Array.from(document.querySelectorAll(".reveal-up"));
+  const revealAboveOrInView = () => {
+    const thresholdY = window.innerHeight + 40;
+    for (let i = hiddenElements.length - 1; i >= 0; i--) {
+      const el = hiddenElements[i];
+      if (el.classList.contains("is-visible")) {
+        hiddenElements.splice(i, 1);
+        continue;
+      }
+      if (el.getBoundingClientRect().top <= thresholdY) {
+        el.classList.add("is-visible");
+        hiddenElements.splice(i, 1);
+      }
+    }
+  };
+
   if ("IntersectionObserver" in window && !prefersReducedMotion) {
     const scrollObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
             entry.target.classList.add("is-visible");
             observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.04,
-        rootMargin: "0px 0px -30px 0px",
+        threshold: 0.02,
+        rootMargin: "0px 0px 40px 0px",
       },
     );
 
     hiddenElements.forEach((el) => scrollObserver.observe(el));
+    revealAboveOrInView();
+    window.addEventListener("scroll", revealAboveOrInView, { passive: true });
   } else {
     hiddenElements.forEach((el) => el.classList.add("is-visible"));
   }
