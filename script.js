@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 3. HERO KINETIC TYPEWRITER, TYPING ROLE REEL & HEADING DECODE
+  // 3. HERO LOOPING TYPEWRITER, SMOOTH SLIDE ROLE REEL & HEADING DECODE
   // =========================================================
   const heroText = document.getElementById("hero-text");
   if (heroText) {
@@ -167,37 +167,57 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (prefersReducedMotion) {
       renderHeroTyped(fullLen);
+      heroText.classList.add("hero-typed-complete");
     } else {
       renderHeroTyped(0);
-      let typed = 0;
-      const startDelay = 520;
-      setTimeout(() => {
-        const typeTimer = setInterval(() => {
-          typed += 1;
-          renderHeroTyped(typed);
-          if (typed >= fullLen) {
-            clearInterval(typeTimer);
+      let count = 0;
+      let phase = "typing-full"; // typing-full -> hold -> deleting-name -> typing-name
+
+      function tickHeroType() {
+        if (document.hidden) {
+          setTimeout(tickHeroType, 320);
+          return;
+        }
+
+        if (phase === "typing-full" || phase === "typing-name") {
+          count += 1;
+          renderHeroTyped(count);
+          if (count >= fullLen) {
             heroText.classList.add("hero-typed-complete");
+            phase = "hold";
+            setTimeout(tickHeroType, 3800);
+          } else {
+            const delay = phase === "typing-full" ? 48 : 68 + Math.random() * 28;
+            setTimeout(tickHeroType, delay);
           }
-        }, 42);
-      }, startDelay);
+        } else if (phase === "hold") {
+          phase = "deleting-name";
+          setTimeout(tickHeroType, 60);
+        } else if (phase === "deleting-name") {
+          count -= 1;
+          renderHeroTyped(count);
+          // Keep "HI, I'M" anchored on line 1 while smoothly re-typing "SANDANIMNE"
+          if (count <= line1.length + 1) {
+            phase = "typing-name";
+            setTimeout(tickHeroType, 420);
+          } else {
+            setTimeout(tickHeroType, 40);
+          }
+        }
+      }
+
+      setTimeout(tickHeroType, 520);
     }
   }
 
-  // Kinetic Typing & Erasing Role Reel (#role-reel)
+  // Smooth Automated Vertical-Slide Discipline Reel (#role-reel)
   const roleReel = document.getElementById("role-reel");
   if (roleReel) {
     const slides = Array.from(roleReel.querySelectorAll(".role-slide"));
-    const rolePhrases = slides.map((s) => s.textContent.trim()).filter(Boolean);
+    let roleIdx = 0;
+    let rolePaused = false;
 
-    if (rolePhrases.length > 0 && !prefersReducedMotion) {
-      roleReel.innerHTML = `<span class="role-slide active role-typing-stage"><span class="role-typed-text"></span><span class="role-type-caret" aria-hidden="true"></span></span>`;
-      const typedEl = roleReel.querySelector(".role-typed-text");
-      let phraseIdx = 0;
-      let charIdx = 0;
-      let deleting = false;
-      let rolePaused = false;
-
+    if (slides.length > 1 && !prefersReducedMotion) {
       roleReel.addEventListener("mouseenter", () => {
         rolePaused = true;
       });
@@ -205,35 +225,25 @@ document.addEventListener("DOMContentLoaded", () => {
         rolePaused = false;
       });
 
-      function tickRoleType() {
-        if (rolePaused || document.hidden) {
-          setTimeout(tickRoleType, 240);
-          return;
-        }
-        const phrase = rolePhrases[phraseIdx];
-        if (!deleting) {
-          charIdx += 1;
-          if (typedEl) typedEl.textContent = phrase.slice(0, charIdx);
-          if (charIdx >= phrase.length) {
-            deleting = true;
-            setTimeout(tickRoleType, 2350);
-          } else {
-            setTimeout(tickRoleType, 36 + Math.random() * 20);
-          }
-        } else {
-          charIdx -= 1;
-          if (typedEl) typedEl.textContent = phrase.slice(0, Math.max(0, charIdx));
-          if (charIdx <= 0) {
-            deleting = false;
-            phraseIdx = (phraseIdx + 1) % rolePhrases.length;
-            setTimeout(tickRoleType, 260);
-          } else {
-            setTimeout(tickRoleType, 20);
-          }
-        }
-      }
+      setInterval(() => {
+        if (rolePaused || document.hidden) return;
+        const current = slides[roleIdx];
+        const nextIdx = (roleIdx + 1) % slides.length;
+        const next = slides[nextIdx];
 
-      setTimeout(tickRoleType, 860);
+        current.classList.remove("active");
+        current.classList.add("exit");
+
+        next.classList.remove("exit");
+        void next.offsetWidth;
+        next.classList.add("active");
+
+        setTimeout(() => {
+          current.classList.remove("exit");
+        }, 620);
+
+        roleIdx = nextIdx;
+      }, 2900);
     }
   }
 

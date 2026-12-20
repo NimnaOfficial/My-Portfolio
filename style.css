@@ -3358,19 +3358,14 @@ code {
 
 [data-theme="light"] .mega-footer .footer-massive-logo {
     background: linear-gradient(
-        110deg,
-        rgba(226, 232, 248, 0.28) 0%,
-        rgba(255, 255, 255, 0.56) 28%,
-        rgba(167, 139, 250, 0.44) 52%,
-        rgba(34, 211, 238, 0.36) 76%,
-        rgba(226, 232, 248, 0.26) 100%
+        180deg,
+        rgba(206, 214, 234, 0.25) 0%,
+        rgba(164, 174, 204, 0.14) 58%,
+        rgba(120, 130, 165, 0.04) 100%
     );
-    background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: footerWordmarkDrift 14s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 28px rgba(139, 92, 246, 0.22));
 }
 
 /* Multi-Layer Billowing Smoked Mist across Deeper Footer */
@@ -3497,32 +3492,24 @@ code {
     line-height: 0.94;
     letter-spacing: -0.03em;
     background: linear-gradient(
-        110deg,
-        rgba(226, 232, 248, 0.28) 0%,
-        rgba(255, 255, 255, 0.56) 28%,
-        rgba(167, 139, 250, 0.44) 52%,
-        rgba(34, 211, 238, 0.36) 76%,
-        rgba(226, 232, 248, 0.26) 100%
+        180deg,
+        rgba(206, 214, 234, 0.25) 0%,
+        rgba(164, 174, 204, 0.14) 58%,
+        rgba(120, 130, 165, 0.04) 100%
     );
-    background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     user-select: none;
-    animation: footerWordmarkDrift 14s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0 28px rgba(139, 92, 246, 0.22));
 }
 
 [data-theme="light"] .footer-massive-logo {
     background: linear-gradient(
-        110deg,
-        rgba(226, 232, 248, 0.28) 0%,
-        rgba(255, 255, 255, 0.56) 28%,
-        rgba(167, 139, 250, 0.44) 52%,
-        rgba(34, 211, 238, 0.36) 76%,
-        rgba(226, 232, 248, 0.26) 100%
+        180deg,
+        rgba(206, 214, 234, 0.25) 0%,
+        rgba(164, 174, 204, 0.14) 58%,
+        rgba(120, 130, 165, 0.04) 100%
     );
-    background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -5699,40 +5686,9 @@ code {
     font-weight: 600;
 }
 
-/* 2. Kinetic Typography Caret & Subtle Heading Shimmer */
-.role-typing-stage {
-    position: relative !important;
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-}
-
-.role-typed-text {
-    background: var(--grad-spectral);
-    background-size: 260% 260%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: spectralFlow 6s ease-in-out infinite;
-}
-
-.role-type-caret {
-    display: inline-block;
-    width: 2.5px;
-    height: 1.05em;
-    border-radius: 2px;
-    background: linear-gradient(180deg, #22d3ee, #a78bfa);
-    box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
-    animation: caretElectricBlink 0.9s steps(2, start) infinite;
-    flex-shrink: 0;
-}
-
-@keyframes caretElectricBlink {
-    0%, 49% { opacity: 1; }
-    50%, 100% { opacity: 0.15; }
+/* 2. Zero-Shift Hero Typing Height + Subtle Heading Shimmer */
+.huge-text {
+    min-height: 2.06em;
 }
 
 .section-title.kinetic-settled,
