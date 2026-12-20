@@ -6282,14 +6282,14 @@ code {
     }
 }
 
-/* Borderless Internally Scrollable Journey Viewport (10-item cap, zero external box) */
+/* Borderless Internally Scrollable Journey Viewport (10-item cap, hidden scrollbar) */
 .timeline-stream {
     position: relative;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(34, 211, 238, 0.28) transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
     background: transparent;
     border: none;
@@ -6298,20 +6298,9 @@ code {
 }
 
 .timeline-stream::-webkit-scrollbar {
-    width: 4px;
-}
-
-.timeline-stream::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.timeline-stream::-webkit-scrollbar-thumb {
-    background: rgba(34, 211, 238, 0.28);
-    border-radius: 999px;
-}
-
-.timeline-stream::-webkit-scrollbar-thumb:hover {
-    background: rgba(34, 211, 238, 0.56);
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 .timeline-stream.has-scroll-overflow:not(.at-bottom) {
