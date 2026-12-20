@@ -284,40 +284,166 @@ document.addEventListener("DOMContentLoaded", () => {
   const timelineLineProgress = document.getElementById("timeline-line-progress");
   const timelineDots = Array.from(document.querySelectorAll(".timeline-dot"));
 
+  let isBubbleDragging = false;
+  let bubbleJustDragged = false;
+
   function moveNavActivePill(activeLink) {
-    if (!navActivePill) return;
-    if (!activeLink || window.innerWidth <= 900) {
+    if (!navActivePill || isBubbleDragging) return;
+    if (window.innerWidth <= 900) {
       navActivePill.style.opacity = "0";
       return;
     }
-    navActivePill.style.width = `${activeLink.offsetWidth}px`;
-    navActivePill.style.transform = `translate3d(${activeLink.offsetLeft}px, -50%, 0)`;
+    const target = activeLink || navAnchors[0];
+    if (!target) return;
+    navActivePill.style.width = `${target.offsetWidth}px`;
+    navActivePill.style.setProperty("--bubble-x", `${target.offsetLeft}px`);
+    navActivePill.style.setProperty("--bubble-sx", "1");
+    navActivePill.style.setProperty("--bubble-sy", "1");
     navActivePill.style.opacity = "1";
   }
 
-  // iPhone Crystal Liquid Glass 3D Tilt & Caustic Sheen on Center Nav Lens
+  // Draggable & Flexible Apple Liquid Glass Droplet Bubble + 3D Caustic Tilt
   const navLinksLens = document.getElementById("nav-links");
-  if (navLinksLens && isFinePointer && !prefersReducedMotion) {
-    navLinksLens.addEventListener(
-      "pointermove",
-      (e) => {
-        const rect = navLinksLens.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
-        const relY = (e.clientY - rect.top) / Math.max(rect.height, 1);
+  if (navLinksLens && navActivePill) {
+    let pointerDown = false;
+    let startClientX = 0;
+    let lastClientX = 0;
+    let currentDragTarget = null;
+
+    function findNearestNavLink(localCenterX) {
+      let best = navAnchors[0];
+      let bestDist = Infinity;
+      navAnchors.forEach((a) => {
+        const cx = a.offsetLeft + a.offsetWidth / 2;
+        const d = Math.abs(cx - localCenterX);
+        if (d < bestDist) {
+          bestDist = d;
+          best = a;
+        }
+      });
+      return best;
+    }
+
+    navLinksLens.addEventListener("pointerdown", (e) => {
+      if (window.innerWidth <= 900 || e.button !== 0) return;
+      pointerDown = true;
+      isBubbleDragging = false;
+      startClientX = e.clientX;
+      lastClientX = e.clientX;
+      currentDragTarget = findNearestNavLink(
+        e.clientX - navLinksLens.getBoundingClientRect().left
+      );
+      try {
+        navLinksLens.setPointerCapture(e.pointerId);
+      } catch (_) {
+        // Ignore capture failure on unsupported pointer types
+      }
+    });
+
+    navLinksLens.addEventListener("pointermove", (e) => {
+      if (window.innerWidth <= 900) return;
+      const rect = navLinksLens.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+      const relY = (e.clientY - rect.top) / Math.max(rect.height, 1);
+
+      if (!prefersReducedMotion) {
         const rotY = (relX - 0.5) * 6.5;
         const rotX = (0.5 - relY) * 7.5;
         navLinksLens.style.setProperty("--nav-x", `${(relX * 100).toFixed(1)}%`);
         navLinksLens.style.setProperty("--nav-y", `${(relY * 100).toFixed(1)}%`);
         navLinksLens.style.setProperty("--nav-rx", `${rotX.toFixed(2)}deg`);
         navLinksLens.style.setProperty("--nav-ry", `${rotY.toFixed(2)}deg`);
-      },
-      { passive: true }
-    );
+      }
+
+      if (!pointerDown) return;
+
+      const deltaFromStart = Math.abs(e.clientX - startClientX);
+      if (!isBubbleDragging && deltaFromStart > 5) {
+        isBubbleDragging = true;
+        navActivePill.classList.add("is-dragging");
+        navLinksLens.classList.add("is-dragging");
+      }
+
+      if (isBubbleDragging) {
+        const localX = e.clientX - rect.left;
+        const velX = e.clientX - lastClientX;
+        lastClientX = e.clientX;
+
+        const nearest = findNearestNavLink(localX);
+        currentDragTarget = nearest;
+        navAnchors.forEach((a) => a.classList.toggle("drag-hover", a === nearest));
+
+        const bubbleW = nearest ? nearest.offsetWidth : 74;
+        const minX = 5;
+        const maxX = Math.max(minX, rect.width - bubbleW - 5);
+        const clampedX = Math.min(maxX, Math.max(minX, localX - bubbleW / 2));
+
+        // Flexible liquid surface-tension stretch & squish proportional to drag speed
+        const sx = prefersReducedMotion
+          ? 1
+          : 1 + Math.min(0.28, Math.abs(velX) * 0.016);
+        const sy = prefersReducedMotion
+          ? 1
+          : 1 - Math.min(0.14, Math.abs(velX) * 0.008);
+
+        navActivePill.style.opacity = "1";
+        navActivePill.style.width = `${bubbleW}px`;
+        navActivePill.style.setProperty("--bubble-x", `${clampedX.toFixed(1)}px`);
+        navActivePill.style.setProperty("--bubble-sx", sx.toFixed(3));
+        navActivePill.style.setProperty("--bubble-sy", sy.toFixed(3));
+      }
+    });
+
+    function endBubbleDrag(e) {
+      if (!pointerDown) return;
+      pointerDown = false;
+      try {
+        if (navLinksLens.hasPointerCapture(e.pointerId)) {
+          navLinksLens.releasePointerCapture(e.pointerId);
+        }
+      } catch (_) {
+        // Ignore
+      }
+
+      if (isBubbleDragging) {
+        isBubbleDragging = false;
+        bubbleJustDragged = true;
+        setTimeout(() => {
+          bubbleJustDragged = false;
+        }, 120);
+
+        navActivePill.classList.remove("is-dragging");
+        navLinksLens.classList.remove("is-dragging");
+        navAnchors.forEach((a) => a.classList.remove("drag-hover"));
+
+        if (currentDragTarget) {
+          navAnchors.forEach((a) =>
+            a.classList.toggle("active-link", a === currentDragTarget)
+          );
+          moveNavActivePill(currentDragTarget);
+          const href = currentDragTarget.getAttribute("href");
+          if (href) smoothScrollToTarget(href);
+        }
+      }
+    }
+
+    navLinksLens.addEventListener("pointerup", endBubbleDrag);
+    navLinksLens.addEventListener("pointercancel", endBubbleDrag);
+
+    navLinksLens.addEventListener("click", (e) => {
+      if (bubbleJustDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+
     navLinksLens.addEventListener("pointerleave", () => {
-      navLinksLens.style.setProperty("--nav-x", "50%");
-      navLinksLens.style.setProperty("--nav-y", "50%");
-      navLinksLens.style.setProperty("--nav-rx", "0deg");
-      navLinksLens.style.setProperty("--nav-ry", "0deg");
+      if (!isBubbleDragging) {
+        navLinksLens.style.setProperty("--nav-x", "50%");
+        navLinksLens.style.setProperty("--nav-y", "50%");
+        navLinksLens.style.setProperty("--nav-rx", "0deg");
+        navLinksLens.style.setProperty("--nav-ry", "0deg");
+      }
     });
   }
 
@@ -393,6 +519,7 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshAllSlidingBars();
     updateTimelineBeam();
   });
+  refreshAllSlidingBars();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(refreshAllSlidingBars);
   }

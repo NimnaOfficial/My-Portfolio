@@ -181,6 +181,18 @@ main,
     color: #0f111c;
 }
 
+a,
+button,
+input,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+    touch-action: manipulation;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -542,14 +554,14 @@ code {
     left: 0;
     width: 100%;
     z-index: 1000;
-    padding: 14px clamp(16px, 3.6vw, 48px) 0;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) clamp(16px, 3.6vw, 48px) 0;
     perspective: 1200px;
     pointer-events: none;
     transition: padding 320ms var(--ease-expo);
 }
 
 .navbar.scrolled {
-    padding-top: 10px;
+    padding-top: calc(10px + env(safe-area-inset-top, 0px));
 }
 
 /* Completely Transparent Open Top Bar — ZERO outer box, ZERO outer border */
@@ -605,7 +617,7 @@ code {
     animation: spectralFlow 5.5s ease-in-out infinite;
 }
 
-/* True iPhone iOS 26 Crystal-Clear Borderless Liquid Glass Center Capsule */
+/* True Apple iOS 26 Ultra-Transparent Crystal Liquid Glass Center Capsule */
 .nav-links {
     position: relative;
     display: flex;
@@ -614,19 +626,35 @@ code {
     padding: 5px 7px;
     border-radius: 999px;
     border: none;
-    background: rgba(255, 255, 255, 0.028);
-    backdrop-filter: blur(22px) saturate(220%) brightness(1.08);
-    -webkit-backdrop-filter: blur(22px) saturate(220%) brightness(1.08);
+    background: rgba(255, 255, 255, 0.012);
+    -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
+    backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
     box-shadow:
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
-        inset 0 -1px 0.5px rgba(255, 255, 255, 0.06),
-        inset 1px 0 0.5px rgba(255, 255, 255, 0.12),
-        0 14px 36px -14px rgba(0, 0, 0, 0.34);
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0.5px rgba(255, 255, 255, 0.05),
+        0 8px 26px -12px rgba(0, 0, 0, 0.24);
     transform: rotateX(var(--nav-rx, 0deg)) rotateY(var(--nav-ry, 0deg)) translateZ(0);
     transform-style: preserve-3d;
     will-change: transform;
     overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
     transition: transform 280ms var(--ease-expo), background-color 280ms ease, box-shadow 300ms ease;
+}
+
+.nav-links.is-dragging {
+    cursor: grabbing;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav-links {
+        background: rgba(12, 14, 26, 0.78);
+    }
+    [data-theme="light"] .nav-links {
+        background: rgba(255, 255, 255, 0.86);
+    }
 }
 
 /* Flowing Crystal Caustic Glint inside the Liquid Glass Pill */
@@ -638,21 +666,21 @@ code {
     pointer-events: none;
     z-index: 0;
     background: radial-gradient(
-        180px circle at var(--nav-x, 50%) var(--nav-y, 50%),
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(34, 211, 238, 0.07) 44%,
+        170px circle at var(--nav-x, 50%) var(--nav-y, 50%),
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(34, 211, 238, 0.05) 44%,
         transparent 74%
     );
 }
 
 [data-theme="light"] .nav-links {
-    background: rgba(255, 255, 255, 0.34);
-    backdrop-filter: blur(22px) saturate(200%) brightness(1.04);
-    -webkit-backdrop-filter: blur(22px) saturate(200%) brightness(1.04);
+    background: rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.02);
+    backdrop-filter: blur(8px) saturate(165%) brightness(1.02);
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.96),
-        inset 0 -1px 1px rgba(15, 17, 28, 0.05),
-        0 12px 32px -14px rgba(15, 17, 28, 0.14);
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0.5px rgba(15, 17, 28, 0.04),
+        0 8px 24px -12px rgba(15, 17, 28, 0.12);
 }
 
 .nav-links a {
@@ -661,14 +689,15 @@ code {
     padding: 7px 13px;
     font-size: 0.85rem;
     font-weight: 500;
-    color: rgba(244, 245, 250, 0.78);
+    color: rgba(244, 245, 250, 0.82);
     white-space: nowrap;
     border-radius: 999px;
-    transition: color 200ms ease, transform 200ms var(--ease-expo);
+    -webkit-user-drag: none;
+    transition: color 180ms ease, transform 200ms var(--ease-expo);
 }
 
 [data-theme="light"] .nav-links a {
-    color: rgba(15, 17, 28, 0.72);
+    color: rgba(15, 17, 28, 0.76);
 }
 
 @media (hover: hover) {
@@ -677,45 +706,77 @@ code {
     }
 }
 
-.nav-links a.active-link {
+.nav-links a.active-link,
+.nav-links a.drag-hover {
     color: var(--text-primary);
 }
 
-/* Pure Crystal Water-Droplet Active Lens */
+/* Draggable & Elastic Crystal Liquid Water-Droplet Bubble */
 .nav-active-pill {
     position: absolute;
     top: 50%;
     left: 0;
-    height: 32px;
+    height: 33px;
     width: 0;
     border-radius: 999px;
     background: radial-gradient(
-        ellipse 85% 90% at 32% 20%,
-        rgba(255, 255, 255, 0.28) 0%,
-        rgba(255, 255, 255, 0.07) 62%,
-        rgba(34, 211, 238, 0.09) 100%
+        ellipse 88% 92% at 32% 18%,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.045) 58%,
+        rgba(34, 211, 238, 0.075) 100%
     );
     box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.48),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.08),
-        0 4px 14px -4px rgba(0, 0, 0, 0.28);
+        inset 0 1px 1px rgba(255, 255, 255, 0.52),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.09),
+        0 4px 16px -4px rgba(0, 0, 0, 0.24);
     opacity: 0;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: grab;
     z-index: 1;
-    transform: translate3d(0, -50%, 0);
-    transition: transform 380ms var(--ease-expo), width 380ms var(--ease-expo), opacity 220ms ease;
+    transform: translate3d(var(--bubble-x, 0px), -50%, 0) scaleX(var(--bubble-sx, 1)) scaleY(var(--bubble-sy, 1));
+    transition:
+        transform 440ms cubic-bezier(0.34, 1.48, 0.64, 1),
+        width 400ms cubic-bezier(0.34, 1.42, 0.64, 1),
+        height 220ms var(--ease-expo),
+        box-shadow 220ms ease,
+        opacity 200ms ease;
+}
+
+.nav-active-pill.is-dragging {
+    cursor: grabbing;
+    height: 37px;
+    transition: height 160ms var(--ease-expo), box-shadow 160ms ease;
+    background: radial-gradient(
+        ellipse 90% 95% at 32% 16%,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.07) 55%,
+        rgba(34, 211, 238, 0.14) 100%
+    );
+    box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.72),
+        inset 0 -1.5px 2px rgba(34, 211, 238, 0.25),
+        0 8px 24px -4px rgba(34, 211, 238, 0.28);
 }
 
 [data-theme="light"] .nav-active-pill {
     background: radial-gradient(
-        ellipse 85% 90% at 32% 20%,
-        rgba(255, 255, 255, 0.94) 0%,
-        rgba(255, 255, 255, 0.56) 72%,
+        ellipse 88% 92% at 32% 18%,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.38) 65%,
         rgba(8, 145, 178, 0.08) 100%
     );
     box-shadow:
         inset 0 1px 1px #ffffff,
-        0 4px 12px -4px rgba(15, 17, 28, 0.14);
+        0 4px 14px -4px rgba(15, 17, 28, 0.14);
+}
+
+[data-theme="light"] .nav-active-pill.is-dragging {
+    background: radial-gradient(
+        ellipse 90% 95% at 32% 16%,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(255, 255, 255, 0.56) 62%,
+        rgba(8, 145, 178, 0.14) 100%
+    );
 }
 
 .nav-actions {
@@ -1104,11 +1165,12 @@ code {
 
 .hero {
     position: relative;
-    min-height: 100svh;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: calc(var(--nav-h) + 32px);
+    padding-top: calc(var(--nav-h) + 32px + env(safe-area-inset-top, 0px));
     padding-bottom: 84px;
     padding-inline: clamp(20px, 4.5vw, 56px);
 }
@@ -3384,7 +3446,7 @@ code {
 
 .footer-massive-logo {
     font-family: var(--font-display);
-    font-size: clamp(1.85rem, 7.6vw, 7.2rem);
+    font-size: clamp(1.38rem, 7.6vw, 7.2rem);
     font-weight: 800;
     line-height: 0.94;
     letter-spacing: -0.03em;
@@ -4757,6 +4819,43 @@ code {
 
     .hamburger {
         display: flex;
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .theme-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .navbar.scrolled {
+        background: linear-gradient(
+            180deg,
+            rgba(5, 5, 10, 0.82) 0%,
+            rgba(5, 5, 10, 0.46) 72%,
+            rgba(5, 5, 10, 0) 100%
+        );
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
+        backdrop-filter: blur(10px) saturate(150%);
+        padding-bottom: 10px;
+    }
+
+    [data-theme="light"] .navbar.scrolled {
+        background: linear-gradient(
+            180deg,
+            rgba(247, 246, 242, 0.88) 0%,
+            rgba(247, 246, 242, 0.56) 72%,
+            rgba(247, 246, 242, 0) 100%
+        );
+    }
+
+    /* ============================================================
+       MOBILE-UX-OPTIMIZER: COMPLETE CENTER-ALIGNED SYMMETRIC FLOW
+       (Strictly <= 900px — Desktop > 900px stays 100% untouched)
+       ============================================================ */
+
+    .section-padding {
+        padding-block: clamp(64px, 9vh, 96px);
     }
 
     .section-intro,
@@ -4770,8 +4869,169 @@ code {
         grid-template-columns: 1fr;
     }
 
-    .csx-aperture-stage {
-        min-height: 280px;
+    /* 1. HERO — Perfectly Centered Mobile Stage */
+    .hero-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .hero-live-line {
+        justify-content: center;
+        text-align: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .huge-text {
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .role-reel-wrap {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .role-reel-viewport {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .role-slide {
+        left: 0;
+        right: 0;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .subtitle {
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .audience-lens-block {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .lens-bar-row {
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .lens-signals {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .hero-actions .btn-primary,
+    .hero-actions .hero-text-action,
+    .portal-actions .btn-primary,
+    .portal-actions .hero-text-action,
+    .proj-action-btns .btn-primary,
+    .proj-action-btns .btn-secondary,
+    .proof-controls .btn-primary,
+    .proof-controls .hero-text-action {
+        min-height: 44px;
+    }
+
+    /* 2. ABOUT & TELEMETRY — Centered Editorial Symmetry */
+    .about-editorial,
+    .about-lead,
+    .about-prose {
+        text-align: center;
+        align-items: center;
+    }
+
+    .open-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 18px;
+    }
+
+    .metric-col {
+        align-items: center;
+        text-align: center;
+        padding-left: 0;
+        padding-top: 14px;
+    }
+
+    .metric-col::before {
+        left: 50%;
+        top: 0;
+        bottom: auto;
+        width: 36px;
+        height: 2px;
+        transform: translateX(-50%);
+        background: var(--grad-beam);
+    }
+
+    /* 3. SECTION HEADERS & PROOF LAB — Centered */
+    .section-intro {
+        text-align: center;
+        justify-items: center;
+    }
+
+    .section-subtext {
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .proof-toolbar {
+        display: flex;
+        justify-content: center;
+    }
+
+    .proof-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .proof-headline-group {
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .proof-controls {
+        justify-content: center;
+    }
+
+    .proof-readout-strip {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .proof-facts {
+        justify-content: center;
+    }
+
+    .data-pic-title {
+        text-align: center;
+    }
+
+    .meter-head {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .meter-note {
+        text-align: center;
     }
 
     .gate-pipeline {
@@ -4779,47 +5039,72 @@ code {
         gap: 10px;
     }
 
-    .lens-bar-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+    .gate-step {
+        align-items: center;
+        text-align: center;
+        padding: 14px 12px;
     }
 
-    .open-metrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px 20px;
+    .gate-step::before {
+        left: 50%;
+        top: 0;
+        bottom: auto;
+        width: 44px;
+        height: 2.5px;
+        transform: translateX(-50%);
     }
 
-    .contact-right {
-        grid-template-columns: 1fr;
-        gap: 26px;
+    /* 4. JOURNEY TIMELINE — Centered Mobile Editorial Cards */
+    .journey-section {
+        text-align: center;
     }
 
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
+    .timeline-stream {
+        padding-left: 0;
+        gap: 16px;
     }
 
-    .modal-skills-grid {
-        grid-template-columns: 1fr;
+    .timeline-spine,
+    .timeline-dot {
+        display: none;
     }
 
-    .input-row {
-        grid-template-columns: 1fr;
-        gap: 22px;
+    .timeline-entry {
+        padding: 22px 14px;
+        text-align: center;
     }
 
-    .map-wrapper {
-        height: 320px;
+    .timeline-entry::after {
+        left: 15%;
+        right: 15%;
+        background: linear-gradient(90deg, transparent, var(--hairline-strong), transparent);
     }
 
+    .timeline-meta {
+        justify-content: center;
+    }
+
+    .timeline-body {
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .inline-tags {
+        justify-content: center;
+    }
+
+    /* 5. CORE FOCUS ACCORDION — Touch-Friendly & Balanced */
     .accordion-header {
-        grid-template-columns: 38px minmax(0, 1fr) 24px;
-        gap: 12px;
+        grid-template-columns: 36px minmax(0, 1fr) 28px;
+        gap: 10px;
+        min-height: 56px;
+        text-align: left;
     }
 
     .accordion-content p {
-        padding: 0 8px 24px 50px;
+        padding: 0 12px 24px;
+        text-align: center;
+        margin-inline: auto;
     }
 
     .tab-bar-wrap {
@@ -4827,6 +5112,7 @@ code {
         flex-wrap: nowrap;
         overflow-x: auto;
         max-width: 100%;
+        margin-inline: auto;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
     }
@@ -4835,12 +5121,50 @@ code {
         display: none;
     }
 
-    /* Projects Mobile Flat Horizontal Filmstrip (disable 3D isometric tilt on touch) */
+    .tab-btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* 6. PROJECTS — Centered Mobile Info + Snap Horizontal Filmstrip */
+    .project-bar-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .project-bar-left {
+        justify-content: center;
+    }
+
     .proj-layout {
         flex-direction: column;
-        align-items: stretch;
+        align-items: center;
+        text-align: center;
         min-height: auto;
-        gap: 32px;
+        gap: 30px;
+    }
+
+    .proj-info-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .proj-tags {
+        justify-content: center;
+    }
+
+    .proj-description {
+        text-align: center;
+        margin-inline: auto;
+    }
+
+    .proj-action-btns {
+        justify-content: center;
     }
 
     .proj-thumbnails-wrapper {
@@ -4861,6 +5185,8 @@ code {
         overflow-x: auto;
         overflow-y: hidden;
         padding: 8px 0;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
         mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
     }
@@ -4869,7 +5195,7 @@ code {
         flex-direction: row;
         gap: 12px;
         width: max-content;
-        padding: 12px 6px;
+        padding: 12px 12px;
         transform: none;
     }
 
@@ -4877,6 +5203,7 @@ code {
         width: 245px;
         flex-shrink: 0;
         padding: 10px 12px;
+        scroll-snap-align: center;
         transform: none !important;
     }
 
@@ -4885,15 +5212,139 @@ code {
         height: 56px;
     }
 
+    /* 7. CSx-PEDIA DIMENSIONAL PORTAL — Centered */
+    .csx-aperture-stage {
+        min-height: 270px;
+    }
+
+    .csx-gate-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .portal-lead {
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .csx-pillars {
+        width: 100%;
+        max-width: 460px;
+    }
+
+    .csx-pillar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 6px;
+        padding: 14px 16px;
+    }
+
+    .csx-pillar::before {
+        left: 50%;
+        top: 0;
+        bottom: auto;
+        width: 44px;
+        height: 2.5px;
+        transform: translateX(-50%) scaleX(0);
+    }
+
+    .csx-pillar.active {
+        transform: none;
+    }
+
+    .csx-pillar.active::before {
+        transform: translateX(-50%) scaleX(1);
+    }
+
+    .portal-actions {
+        justify-content: center;
+    }
+
+    /* 8. CONTACT & FOOTER — Centered & iOS-Safe */
+    .contact-top-grid,
+    .contact-left {
+        text-align: center;
+        justify-items: center;
+    }
+
+    .contact-right {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        text-align: center;
+    }
+
+    .info-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .email-action-row {
+        justify-content: center;
+    }
+
+    .social-links-small {
+        align-items: center;
+    }
+
+    .map-wrapper {
+        height: 300px;
+    }
+
     .form-overlap-card {
         width: 94%;
         margin-top: -70px;
         padding: 36px 20px;
     }
 
+    .input-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form fields */
+    .input-group input,
+    .input-group textarea,
+    .cmd-input {
+        font-size: 16px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .footer-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-open-links {
+        align-items: center;
+    }
+
+    .mega-footer {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* 9. MODALS & FLOATING CONTROLS WITH SAFE-AREA INSETS */
+    .modal-skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-card {
+        max-height: 90dvh;
+    }
+
     .demo-window-shell {
         width: 96vw;
-        height: 88vh;
+        height: 88dvh;
         border-radius: 16px;
     }
 
@@ -4906,46 +5357,41 @@ code {
     }
 
     .demo-ext-btn {
-        padding: 6px 10px;
-        font-size: 0.68rem;
+        padding: 8px 12px;
+        font-size: 0.7rem;
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
     }
 
     .bg-pattern-btn {
-        left: 16px;
-        bottom: 20px;
-        padding: 8px 13px;
-        font-size: 0.65rem;
+        left: calc(16px + env(safe-area-inset-left, 0px));
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        padding: 9px 14px;
+        min-height: 44px;
+        font-size: 0.66rem;
     }
 
-    .index-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 20px 6px;
-    }
-
-    .role-reel-wrap {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .role-reel-viewport {
-        width: 100%;
+    .back-to-top {
+        right: calc(16px + env(safe-area-inset-right, 0px));
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        width: 44px;
+        height: 44px;
     }
 
     .hud-toast {
-        top: auto;
-        bottom: 24px;
+        top: calc(74px + env(safe-area-inset-top, 0px));
+        bottom: auto;
         right: 16px;
         left: 16px;
         justify-content: center;
+        text-align: center;
     }
 }
 
 @media (max-width: 480px) {
     .hero {
-        padding-top: calc(var(--nav-h) + 24px);
+        padding-top: calc(var(--nav-h) + 24px + env(safe-area-inset-top, 0px));
         padding-bottom: 64px;
     }
 
@@ -4977,7 +5423,7 @@ code {
     }
 
     .hero-actions {
-        gap: 12px 20px;
+        gap: 12px 18px;
     }
 
     .btn-primary {
@@ -4989,25 +5435,9 @@ code {
         grid-template-columns: 1fr;
     }
 
-    .timeline-stream {
-        padding-left: 26px;
-    }
-
-    .timeline-dot {
-        left: -20px;
-    }
-
-    .timeline-entry {
-        padding: 20px 10px;
-    }
-
     .tab-btn {
         padding: 7px 11px;
         font-size: 0.72rem;
-    }
-
-    .project-bar-top {
-        gap: 12px;
     }
 
     .scroll-cue {
@@ -5021,16 +5451,13 @@ code {
     .lens-signals {
         font-size: 0.72rem;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
+        text-align: center;
         gap: 6px;
     }
 
     .lens-sep {
         display: none;
-    }
-
-    .scope-output {
-        padding-left: 16px;
     }
 }
 
