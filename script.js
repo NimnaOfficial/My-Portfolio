@@ -9,8 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isFinePointer =
-    window.matchMedia &&
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    !window.matchMedia ||
+    window.matchMedia("(any-pointer: fine)").matches ||
+    !window.matchMedia("(pointer: coarse)").matches;
 
   // =========================================================
   // 1. ZERO-SMEAR THEME ENGINE (DARK OBSIDIAN / ALABASTER PEARL)
@@ -240,51 +241,21 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 6. SMOOTH SCROLLING (LENIS) & INTERNAL ANCHOR SYNC
+  // 6. PURE NATIVE ZERO-LAG SCROLL & SMOOTH ANCHOR JUMPS
   // =========================================================
-  let lenis = null;
-  if (typeof Lenis !== "undefined" && !prefersReducedMotion) {
-    try {
-      lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smooth: true,
-        smoothTouch: false,
-        touchMultiplier: 1.7,
-      });
-
-      lenis.on("scroll", () => {
-        revealAboveOrInView();
-        if (typeof updateScrollState === "function") updateScrollState();
-      });
-
-      function raf(time) {
-        if (!document.hidden && lenis) {
-          lenis.raf(time);
-        }
-        requestAnimationFrame(raf);
-      }
-      requestAnimationFrame(raf);
-    } catch (_) {
-      lenis = null;
-    }
-  }
+  // Native browser wheel/touchpad momentum is untouched (zero scroll-jacking lag).
+  const lenis = null;
 
   function smoothScrollToTarget(selector) {
+    const behavior = prefersReducedMotion ? "auto" : "smooth";
     if (!selector || selector === "#") {
-      if (lenis) lenis.scrollTo(0, { duration: 1.0 });
-      else window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior });
       return;
     }
     const targetEl = document.querySelector(selector);
     if (!targetEl) return;
-    if (lenis) {
-      lenis.scrollTo(targetEl, { offset: -74, duration: 1.05 });
-    } else {
-      const top =
-        targetEl.getBoundingClientRect().top + window.pageYOffset - 74;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
+    const top = targetEl.getBoundingClientRect().top + window.pageYOffset - 74;
+    window.scrollTo({ top, behavior });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -380,7 +351,18 @@ document.addEventListener("DOMContentLoaded", () => {
     updateTimelineBeam();
   }
 
-  window.addEventListener("scroll", updateScrollState, { passive: true });
+  let scrollRafPending = false;
+  function onNativeScroll() {
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+      updateScrollState();
+      revealAboveOrInView();
+      scrollRafPending = false;
+    });
+  }
+
+  window.addEventListener("scroll", onNativeScroll, { passive: true });
   window.addEventListener("resize", () => {
     refreshAllSlidingBars();
     updateTimelineBeam();
@@ -1008,65 +990,138 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 13. FINE-POINTER TACTICAL HUD CURSOR
+  // 13. RESTORED SIGNATURE TACTICAL RGB CROSSHAIR HUD CURSOR
   // =========================================================
   const hudCursor = document.getElementById("hud-cursor");
   const hudData = document.getElementById("hud-data");
 
-  if (hudCursor && isFinePointer && !prefersReducedMotion) {
-    let mouseX = -100;
-    let mouseY = -100;
-    let curX = -100;
-    let curY = -100;
-    let cursorVisible = false;
+  if (hudCursor && hudData && isFinePointer && !prefersReducedMotion) {
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let cursorX = mouseX;
+    let cursorY = mouseY;
+    let currentRotation = 0;
+    let rotationVelocity = 0;
+    let hudHasMoved = false;
+    let idleTimeout = null;
+    const hudSpeed = 0.52;
 
     window.addEventListener(
-      "pointermove",
+      "mousemove",
       (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        if (!cursorVisible) {
-          cursorVisible = true;
-          curX = mouseX;
-          curY = mouseY;
-          hudCursor.classList.add("visible");
+
+        if (!hudHasMoved) {
+          cursorX = mouseX;
+          cursorY = mouseY;
+          hudHasMoved = true;
+          hudCursor.classList.add("is-ready");
+        }
+
+        hudCursor.classList.remove("is-idle");
+
+        clearTimeout(idleTimeout);
+        idleTimeout = setTimeout(() => {
+          if (!hudCursor.classList.contains("active-target")) {
+            hudCursor.classList.add("is-idle");
+          }
+        }, 180);
+
+        if (!hudCursor.classList.contains("active-target")) {
+          hudData.textContent = `SYS.ONLINE // X:${Math.round(mouseX)} Y:${Math.round(mouseY)}`;
         }
       },
       { passive: true }
     );
 
-    document.addEventListener("mouseleave", () => {
-      cursorVisible = false;
-      hudCursor.classList.remove("visible");
+    document.documentElement.addEventListener("mouseleave", () => {
+      hudCursor.classList.remove("is-ready");
     });
+
+    document.documentElement.addEventListener("mouseenter", () => {
+      if (hudHasMoved) hudCursor.classList.add("is-ready");
+    });
+
+    window.addEventListener(
+      "touchstart",
+      () => {
+        hudCursor.classList.remove("is-ready");
+      },
+      { passive: true }
+    );
 
     document.addEventListener(
       "pointerover",
       (e) => {
-        const interactive = e.target.closest(
-          "a, button, .accordion-header, .thumb-card, .pub-row, .index-row"
+        const el = e.target.closest(
+          "a, button, .thumb-card, .accordion-header, .pub-row, .index-row, input, textarea, .hamburger"
         );
-        hudCursor.classList.toggle("active", Boolean(interactive));
-        if (hudData) {
-          if (e.target.closest("#projects")) hudData.textContent = "CINEMA.STAGE";
-          else if (e.target.closest("#research")) hudData.textContent = "CSX.NODE";
-          else if (e.target.closest("#journey")) hudData.textContent = "TIMELINE";
-          else if (e.target.closest("#contact")) hudData.textContent = "TX.LINK";
-          else hudData.textContent = interactive ? "ENGAGE" : "SYS.ONLINE";
+        if (!el) return;
+        hudCursor.classList.add("active-target");
+        hudCursor.classList.remove("is-idle");
+
+        let actionText = "[ TARGET_LOCKED ]";
+        if (el.tagName === "A") actionText = "[ NAV_LINK_DETECTED ]";
+        if (el.classList.contains("thumb-card")) actionText = "[ ACCESS_PROJECT_DB ]";
+        if (el.classList.contains("index-row")) actionText = "[ REPOSITORY_NODE ]";
+        if (el.classList.contains("pub-row")) actionText = "[ CSx_RESEARCH_NODE ]";
+        if (el.closest("#proof")) actionText = "[ LIVE_PROOF_TRACE ]";
+        if (el.id === "bg-pattern-btn") actionText = "[ SWITCH_FIELD_PATTERN ]";
+        if (el.tagName === "INPUT" || el.tagName === "TEXTAREA")
+          actionText = "[ AWAITING_KEYSTROKES ]";
+        if (el.classList.contains("accordion-header"))
+          actionText = "[ EXPAND_MODULE ]";
+
+        hudData.textContent = actionText;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "pointerout",
+      (e) => {
+        const fromEl = e.target.closest(
+          "a, button, .thumb-card, .accordion-header, .pub-row, .index-row, input, textarea, .hamburger"
+        );
+        if (!fromEl) return;
+        const toEl = e.relatedTarget
+          ? e.relatedTarget.closest?.(
+              "a, button, .thumb-card, .accordion-header, .pub-row, .index-row, input, textarea, .hamburger"
+            )
+          : null;
+        if (!toEl) {
+          hudCursor.classList.remove("active-target");
+          hudData.textContent = `SYS.ONLINE // X:${Math.round(mouseX)} Y:${Math.round(mouseY)}`;
         }
       },
       { passive: true }
     );
 
-    function renderCursor() {
-      if (cursorVisible && !document.hidden) {
-        curX += (mouseX - curX) * 0.22;
-        curY += (mouseY - curY) * 0.22;
-        hudCursor.style.transform = `translate3d(${curX - 9}px, ${curY - 9}px, 0)`;
+    function animateHUD() {
+      if (!document.hidden && hudHasMoved) {
+        const velX = mouseX - cursorX;
+        const velY = mouseY - cursorY;
+
+        cursorX += velX * hudSpeed;
+        cursorY += velY * hudSpeed;
+
+        hudCursor.style.transform = `translate3d(${(cursorX - 12).toFixed(1)}px, ${(cursorY - 12).toFixed(1)}px, 0)`;
+
+        const dragX = velX * -0.15;
+        const dragY = velY * -0.15;
+        const targetSpinSpeed = velX * -0.4;
+        rotationVelocity += (targetSpinSpeed - rotationVelocity) * 0.15;
+        currentRotation += rotationVelocity;
+
+        hudCursor.style.setProperty("--vx", `${dragX.toFixed(2)}px`);
+        hudCursor.style.setProperty("--vy", `${dragY.toFixed(2)}px`);
+        hudCursor.style.setProperty("--rot", `${currentRotation.toFixed(2)}deg`);
       }
-      requestAnimationFrame(renderCursor);
+      requestAnimationFrame(animateHUD);
     }
-    requestAnimationFrame(renderCursor);
+
+    requestAnimationFrame(animateHUD);
   }
 
   // =========================================================
@@ -1186,8 +1241,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "<strong>End-to-end delivery</strong> from database schema to deployed UI",
         "<strong>Direct response &lt; 24h IST</strong> via scope brief or email",
       ],
-      ctaLabel: "Scope your project ↓",
-      ctaHref: "#scope-builder",
+      ctaLabel: "Start your project ↓",
+      ctaHref: "#contact",
       proofTab: "agentgate",
       projectIndex: 1,
       toast: "VIEW // TAILORED FOR CLIENTS & FOUNDERS",
@@ -1499,106 +1554,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 16C. INTERACTIVE CLIENT PROJECT SCOPE BLUEPRINT (#scope-builder)
-  // =========================================================
-  const trackBtns = Array.from(document.querySelectorAll("#scope-tracks .scope-chip"));
-  const horizonBtns = Array.from(document.querySelectorAll("#scope-horizons .scope-chip"));
-  const scopeTitle = document.getElementById("scope-title");
-  const scopeDesc = document.getElementById("scope-desc");
-  const scopeRef = document.getElementById("scope-ref");
-  const scopePrefillBtn = document.getElementById("scope-prefill-btn");
-
-  const scopeBlueprints = {
-    fullstack: {
-      title: "Production Full-Stack Web & Edge SaaS",
-      desc: "React 19 / Next.js 14 or Vanilla ES6+ frontend paired with TypeScript, Spring Boot or Node.js APIs, PostgreSQL / Turso Edge DB, and zero-downtime cloud CI/CD.",
-      ref: "Shipped proof: CSx-PEDIA · AnyGPA WASI · AgentGate HUD",
-    },
-    backend: {
-      title: "Distributed Microservices & Polyglot APIs",
-      desc: "Spring Boot 3.x + Spring Cloud Gateway, Eureka discovery, RabbitMQ / Redis messaging, Quad-Protocol routing (REST, GraphQL, gRPC, SOAP), and Oracle / MongoDB persistence.",
-      ref: "Shipped proof: SmartMove Transit · CropAssist · CSx-PEDIA",
-    },
-    systems: {
-      title: "High-Performance Rust, C++20 & Protocol Engineering",
-      desc: "Memory-safe Rust workspaces, zero-copy binary framing, WebAssembly SDKs, native OS kernel/process utilities, and low-latency C++20/Lua native audio/video plugins.",
-      ref: "Shipped proof: HyperII v3.0 (12 Crates) · GhostPort OS · VST3/OpenFX",
-    },
-    ai: {
-      title: "Air-Gapped Neural Inference & Zero-Trust AI Gateways",
-      desc: "Offline INT8 ONNX model quantization, Whisper+LoRA speech pipelines, PyTorch SIREN/KAN workloads, and Choreo IAM OIDC/JWKS policy-gated AI agent boundaries.",
-      ref: "Shipped proof: Sinhala ASR v1.0 · AgentGate · PixMath Studio",
-    },
-    iot: {
-      title: "Dual-Core ESP32 FreeRTOS SCADA & Native Android",
-      desc: "Fail-safe hardware FSM interlocks, pulsed sensor DSP, Firebase + Local LAN WebSocket bridges, and pure-black OLED Kotlin 2.2 Jetpack Compose Material 3 mobile control.",
-      ref: "Shipped proof: AquaIntel IoT v13.0 · TechFix Edge · InstaPulse",
-    },
-    role: {
-      title: "Software Engineering Internship or Junior Systems Role",
-      desc: "NIBM HNDSE undergraduate (COHNDSE26.1F-004) with commercial hardware diagnostics experience, IEEE & CSSL membership, IEEEXtreme 20.0 (1,111.73 pts), and 27+ shipped repositories.",
-      ref: "Verified credentials: Official Dec 2026 CV · GitHub (@NimnaOfficial)",
-    },
-  };
-
-  const horizonLabels = {
-    sprint: "Focused Sprint (1–2 weeks)",
-    build: "End-to-End Build (1–2 months)",
-    longterm: "Long-Term Engagement / Team Role",
-  };
-
-  let activeTrack = "fullstack";
-  let activeHorizon = "sprint";
-
-  function renderScopeBlueprint() {
-    const bp = scopeBlueprints[activeTrack];
-    if (!bp) return;
-    if (scopeTitle) scopeTitle.textContent = bp.title;
-    if (scopeDesc) scopeDesc.textContent = bp.desc;
-    if (scopeRef) scopeRef.textContent = bp.ref;
-  }
-
-  trackBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeTrack = btn.getAttribute("data-track") || "fullstack";
-      trackBtns.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-      renderScopeBlueprint();
-    });
-  });
-
-  horizonBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeHorizon = btn.getAttribute("data-horizon") || "sprint";
-      horizonBtns.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle("active", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
-    });
-  });
-
-  if (scopePrefillBtn) {
-    scopePrefillBtn.addEventListener("click", () => {
-      const bp = scopeBlueprints[activeTrack];
-      const msgEl = document.getElementById("contact-message");
-      const nameEl = document.getElementById("contact-name");
-      if (msgEl && bp) {
-        msgEl.value = `Scope: ${bp.title}\nHorizon: ${horizonLabels[activeHorizon]}\nReference stack: ${bp.ref}\n\nDetails: `;
-      }
-      smoothScrollToTarget("#contact-form");
-      setTimeout(() => {
-        if (nameEl) nameEl.focus();
-      }, 450);
-      showToast("BRIEF PRE-FILLED // READY TO SEND");
-    });
-  }
-
-  // =========================================================
-  // 16D. WEB3FORMS ASYNC TRANSMISSION FORM (BETTER-WRITING RECOVERY)
+  // 16C. WEB3FORMS ASYNC TRANSMISSION FORM (BETTER-WRITING RECOVERY)
   // =========================================================
   const contactForm = document.getElementById("contact-form");
   const contactSubmitBtn = document.getElementById("contact-submit-btn");
@@ -1772,6 +1728,15 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "Inspect & download K_G_L_Sandanimne_ResumeFNL.pdf",
       cat: "Action",
       action: () => openResumeModal(),
+    },
+    {
+      title: "Switch Interactive Background Pattern",
+      sub: "Cycle Vortex Constellation · Elastic Wave Mesh · Quantum Flux",
+      cat: "Action",
+      action: () => {
+        const btn = document.getElementById("bg-pattern-btn");
+        if (btn) btn.click();
+      },
     },
     {
       title: "Toggle Obsidian Dark / Alabaster Light Grading",
@@ -1950,195 +1915,517 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================
-  // 18. VOLUMETRIC AURORA RIBBON + NEURAL CONSTELLATION CANVAS
+  // 18. TOUCHABLE FLEXIBLE 3-PATTERN INTERACTIVE BACKGROUND ENGINE
+  //     Modes: VORTEX CONSTELLATION · ELASTIC WAVE MESH · QUANTUM FLUX
   // =========================================================
   const canvas = document.getElementById("antigravity-canvas");
-  if (canvas) {
+  const bgPatternBtn = document.getElementById("bg-pattern-btn");
+  const bgPatternLabel = document.getElementById("bg-pattern-label");
+
+  const PATTERN_MODES = [
+    { key: "vortex", label: "FIELD: VORTEX", toast: "BACKGROUND // VORTEX CONSTELLATION" },
+    { key: "mesh", label: "FIELD: ELASTIC MESH", toast: "BACKGROUND // ELASTIC WAVE MESH" },
+    { key: "flux", label: "FIELD: QUANTUM FLUX", toast: "BACKGROUND // QUANTUM FLUX FIELD" },
+  ];
+  let patternModeIdx = 0;
+
+  if (canvas && typeof canvas.getContext === "function") {
     const ctx = canvas.getContext("2d");
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let particles = [];
+    let vortexParticles = [];
+    let meshCols = 0;
+    let meshRows = 0;
+    let meshNodes = [];
     let ripples = [];
-    let pointer = { x: -9999, y: -9999 };
     let t = 0;
 
+    const pointer = {
+      x: -9999,
+      y: -9999,
+      vx: 0,
+      vy: 0,
+      active: false,
+      radius: 175,
+    };
+
+    function spawnRipple(x, y) {
+      if (prefersReducedMotion) return;
+      ripples.push({ x, y, r: 8, alpha: 0.62, hue: "cyan" });
+      ripples.push({ x, y, r: 2, alpha: 0.42, hue: "violet" });
+      if (ripples.length > 8) ripples.splice(0, ripples.length - 8);
+    }
+
+    function updatePointer(x, y) {
+      if (pointer.active) {
+        pointer.vx = Math.max(-28, Math.min(28, x - pointer.x));
+        pointer.vy = Math.max(-28, Math.min(28, y - pointer.y));
+      }
+      pointer.x = x;
+      pointer.y = y;
+      pointer.active = true;
+    }
+
+    window.addEventListener(
+      "mousemove",
+      (e) => updatePointer(e.clientX, e.clientY),
+      { passive: true }
+    );
+    window.addEventListener(
+      "mouseout",
+      () => {
+        pointer.active = false;
+        pointer.x = -9999;
+        pointer.y = -9999;
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "click",
+      (e) => spawnRipple(e.clientX, e.clientY),
+      { passive: true }
+    );
+    window.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches && e.touches.length > 0) {
+          const touch = e.touches[0];
+          updatePointer(touch.clientX, touch.clientY);
+          spawnRipple(touch.clientX, touch.clientY);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches.length > 0) {
+          updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      "touchend",
+      () => {
+        pointer.active = false;
+        pointer.x = -9999;
+        pointer.y = -9999;
+      },
+      { passive: true }
+    );
+
+    if (bgPatternBtn) {
+      bgPatternBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        patternModeIdx = (patternModeIdx + 1) % PATTERN_MODES.length;
+        const mode = PATTERN_MODES[patternModeIdx];
+        if (bgPatternLabel) bgPatternLabel.textContent = mode.label;
+        spawnRipple(window.innerWidth / 2, window.innerHeight / 2);
+        showToast(mode.toast);
+      });
+    }
+
+    class VortexParticle {
+      constructor(spreadFull = false) {
+        this.reset(spreadFull);
+      }
+      reset(spreadFull = false) {
+        this.angle = Math.random() * Math.PI * 2;
+        this.radius = spreadFull
+          ? Math.random() * (Math.max(width, height) * 0.62)
+          : Math.random() * 90;
+        this.speed = Math.random() * 0.42 + 0.08;
+        this.size = Math.random() * 2.1 + 0.7;
+        this.spin = (Math.random() - 0.5) * 0.0009;
+        this.hue = Math.random() < 0.45 ? "violet" : Math.random() < 0.8 ? "cyan" : "rose";
+        this.x = width / 2;
+        this.y = height / 2;
+      }
+      update() {
+        this.radius += this.speed;
+        this.angle += this.spin;
+        this.speed = Math.min(this.speed * 1.0014, 2.15);
+
+        let tx = width / 2 + Math.cos(this.angle) * this.radius;
+        let ty = height / 2 + Math.sin(this.angle) * this.radius;
+
+        // Touchable magnetic swirl + repulsion around pointer or finger
+        if (pointer.active) {
+          const dx = pointer.x - tx;
+          const dy = pointer.y - ty;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.001 && dist < pointer.radius) {
+            const force = (pointer.radius - dist) / pointer.radius;
+            const nx = dx / dist;
+            const ny = dy / dist;
+            // Repel radially + swirl tangentially for flexible liquid feel
+            tx -= nx * force * 34 + ny * force * 14;
+            ty -= ny * force * 34 - nx * force * 14;
+          }
+        }
+
+        // Click shockwave kick
+        for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
+          const rp = ripples[rIdx];
+          const rdx = tx - rp.x;
+          const rdy = ty - rp.y;
+          const rDist = Math.hypot(rdx, rdy);
+          if (rDist > 0.001 && Math.abs(rDist - rp.r) < 34) {
+            const push = (1 - Math.abs(rDist - rp.r) / 34) * rp.alpha * 22;
+            tx += (rdx / rDist) * push;
+            ty += (rdy / rDist) * push;
+          }
+        }
+
+        this.x = tx;
+        this.y = ty;
+
+        if (this.x < -30 || this.x > width + 30 || this.y < -30 || this.y > height + 30) {
+          this.reset(false);
+        }
+      }
+      draw(isLight) {
+        const alpha = Math.min(isLight ? 0.62 : 0.92, this.radius / 260 + 0.12);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        if (this.hue === "cyan") {
+          ctx.fillStyle = isLight ? `rgba(8, 145, 178, ${alpha})` : `rgba(34, 211, 238, ${alpha})`;
+        } else if (this.hue === "rose") {
+          ctx.fillStyle = isLight ? `rgba(219, 39, 119, ${alpha * 0.85})` : `rgba(244, 114, 182, ${alpha * 0.85})`;
+        } else {
+          ctx.fillStyle = isLight ? `rgba(109, 40, 217, ${alpha})` : `rgba(168, 85, 247, ${alpha})`;
+        }
+        ctx.fill();
+      }
+    }
+
+    function buildMesh() {
+      const spacing = width < 640 ? 64 : 74;
+      meshCols = Math.ceil(width / spacing) + 2;
+      meshRows = Math.ceil(height / spacing) + 2;
+      meshNodes = [];
+      for (let r = 0; r < meshRows; r++) {
+        for (let c = 0; c < meshCols; c++) {
+          const bx = c * spacing - spacing * 0.5;
+          const by = r * spacing - spacing * 0.5;
+          meshNodes.push({ bx, by, x: bx, y: by, vx: 0, vy: 0 });
+        }
+      }
+    }
+
     function resizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = width < 640 ? 28 : width < 1100 ? 44 : 62;
-      particles = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.34,
-        vy: (Math.random() - 0.5) * 0.34,
-        r: 1.1 + Math.random() * 1.7,
-        hue: i % 3 === 0 ? "cyan" : i % 3 === 1 ? "violet" : "rose",
-        phase: Math.random() * Math.PI * 2,
-      }));
+      const count = width < 768 ? 90 : 210;
+      vortexParticles = Array.from({ length: count }, () => new VortexParticle(true));
+      buildMesh();
     }
 
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    if (isFinePointer) {
-      window.addEventListener(
-        "pointermove",
-        (e) => {
-          pointer.x = e.clientX;
-          pointer.y = e.clientY;
-        },
-        { passive: true }
+    // Lightweight GPU-friendly volumetric color wash painted inside the single canvas
+    function drawAmbientGrading(isLight) {
+      const g1 = ctx.createRadialGradient(
+        width * 0.14 + Math.sin(t * 0.35) * 40,
+        height * 0.16 + Math.cos(t * 0.3) * 30,
+        0,
+        width * 0.14,
+        height * 0.16,
+        Math.max(width, height) * 0.52
       );
-      window.addEventListener(
-        "pointerdown",
-        (e) => {
-          if (prefersReducedMotion) return;
-          ripples.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 0.42 });
-          if (ripples.length > 5) ripples.shift();
-        },
-        { passive: true }
+      g1.addColorStop(0, isLight ? "rgba(109, 40, 217, 0.085)" : "rgba(124, 58, 237, 0.16)");
+      g1.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, width, height);
+
+      const g2 = ctx.createRadialGradient(
+        width * 0.86 + Math.cos(t * 0.28) * 40,
+        height * 0.45 + Math.sin(t * 0.32) * 35,
+        0,
+        width * 0.86,
+        height * 0.45,
+        Math.max(width, height) * 0.48
       );
+      g2.addColorStop(0, isLight ? "rgba(8, 145, 178, 0.075)" : "rgba(6, 182, 212, 0.12)");
+      g2.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, width, height);
+
+      // Soft interactive pointer aura glow
+      if (pointer.active) {
+        const gp = ctx.createRadialGradient(
+          pointer.x,
+          pointer.y,
+          0,
+          pointer.x,
+          pointer.y,
+          190
+        );
+        gp.addColorStop(0, isLight ? "rgba(8, 145, 178, 0.10)" : "rgba(34, 211, 238, 0.11)");
+        gp.addColorStop(0.55, isLight ? "rgba(109, 40, 217, 0.04)" : "rgba(139, 92, 246, 0.05)");
+        gp.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = gp;
+        ctx.fillRect(pointer.x - 190, pointer.y - 190, 380, 380);
+      }
     }
 
-    function drawVolumetricRibbons(isLight) {
-      const ribbonDefs = [
-        {
-          yBase: height * 0.28,
-          amp: 48,
-          freq: 0.0022,
-          speed: 0.55,
-          color: isLight ? "rgba(109, 40, 217, 0.08)" : "rgba(139, 92, 246, 0.14)",
-          width: 2.4,
-        },
-        {
-          yBase: height * 0.56,
-          amp: 58,
-          freq: 0.0018,
-          speed: -0.42,
-          color: isLight ? "rgba(8, 145, 178, 0.08)" : "rgba(34, 211, 238, 0.13)",
-          width: 2.0,
-        },
-        {
-          yBase: height * 0.78,
-          amp: 36,
-          freq: 0.0026,
-          speed: 0.32,
-          color: isLight ? "rgba(219, 39, 119, 0.06)" : "rgba(244, 114, 182, 0.095)",
-          width: 1.6,
-        },
+    function drawVortexMode(isLight) {
+      const nearPointer = [];
+      for (let i = 0; i < vortexParticles.length; i++) {
+        const p = vortexParticles[i];
+        if (!prefersReducedMotion) p.update();
+        p.draw(isLight);
+
+        if (pointer.active && nearPointer.length < 28) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          if (dx * dx + dy * dy < 32400) {
+            nearPointer.push(p);
+          }
+        }
+      }
+
+      // Live glowing constellation triangulation around pointer/finger
+      if (nearPointer.length > 1) {
+        for (let i = 0; i < nearPointer.length; i++) {
+          const a = nearPointer[i];
+          // Connect directly to pointer touch core
+          const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          if (dp < 150) {
+            ctx.beginPath();
+            ctx.moveTo(pointer.x, pointer.y);
+            ctx.lineTo(a.x, a.y);
+            ctx.strokeStyle = isLight
+              ? `rgba(8, 145, 178, ${(1 - dp / 150) * 0.24})`
+              : `rgba(34, 211, 238, ${(1 - dp / 150) * 0.34})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < nearPointer.length; j++) {
+            const b = nearPointer[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 120) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = isLight
+                ? `rgba(109, 40, 217, ${(1 - d / 120) * 0.26})`
+                : `rgba(167, 139, 250, ${(1 - d / 120) * 0.34})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+      }
+    }
+
+    function drawElasticMeshMode(isLight) {
+      // Spring-elastic flexible geometric mesh that bends under cursor/touch & shockwaves
+      for (let i = 0; i < meshNodes.length; i++) {
+        const n = meshNodes[i];
+        const waveX = Math.sin(t * 1.1 + n.by * 0.012) * 7;
+        const waveY = Math.cos(t * 0.95 + n.bx * 0.012) * 7;
+        let tx = n.bx + waveX;
+        let ty = n.by + waveY;
+
+        if (pointer.active) {
+          const dx = tx - pointer.x;
+          const dy = ty - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0.001 && dist < 210) {
+            const f = (1 - dist / 210) * (1 - dist / 210);
+            tx += (dx / dist) * f * 48 + pointer.vx * f * 0.55;
+            ty += (dy / dist) * f * 48 + pointer.vy * f * 0.55;
+          }
+        }
+
+        for (let rIdx = 0; rIdx < ripples.length; rIdx++) {
+          const rp = ripples[rIdx];
+          const rdx = tx - rp.x;
+          const rdy = ty - rp.y;
+          const rDist = Math.hypot(rdx, rdy);
+          if (rDist > 0.001 && Math.abs(rDist - rp.r) < 42) {
+            const push = (1 - Math.abs(rDist - rp.r) / 42) * rp.alpha * 30;
+            tx += (rdx / rDist) * push;
+            ty += (rdy / rDist) * push;
+          }
+        }
+
+        // Smooth spring ease
+        n.vx = (n.vx + (tx - n.x) * 0.14) * 0.78;
+        n.vy = (n.vy + (ty - n.y) * 0.14) * 0.78;
+        n.x += n.vx;
+        n.y += n.vy;
+      }
+
+      // Draw flexible horizontal & vertical mesh lines
+      ctx.lineWidth = 0.85;
+      for (let r = 0; r < meshRows; r++) {
+        for (let c = 0; c < meshCols; c++) {
+          const idx = r * meshCols + c;
+          const n = meshNodes[idx];
+          const near = pointer.active
+            ? Math.max(0, 1 - Math.hypot(n.x - pointer.x, n.y - pointer.y) / 220)
+            : 0;
+
+          if (c + 1 < meshCols) {
+            const right = meshNodes[idx + 1];
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(right.x, right.y);
+            ctx.strokeStyle = near > 0.05
+              ? isLight
+                ? `rgba(8, 145, 178, ${0.12 + near * 0.42})`
+                : `rgba(34, 211, 238, ${0.14 + near * 0.52})`
+              : isLight
+              ? "rgba(109, 40, 217, 0.11)"
+              : "rgba(139, 92, 246, 0.14)";
+            ctx.stroke();
+          }
+
+          if (r + 1 < meshRows) {
+            const down = meshNodes[idx + meshCols];
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(down.x, down.y);
+            ctx.strokeStyle = near > 0.05
+              ? isLight
+                ? `rgba(109, 40, 217, ${0.12 + near * 0.38})`
+                : `rgba(167, 139, 250, ${0.14 + near * 0.48})`
+              : isLight
+              ? "rgba(109, 40, 217, 0.09)"
+              : "rgba(139, 92, 246, 0.12)";
+            ctx.stroke();
+          }
+
+          // Glowing node joints near touch/pointer
+          if (near > 0.12) {
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, 1.6 + near * 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = isLight
+              ? `rgba(8, 145, 178, ${0.35 + near * 0.55})`
+              : `rgba(34, 211, 238, ${0.4 + near * 0.6})`;
+            ctx.fill();
+          }
+        }
+      }
+    }
+
+    function drawQuantumFluxMode(isLight) {
+      // Flexible harmonic ribbons + cursor-deflected wave crests
+      const ribbons = [
+        { y: height * 0.24, amp: 52, freq: 0.0024, sp: 0.7, col: isLight ? "rgba(109, 40, 217, 0.22)" : "rgba(139, 92, 246, 0.28)" },
+        { y: height * 0.44, amp: 64, freq: 0.0019, sp: -0.52, col: isLight ? "rgba(8, 145, 178, 0.22)" : "rgba(34, 211, 238, 0.28)" },
+        { y: height * 0.64, amp: 48, freq: 0.0028, sp: 0.44, col: isLight ? "rgba(219, 39, 119, 0.16)" : "rgba(244, 114, 182, 0.22)" },
+        { y: height * 0.82, amp: 38, freq: 0.0022, sp: -0.36, col: isLight ? "rgba(109, 40, 217, 0.16)" : "rgba(167, 139, 250, 0.22)" },
       ];
 
-      ribbonDefs.forEach((rb, idx) => {
+      ribbons.forEach((rb, idx) => {
         ctx.beginPath();
-        ctx.strokeStyle = rb.color;
-        ctx.lineWidth = rb.width;
-        for (let x = 0; x <= width; x += 28) {
-          const y =
-            rb.yBase +
-            Math.sin(x * rb.freq + t * rb.speed + idx * 1.4) * rb.amp +
-            Math.cos(x * rb.freq * 0.5 - t * 0.35) * (rb.amp * 0.45);
+        ctx.strokeStyle = rb.col;
+        ctx.lineWidth = 1.8;
+        for (let x = 0; x <= width; x += 22) {
+          let y =
+            rb.y +
+            Math.sin(x * rb.freq + t * rb.sp + idx * 1.3) * rb.amp +
+            Math.cos(x * rb.freq * 0.5 - t * 0.4) * (rb.amp * 0.4);
+          if (pointer.active) {
+            const dx = x - pointer.x;
+            const dy = y - pointer.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 220) {
+              const bend = (1 - dist / 220) * 65;
+              y += dy >= 0 ? bend : -bend;
+            }
+          }
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
       });
-    }
 
-    function drawFrame() {
-      ctx.clearRect(0, 0, width, height);
-      const isLight = rootEl.getAttribute("data-theme") === "light";
-
-      // 1. Subtle volumetric spectral ribbons
-      drawVolumetricRibbons(isLight);
-
-      // 2. Neural constellation nodes & proximity links
-      const linkDist = width < 768 ? 110 : 148;
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        if (!prefersReducedMotion) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < -20) p.x = width + 20;
-          if (p.x > width + 20) p.x = -20;
-          if (p.y < -20) p.y = height + 20;
-          if (p.y > height + 20) p.y = -20;
-
-          // Gentle pointer field deflection (guarded against zero distance)
-          const dx = p.x - pointer.x;
-          const dy = p.y - pointer.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 0.001 && dist < 135) {
-            const push = (1 - dist / 135) * 0.45;
-            p.x += (dx / dist) * push;
-            p.y += (dy / dist) * push;
+      // Interactive pivoting magnetic vector needles
+      const step = width < 768 ? 72 : 84;
+      for (let y = step * 0.5; y < height; y += step) {
+        for (let x = step * 0.5; x < width; x += step) {
+          let angle = Math.sin(x * 0.004 + t * 0.6) + Math.cos(y * 0.004 - t * 0.5);
+          let len = 9;
+          let alpha = isLight ? 0.18 : 0.22;
+          if (pointer.active) {
+            const dx = pointer.x - x;
+            const dy = pointer.y - y;
+            const d = Math.hypot(dx, dy);
+            if (d < 230) {
+              const weight = 1 - d / 230;
+              angle = Math.atan2(dy, dx);
+              len = 9 + weight * 14;
+              alpha = (isLight ? 0.22 : 0.28) + weight * 0.55;
+            }
           }
-        }
-
-        const pulse = 0.55 + 0.45 * Math.sin(t * 1.4 + p.phase);
-        const dotColor =
-          p.hue === "cyan"
-            ? isLight
-              ? `rgba(8, 145, 178, ${0.38 * pulse})`
-              : `rgba(34, 211, 238, ${0.55 * pulse})`
-            : p.hue === "violet"
-            ? isLight
-              ? `rgba(109, 40, 217, ${0.34 * pulse})`
-              : `rgba(167, 139, 250, ${0.52 * pulse})`
-            : isLight
-            ? `rgba(219, 39, 119, ${0.26 * pulse})`
-            : `rgba(244, 114, 182, ${0.42 * pulse})`;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = dotColor;
-        ctx.fill();
-
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const d = Math.hypot(p.x - q.x, p.y - q.y);
-          if (d < linkDist) {
-            const alpha = (1 - d / linkDist) * (isLight ? 0.12 : 0.16);
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = isLight
-              ? `rgba(109, 40, 217, ${alpha})`
-              : `rgba(139, 92, 246, ${alpha})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
-          }
+          ctx.beginPath();
+          ctx.moveTo(x - Math.cos(angle) * len * 0.5, y - Math.sin(angle) * len * 0.5);
+          ctx.lineTo(x + Math.cos(angle) * len * 0.5, y + Math.sin(angle) * len * 0.5);
+          ctx.strokeStyle = isLight
+            ? `rgba(8, 145, 178, ${alpha})`
+            : `rgba(34, 211, 238, ${alpha})`;
+          ctx.lineWidth = 1.25;
+          ctx.stroke();
         }
       }
+    }
 
-      // 3. Click energy signal ripples
+    function drawRipples(isLight) {
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
-        rp.r += 4.2;
-        rp.alpha *= 0.945;
+        rp.r += 5.2;
+        rp.alpha *= 0.94;
         if (rp.alpha <= 0.015) {
           ripples.splice(i, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = isLight
-          ? `rgba(8, 145, 178, ${rp.alpha})`
-          : `rgba(34, 211, 238, ${rp.alpha})`;
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle =
+          rp.hue === "violet"
+            ? isLight
+              ? `rgba(109, 40, 217, ${rp.alpha})`
+              : `rgba(167, 139, 250, ${rp.alpha})`
+            : isLight
+            ? `rgba(8, 145, 178, ${rp.alpha})`
+            : `rgba(34, 211, 238, ${rp.alpha})`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
     }
 
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const isLight = rootEl.getAttribute("data-theme") === "light";
+
+      drawAmbientGrading(isLight);
+
+      const modeKey = PATTERN_MODES[patternModeIdx].key;
+      if (modeKey === "vortex") drawVortexMode(isLight);
+      else if (modeKey === "mesh") drawElasticMeshMode(isLight);
+      else drawQuantumFluxMode(isLight);
+
+      drawRipples(isLight);
+      pointer.vx *= 0.85;
+      pointer.vy *= 0.85;
+    }
+
     function animateCanvas() {
       if (!document.hidden) {
-        t += 0.012;
+        t += 0.016;
         drawFrame();
       }
       requestAnimationFrame(animateCanvas);
