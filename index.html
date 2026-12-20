@@ -701,175 +701,182 @@
             <button class="tab-btn timeline-filter-chip" data-tfilter="systems">Systems, Protocol &amp; Cloud</button>
         </div>
 
-        <div class="timeline-stream" id="timeline-container">
-            <div class="timeline-spine" aria-hidden="true">
-                <div class="timeline-spine-fill" id="timeline-line-progress"></div>
+        <div class="timeline-stream" id="timeline-container" tabindex="0" aria-label="Engineering Journey — Latest to Oldest">
+            <div class="timeline-inner" id="timeline-inner">
+                <div class="timeline-spine" aria-hidden="true">
+                    <div class="timeline-spine-fill" id="timeline-line-progress"></div>
+                </div>
+
+                <!-- MILESTONE 1 (LATEST) -->
+                <article class="timeline-item reveal-up" data-index="0" data-tcategory="systems">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">DEC 2026 — PRESENT</span>
+                            <span class="timeline-flag">LATEST · ZERO-TRUST AI GATEWAY</span>
+                        </div>
+                        <h3>AgentGate — Enterprise Policy-Gated AI Agent Gateway</h3>
+                        <p class="timeline-org">agentgatex.vercel.app • Choreo Cloud IAM &amp; API Management</p>
+                        <p class="timeline-body">Built an enterprise safety boundary that governs autonomous AI agents before they can trigger business tools—combining cryptographic identity checks (Choreo Cloud IAM), strict permission rules, automatic rate limiting, forensic audit logs, and an interactive 3D monitoring dashboard.</p>
+                        <div class="inline-tags">Zero-Trust OIDC <span>·</span> Choreo IAM <span>·</span> RS256 JWKS <span>·</span> OpenAPI 3.0.3 <span>·</span> React 19 HUD</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 2 -->
+                <article class="timeline-item reveal-up" data-index="1" data-tcategory="research">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">NOV — DEC 2026</span>
+                            <span class="timeline-flag">0.00% TEST ERROR · SMART HARDWARE</span>
+                        </div>
+                        <h3>Sinhala ASR Enterprise Suite v1.0 &amp; AquaIntel IoT v13.0</h3>
+                        <p class="timeline-org">Air-Gapped ONNX Speech AI • NIBM HNDSE Robotics Capstone</p>
+                        <p class="timeline-body">Trained a 100% offline Sinhala speech-to-text engine achieving 0.00% test error in a compact 90.5 MB package that runs 5.5x faster than live speech—complete with native plugins for DaVinci Resolve, Premiere Pro, OBS, and audio DAWs. Also shipped AquaIntel IoT v13.0, a fail-safe smart water-tank controller with a real-time Android app.</p>
+                        <div class="inline-tags">INT8 ONNX <span>·</span> Whisper LoRA <span>·</span> OpenFX / VST3 <span>·</span> ESP32 FreeRTOS <span>·</span> Jetpack Compose</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 3 -->
+                <article class="timeline-item reveal-up" data-index="2" data-tcategory="systems">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">OCT 2026 — PRESENT</span>
+                            <span class="timeline-flag">V3.0.0 GA · 12-MODULE RUST</span>
+                        </div>
+                        <h3>HyperII v3.0 Protocol, CSx-PEDIA &amp; PixMath Studio</h3>
+                        <p class="timeline-org">crates.io/crates/hyperii • @hyperii/client • csx-pedia.vercel.app</p>
+                        <p class="timeline-body">Designed and led <strong>HyperII v3.0</strong>, a 12-module Rust networking protocol built for quantum-safe encryption and high-speed browser integration—published v3.0.0 GA on crates.io and npm. Also launched CSx-PEDIA's cybersecurity research portal and PixMath's real-time GPU equation studio.</p>
+                        <div class="inline-tags">Rust 12-Crate <span>·</span> Post-Quantum KEM <span>·</span> WASM SDK <span>·</span> Quad-Protocol <span>·</span> WebGL2 / PyTorch</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 4 -->
+                <article class="timeline-item reveal-up" data-index="3" data-tcategory="research">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">OCT — NOV 2026</span>
+                            <span class="timeline-flag">N = 322 EMPIRICAL PUBLICATION</span>
+                        </div>
+                        <h3>Empirical Sociotechnical Research Publication</h3>
+                        <p class="timeline-org">School of Computing &amp; Engineering, NIBM Sri Lanka</p>
+                        <p class="timeline-body">Authored a 32-page data-driven research paper, <em>"The Impact of Algorithmic Social Media on Digital Media Addiction"</em>, surveying 322 participants in IBM SPSS—demonstrating that algorithmic engagement loops statistically explain 51.8% of variance (<i>R</i><sup>2</sup> = 0.518, <i>p</i> &lt; 0.001).</p>
+                        <div class="inline-tags">IBM SPSS v27 <span>·</span> OLS Regression <span>·</span> One-Way ANOVA <span>·</span> Chi-Square</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 5 -->
+                <article class="timeline-item reveal-up" data-index="4" data-tcategory="research">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">AUG — OCT 2026</span>
+                            <span class="timeline-flag">IEEE &amp; CSSL · 1,111.73 PTS</span>
+                        </div>
+                        <h3>IEEE &amp; CSSL Memberships + IEEEXtreme 20.0</h3>
+                        <p class="timeline-org">IEEE NIBM Student Branch • CSSL GenZ Chapter • Team DarkModeDevs</p>
+                        <p class="timeline-body">Joined the Institute of Electrical and Electronics Engineers (IEEE) and the Computer Society of Sri Lanka (CSSL). Competed in IEEE's 24-hour global algorithmic programming competition (IEEEXtreme 20.0), achieving <strong>1,111.73 points</strong>.</p>
+                        <div class="inline-tags">IEEE Student Member <span>·</span> CSSL GenZ Chapter <span>·</span> IEEEXtreme 20.0 <span>·</span> Competitive Algorithms</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 6 -->
+                <article class="timeline-item reveal-up" data-index="5" data-tcategory="systems">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">JUN — OCT 2026</span>
+                            <span class="timeline-flag">SYSTEMS, EDGE &amp; MICROSERVICES</span>
+                        </div>
+                        <h3>Systems, Edge WASI &amp; Distributed Microservices Wave</h3>
+                        <p class="timeline-org">GhostPort OS • SmartMove • TechFix • CropAssist • AnyGPA • EDU. 0</p>
+                        <p class="timeline-body">Shipped six production-style systems across desktop, mobile, and cloud: GhostPort (system process utility), SmartMove (national bus transit platform), TechFix (Cloudflare-backed Android repair tracker), CropAssist (farm supply network), AnyGPA (AI grade scanner), and EDU. 0 (automated study-deck Telegram bot).</p>
+                        <div class="inline-tags">C++20 Kernel <span>·</span> Spring Cloud <span>·</span> Cloudflare D1 <span>·</span> Wasmer WASI <span>·</span> MongoDB</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 7 -->
+                <article class="timeline-item reveal-up" data-index="6" data-tcategory="research">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">MAY 2026</span>
+                            <span class="timeline-flag">20,000 RETAIL OUTLETS</span>
+                        </div>
+                        <h3>Data Storm 7.0 — Medallion Demand Lakehouse</h3>
+                        <p class="timeline-org">OCTAVE (John Keells Group) • Team CODE BLOODED</p>
+                        <p class="timeline-body">Built a retail demand forecasting model under national competition pressure for John Keells Group's OCTAVE division—analyzing out-of-stock patterns and local foot traffic across 20,000 Sri Lankan retail outlets.</p>
+                        <div class="inline-tags">Data Storm 7.0 <span>·</span> Medallion Lakehouse <span>·</span> Parquet <span>·</span> Geospatial ML <span>·</span> OCTAVE</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 8 -->
+                <article class="timeline-item reveal-up" data-index="7" data-tcategory="academic">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">APR 2026 — PRESENT</span>
+                            <span class="timeline-flag">HDSE 26.1F COHORT</span>
+                        </div>
+                        <h3>Higher National Diploma in Software Engineering</h3>
+                        <p class="timeline-org">National Institute of Business Management (NIBM Colombo 07)</p>
+                        <p class="timeline-body">Advancing across distributed microservices, polyglot databases (Oracle 21c + MongoDB), concurrent systems programming, robotics/embedded IoT, and empirical computing statistics. Registration: <code>COHNDSE26.1F-004</code>.</p>
+                        <div class="inline-tags">Distributed Systems <span>·</span> Rust &amp; C++20 <span>·</span> Spring Cloud <span>·</span> Oracle 21c <span>·</span> Embedded IoT</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 9 -->
+                <article class="timeline-item reveal-up" data-index="8" data-tcategory="academic">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">FEB 2025 — FEB 2026</span>
+                            <span class="timeline-flag">30-CLASS UML DEFENSE</span>
+                        </div>
+                        <h3>Diploma in Software Engineering (Cohort DSE 25.1)</h3>
+                        <p class="timeline-org">NIBM Colombo 07 • Academic Examination Panel Defense</p>
+                        <p class="timeline-body">Transitioned into multi-tier enterprise architecture—developing and defending relational database schemas, 30+ class UML architectures, and full-stack software systems (Lanka Washing Hybrid ERP, AutoHub E-Commerce, Smart Crop Supply) before examination panels.</p>
+                        <div class="inline-tags">Enterprise Architecture <span>·</span> 30+ Class UML <span>·</span> Java 21 Swing <span>·</span> PHP 8.2 PDO <span>·</span> MySQL</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 10 -->
+                <article class="timeline-item reveal-up" data-index="9" data-tcategory="academic">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">AUG 2024 — JAN 2025</span>
+                            <span class="timeline-flag">INDUSTRY EXPERIENCE</span>
+                        </div>
+                        <h3>Associate — Hardware Systems &amp; Diagnostics</h3>
+                        <p class="timeline-org">MD Computers (Pvt) Ltd • Homagama, Sri Lanka</p>
+                        <p class="timeline-body">Assembled, configured, and stress-tested custom desktop PC workstations across CPUs, motherboards, GPUs, memory, and power supplies. Diagnosed and resolved hardware, BIOS/UEFI, driver, and OS faults across laptops and desktops while overseeing component testing and warranty validation.</p>
+                        <div class="inline-tags">Custom PC Engineering <span>·</span> BIOS / UEFI Diagnostics <span>·</span> OS Troubleshooting <span>·</span> Hardware Validation</div>
+                    </div>
+                </article>
+
+                <!-- MILESTONE 11 (OLDEST — SCROLLED BELOW 10-ITEM VIEWPORT) -->
+                <article class="timeline-item reveal-up" data-index="10" data-tcategory="academic">
+                    <div class="timeline-dot" aria-hidden="true"></div>
+                    <div class="timeline-entry">
+                        <div class="timeline-meta">
+                            <span class="timeline-date">JUN 2024 — NOV 2024</span>
+                            <span class="timeline-flag">FOUNDATIONS &amp; LEADERSHIP</span>
+                        </div>
+                        <h3>Foundation in Software Engineering &amp; Intensive Leadership</h3>
+                        <p class="timeline-org">NIBM Colombo 07 • British Way English Academy (50-Day Residential Camp)</p>
+                        <p class="timeline-body">Completed a 50-day full-time residential English &amp; Leadership immersion before entering NIBM's Software Engineering Foundation. Mastered computer architecture, memory models, discrete mathematics, and Cisco Networking Academy (Get Connected) credentials.</p>
+                        <div class="inline-tags">NIBM Foundation <span>·</span> British Way Academy <span>·</span> Cisco NetAcad <span>·</span> Computer Architecture</div>
+                    </div>
+                </article>
             </div>
+        </div>
 
-            <!-- MILESTONE 1 -->
-            <article class="timeline-item reveal-up" data-index="0" data-tcategory="academic">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">JUN 2024 — NOV 2024</span>
-                        <span class="timeline-flag">FOUNDATIONS &amp; LEADERSHIP</span>
-                    </div>
-                    <h3>Foundation in Software Engineering &amp; Intensive Leadership</h3>
-                    <p class="timeline-org">NIBM Colombo 07 • British Way English Academy (50-Day Residential Camp)</p>
-                    <p class="timeline-body">Completed a 50-day full-time residential English &amp; Leadership immersion before entering NIBM's Software Engineering Foundation. Mastered computer architecture, memory models, discrete mathematics, and Cisco Networking Academy (Get Connected) credentials.</p>
-                    <div class="inline-tags">NIBM Foundation <span>·</span> British Way Academy <span>·</span> Cisco NetAcad <span>·</span> Computer Architecture</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 2 -->
-            <article class="timeline-item reveal-up" data-index="1" data-tcategory="academic">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">AUG 2024 — JAN 2025</span>
-                        <span class="timeline-flag">INDUSTRY EXPERIENCE</span>
-                    </div>
-                    <h3>Associate — Hardware Systems &amp; Diagnostics</h3>
-                    <p class="timeline-org">MD Computers (Pvt) Ltd • Homagama, Sri Lanka</p>
-                    <p class="timeline-body">Assembled, configured, and stress-tested custom desktop PC workstations across CPUs, motherboards, GPUs, memory, and power supplies. Diagnosed and resolved hardware, BIOS/UEFI, driver, and OS faults across laptops and desktops while overseeing component testing and warranty validation.</p>
-                    <div class="inline-tags">Custom PC Engineering <span>·</span> BIOS / UEFI Diagnostics <span>·</span> OS Troubleshooting <span>·</span> Hardware Validation</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 3 -->
-            <article class="timeline-item reveal-up" data-index="2" data-tcategory="academic">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">FEB 2025 — FEB 2026</span>
-                        <span class="timeline-flag">30-CLASS UML DEFENSE</span>
-                    </div>
-                    <h3>Diploma in Software Engineering (Cohort DSE 25.1)</h3>
-                    <p class="timeline-org">NIBM Colombo 07 • Academic Examination Panel Defense</p>
-                    <p class="timeline-body">Transitioned into multi-tier enterprise architecture—developing and defending relational database schemas, 30+ class UML architectures, and full-stack software systems (Lanka Washing Hybrid ERP, AutoHub E-Commerce, Smart Crop Supply) before examination panels.</p>
-                    <div class="inline-tags">Enterprise Architecture <span>·</span> 30+ Class UML <span>·</span> Java 21 Swing <span>·</span> PHP 8.2 PDO <span>·</span> MySQL</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 4 -->
-            <article class="timeline-item reveal-up" data-index="3" data-tcategory="academic">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">APR 2026 — PRESENT</span>
-                        <span class="timeline-flag">HDSE 26.1F COHORT</span>
-                    </div>
-                    <h3>Higher National Diploma in Software Engineering</h3>
-                    <p class="timeline-org">National Institute of Business Management (NIBM Colombo 07)</p>
-                    <p class="timeline-body">Advancing across distributed microservices, polyglot databases (Oracle 21c + MongoDB), concurrent systems programming, robotics/embedded IoT, and empirical computing statistics. Registration: <code>COHNDSE26.1F-004</code>.</p>
-                    <div class="inline-tags">Distributed Systems <span>·</span> Rust &amp; C++20 <span>·</span> Spring Cloud <span>·</span> Oracle 21c <span>·</span> Embedded IoT</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 5 -->
-            <article class="timeline-item reveal-up" data-index="4" data-tcategory="research">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">MAY 2026</span>
-                        <span class="timeline-flag">20,000 RETAIL OUTLETS</span>
-                    </div>
-                    <h3>Data Storm 7.0 — Medallion Demand Lakehouse</h3>
-                    <p class="timeline-org">OCTAVE (John Keells Group) • Team CODE BLOODED</p>
-                    <p class="timeline-body">Built a retail demand forecasting model under national competition pressure for John Keells Group's OCTAVE division—analyzing out-of-stock patterns and local foot traffic across 20,000 Sri Lankan retail outlets.</p>
-                    <div class="inline-tags">Data Storm 7.0 <span>·</span> Medallion Lakehouse <span>·</span> Parquet <span>·</span> Geospatial ML <span>·</span> OCTAVE</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 6 -->
-            <article class="timeline-item reveal-up" data-index="5" data-tcategory="systems">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">JUN — OCT 2026</span>
-                        <span class="timeline-flag">KERNEL, EDGE &amp; MICROSERVICES</span>
-                    </div>
-                    <h3>Systems, Edge WASI &amp; Distributed Microservices Wave</h3>
-                    <p class="timeline-org">GhostPort OS • SmartMove • TechFix • CropAssist • AnyGPA • EDU. 0</p>
-                    <p class="timeline-body">Shipped six production-style systems across desktop, mobile, and cloud: GhostPort (system process utility), SmartMove (national bus transit platform), TechFix (Cloudflare-backed Android repair tracker), CropAssist (farm supply network), AnyGPA (AI grade scanner), and EDU. 0 (automated study-deck Telegram bot).</p>
-                    <div class="inline-tags">C++20 Kernel <span>·</span> Spring Cloud <span>·</span> Cloudflare D1 <span>·</span> Wasmer WASI <span>·</span> MongoDB</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 7 -->
-            <article class="timeline-item reveal-up" data-index="6" data-tcategory="research">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">AUG — OCT 2026</span>
-                        <span class="timeline-flag">IEEE &amp; CSSL · 1,111.73 PTS</span>
-                    </div>
-                    <h3>IEEE &amp; CSSL Memberships + IEEEXtreme 20.0</h3>
-                    <p class="timeline-org">IEEE NIBM Student Branch • CSSL GenZ Chapter • Team DarkModeDevs</p>
-                    <p class="timeline-body">Joined the Institute of Electrical and Electronics Engineers (IEEE) and the Computer Society of Sri Lanka (CSSL). Competed in IEEE's 24-hour global algorithmic programming competition (IEEEXtreme 20.0), achieving <strong>1,111.73 points</strong>.</p>
-                    <div class="inline-tags">IEEE Student Member <span>·</span> CSSL GenZ Chapter <span>·</span> IEEEXtreme 20.0 <span>·</span> Competitive Algorithms</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 8 -->
-            <article class="timeline-item reveal-up" data-index="7" data-tcategory="research">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">OCT — NOV 2026</span>
-                        <span class="timeline-flag">N = 322 EMPIRICAL PUBLICATION</span>
-                    </div>
-                    <h3>Empirical Sociotechnical Research Publication</h3>
-                    <p class="timeline-org">School of Computing &amp; Engineering, NIBM Sri Lanka</p>
-                    <p class="timeline-body">Authored a 32-page data-driven research paper, <em>"The Impact of Algorithmic Social Media on Digital Media Addiction"</em>, surveying 322 participants in IBM SPSS—demonstrating that algorithmic engagement loops statistically explain 51.8% of variance (<i>R</i><sup>2</sup> = 0.518, <i>p</i> &lt; 0.001).</p>
-                    <div class="inline-tags">IBM SPSS v27 <span>·</span> OLS Regression <span>·</span> One-Way ANOVA <span>·</span> Chi-Square</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 9 -->
-            <article class="timeline-item reveal-up" data-index="8" data-tcategory="systems">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">OCT 2026 — PRESENT</span>
-                        <span class="timeline-flag">V3.0.0 GA · 12-CRATE RUST</span>
-                    </div>
-                    <h3>HyperII v3.0 Protocol, CSx-PEDIA &amp; PixMath Studio</h3>
-                    <p class="timeline-org">crates.io/crates/hyperii • @hyperii/client • csx-pedia.vercel.app</p>
-                    <p class="timeline-body">Designed and led <strong>HyperII v3.0</strong>, a 12-module Rust networking protocol built for quantum-safe encryption and high-speed browser integration—published v3.0.0 GA on crates.io and npm. Also launched CSx-PEDIA's cybersecurity research portal and PixMath's real-time GPU equation studio.</p>
-                    <div class="inline-tags">Rust 12-Crate <span>·</span> Post-Quantum KEM <span>·</span> WASM SDK <span>·</span> Quad-Protocol <span>·</span> WebGL2 / PyTorch</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 10 -->
-            <article class="timeline-item reveal-up" data-index="9" data-tcategory="research">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">NOV — DEC 2026</span>
-                        <span class="timeline-flag">0.00% CER/WER · DUAL-CORE SCADA</span>
-                    </div>
-                    <h3>Sinhala ASR Enterprise Suite v1.0 &amp; AquaIntel IoT v13.0</h3>
-                    <p class="timeline-org">Air-Gapped ONNX Speech AI • NIBM HNDSE Robotics Capstone</p>
-                    <p class="timeline-body">Trained a 100% offline Sinhala speech-to-text engine achieving 0.00% test error in a compact 90.5 MB package that runs 5.5x faster than live speech—complete with native plugins for DaVinci Resolve, Premiere Pro, OBS, and audio DAWs. Also shipped AquaIntel IoT v13.0, a fail-safe smart water-tank controller with a real-time Android app.</p>
-                    <div class="inline-tags">INT8 ONNX <span>·</span> Whisper LoRA <span>·</span> OpenFX / VST3 <span>·</span> ESP32 FreeRTOS <span>·</span> Jetpack Compose</div>
-                </div>
-            </article>
-
-            <!-- MILESTONE 11 -->
-            <article class="timeline-item reveal-up" data-index="10" data-tcategory="systems">
-                <div class="timeline-dot" aria-hidden="true"></div>
-                <div class="timeline-entry">
-                    <div class="timeline-meta">
-                        <span class="timeline-date">DEC 2026 — PRESENT</span>
-                        <span class="timeline-flag">ZERO-TRUST AI GATEWAY</span>
-                    </div>
-                    <h3>AgentGate — Enterprise Policy-Gated AI Agent Gateway</h3>
-                    <p class="timeline-org">agentgatex.vercel.app • Choreo Cloud IAM &amp; API Management</p>
-                    <p class="timeline-body">Built an enterprise safety boundary that governs autonomous AI agents before they can trigger business tools—combining cryptographic identity checks (Choreo Cloud IAM), strict permission rules, automatic rate limiting, forensic audit logs, and an interactive 3D monitoring dashboard.</p>
-                    <div class="inline-tags">Zero-Trust OIDC <span>·</span> Choreo IAM <span>·</span> RS256 JWKS <span>·</span> OpenAPI 3.0.3 <span>·</span> React 19 HUD</div>
-                </div>
-            </article>
+        <div class="journey-scroll-cue" id="journey-scroll-cue" aria-live="polite">
+            <span class="journey-scroll-cue-text" id="journey-scroll-cue-text">SCROLL INSIDE JOURNEY FOR EARLIER MILESTONES (+1)</span>
+            <span class="journey-scroll-cue-arrow" aria-hidden="true">↓</span>
         </div>
     </section>
 

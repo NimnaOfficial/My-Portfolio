@@ -1538,10 +1538,8 @@ code {
 
 .timeline-stream {
     position: relative;
-    padding-left: clamp(32px, 4.5vw, 60px);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    padding-left: 0;
+    display: block;
 }
 
 .timeline-spine {
@@ -6281,6 +6279,97 @@ code {
     .info-heading-icon,
     .pillar-title-row {
         justify-content: center;
+    }
+}
+
+/* Borderless Internally Scrollable Journey Viewport (10-item cap, zero external box) */
+.timeline-stream {
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 211, 238, 0.28) transparent;
+    -webkit-overflow-scrolling: touch;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: mask-image 260ms ease;
+}
+
+.timeline-stream::-webkit-scrollbar {
+    width: 4px;
+}
+
+.timeline-stream::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.timeline-stream::-webkit-scrollbar-thumb {
+    background: rgba(34, 211, 238, 0.28);
+    border-radius: 999px;
+}
+
+.timeline-stream::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.56);
+}
+
+.timeline-stream.has-scroll-overflow:not(.at-bottom) {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 94%, transparent 100%);
+}
+
+.timeline-stream.has-scroll-overflow.is-scrolled:not(.at-bottom) {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 94%, transparent 100%);
+}
+
+.timeline-stream.has-scroll-overflow.is-scrolled.at-bottom {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 4%, #000 100%);
+}
+
+.timeline-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: clamp(32px, 4.5vw, 60px);
+    padding-right: 6px;
+}
+
+.journey-scroll-cue {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--accent-cyan);
+    opacity: 0.85;
+    transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.journey-scroll-cue.visible {
+    display: flex;
+}
+
+.journey-scroll-cue.at-bottom {
+    opacity: 0.35;
+}
+
+.journey-scroll-cue-arrow {
+    display: inline-block;
+    animation: gentleFloat 2.4s ease-in-out infinite;
+}
+
+@media (max-width: 900px) {
+    .timeline-inner {
+        padding-left: 0;
+        padding-right: 0;
+        gap: 16px;
     }
 }
 

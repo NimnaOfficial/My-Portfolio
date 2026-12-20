@@ -821,21 +821,83 @@ document.addEventListener("DOMContentLoaded", () => {
     moveNavActivePill(activeNav);
   }
 
+  const timelineInner = document.getElementById("timeline-inner");
+  const journeyScrollCue = document.getElementById("journey-scroll-cue");
+  const journeyScrollCueText = document.getElementById("journey-scroll-cue-text");
+  const MAX_VISIBLE_JOURNEY = 10;
+
+  function syncJourneyViewportHeight() {
+    if (!timelineContainer) return;
+    const visibleItems = Array.from(
+      timelineContainer.querySelectorAll(".timeline-item:not(.filtered-out)")
+    );
+    const extraCount = visibleItems.length - MAX_VISIBLE_JOURNEY;
+
+    if (extraCount > 0) {
+      // Measure exact span of the latest 10 entries; 11th+ stays hidden inside scroll
+      timelineContainer.style.maxHeight = "";
+      const firstRect = visibleItems[0].getBoundingClientRect();
+      const tenthRect = visibleItems[MAX_VISIBLE_JOURNEY - 1].getBoundingClientRect();
+      const capHeight = Math.max(420, Math.ceil(tenthRect.bottom - firstRect.top + 8));
+      timelineContainer.style.maxHeight = `${capHeight}px`;
+      timelineContainer.classList.add("has-scroll-overflow");
+      // Ensure items tucked inside the scrollable area are revealed cleanly when scrolled
+      visibleItems.forEach((it) => it.classList.add("revealed"));
+      if (journeyScrollCue) journeyScrollCue.classList.add("visible");
+      if (journeyScrollCueText) {
+        journeyScrollCueText.textContent = `SCROLL INSIDE JOURNEY FOR EARLIER MILESTONES (+${extraCount})`;
+      }
+    } else {
+      timelineContainer.style.maxHeight = "";
+      timelineContainer.classList.remove("has-scroll-overflow", "is-scrolled", "at-bottom");
+      if (journeyScrollCue) journeyScrollCue.classList.remove("visible", "at-bottom");
+    }
+
+    updateTimelineScrollMask();
+    updateTimelineBeam();
+  }
+
+  function updateTimelineScrollMask() {
+    if (!timelineContainer || !timelineContainer.classList.contains("has-scroll-overflow")) return;
+    const top = timelineContainer.scrollTop;
+    const maxTop = timelineContainer.scrollHeight - timelineContainer.clientHeight;
+    const isScrolled = top > 8;
+    const atBottom = maxTop <= 2 || top >= maxTop - 8;
+    timelineContainer.classList.toggle("is-scrolled", isScrolled);
+    timelineContainer.classList.toggle("at-bottom", atBottom);
+    if (journeyScrollCue) {
+      journeyScrollCue.classList.toggle("at-bottom", atBottom);
+    }
+  }
+
   function updateTimelineBeam() {
     if (!timelineContainer || !timelineLineProgress) return;
-    const rect = timelineContainer.getBoundingClientRect();
-    const triggerY = window.innerHeight * 0.58;
+    const host = timelineInner || timelineContainer;
+    const hostRect = host.getBoundingClientRect();
+    const containerRect = timelineContainer.getBoundingClientRect();
+    const visibleAnchorY = Math.min(window.innerHeight * 0.58, containerRect.bottom - 40);
     const pct = Math.min(
       100,
-      Math.max(0, ((triggerY - rect.top) / Math.max(rect.height, 1)) * 100)
+      Math.max(0, ((visibleAnchorY - hostRect.top) / Math.max(host.scrollHeight, 1)) * 100)
     );
     timelineLineProgress.style.height = `${pct}%`;
 
-    const beamY = rect.top + (rect.height * pct) / 100;
+    const beamY = hostRect.top + (host.scrollHeight * pct) / 100;
     timelineDots.forEach((dot) => {
       const dotY = dot.getBoundingClientRect().top + 6;
       dot.classList.toggle("lit", dotY <= beamY + 14);
     });
+  }
+
+  if (timelineContainer) {
+    timelineContainer.addEventListener(
+      "scroll",
+      () => {
+        updateTimelineScrollMask();
+        updateTimelineBeam();
+      },
+      { passive: true }
+    );
   }
 
   function updateScrollState() {
@@ -870,13 +932,20 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", onNativeScroll, { passive: true });
   window.addEventListener("resize", () => {
     refreshAllSlidingBars();
-    updateTimelineBeam();
+    syncJourneyViewportHeight();
   });
   refreshAllSlidingBars();
+  syncJourneyViewportHeight();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(refreshAllSlidingBars);
+    document.fonts.ready.then(() => {
+      refreshAllSlidingBars();
+      syncJourneyViewportHeight();
+    });
   }
-  setTimeout(refreshAllSlidingBars, 120);
+  setTimeout(() => {
+    refreshAllSlidingBars();
+    syncJourneyViewportHeight();
+  }, 160);
   updateScrollState();
 
   if ("IntersectionObserver" in window && observedSections.length > 0) {
@@ -953,7 +1022,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (visible) item.classList.add("revealed");
       });
 
-      requestAnimationFrame(updateTimelineBeam);
+      if (timelineContainer) timelineContainer.scrollTop = 0;
+      requestAnimationFrame(syncJourneyViewportHeight);
       showToast(`CHRONOLOGY // ${chip.textContent.trim().toUpperCase()}`);
     });
   });
