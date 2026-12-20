@@ -241,12 +241,160 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 6. PURE NATIVE ZERO-LAG SCROLL & SMOOTH ANCHOR JUMPS
+  // 6. HYBRID DUAL-INPUT SMOOTH MOTION SCROLL ENGINE
+  //    (Native Zero-Lag Touchpad + Silky Exponential Mouse Wheel)
   // =========================================================
-  // Native browser wheel/touchpad momentum is untouched (zero scroll-jacking lag).
   const lenis = null;
 
+  let wheelGlideActive = false;
+  let wheelCurrentY = window.scrollY || 0;
+  let wheelTargetY = window.scrollY || 0;
+  let wheelRafId = null;
+  let wheelLastTs = 0;
+  let lastTouchpadEventTs = 0;
+
+  function stopMouseWheelGlide() {
+    wheelGlideActive = false;
+    if (wheelRafId !== null) {
+      cancelAnimationFrame(wheelRafId);
+      wheelRafId = null;
+    }
+  }
+
+  function hasScrollableAncestor(target, deltaY) {
+    let node = target instanceof Element ? target : null;
+    while (node && node !== document.body && node !== document.documentElement) {
+      const style = window.getComputedStyle(node);
+      const overflowY = style.overflowY;
+      if (
+        (overflowY === "auto" || overflowY === "scroll" || overflowY === "overlay") &&
+        node.scrollHeight > node.clientHeight + 2
+      ) {
+        const atTop = node.scrollTop <= 0;
+        const atBottom =
+          node.scrollTop + node.clientHeight >= node.scrollHeight - 1;
+        if ((deltaY < 0 && !atTop) || (deltaY > 0 && !atBottom)) {
+          return true;
+        }
+      }
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function isDiscreteMouseWheel(e, now) {
+    // Line-mode (Firefox / Linux / Windows mice) or Page-mode -> physical wheel
+    if (e.deltaMode === 1 || e.deltaMode === 2) return true;
+    // Any horizontal delta, fractional pixel delta, or tiny step belongs to a precision touchpad
+    const absY = Math.abs(e.deltaY);
+    const isTouchpadSignature =
+      e.deltaX !== 0 || !Number.isInteger(e.deltaY) || absY < 42;
+    if (isTouchpadSignature) {
+      lastTouchpadEventTs = now;
+      return false;
+    }
+    // If a touchpad gesture was active within the last 240ms, keep native touchpad inertia
+    if (now - lastTouchpadEventTs < 240) {
+      return false;
+    }
+    return true;
+  }
+
+  function stepMouseWheelGlide(now) {
+    if (!wheelGlideActive) {
+      wheelRafId = null;
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0.001, (now - wheelLastTs) / 1000));
+    wheelLastTs = now;
+
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    wheelTargetY = Math.min(maxScroll, Math.max(0, wheelTargetY));
+
+    // Refresh-rate independent exponential smoothing (silky on 60Hz, 120Hz, 144Hz+)
+    const factor = 1 - Math.exp(-10.5 * dt);
+    wheelCurrentY += (wheelTargetY - wheelCurrentY) * factor;
+
+    if (Math.abs(wheelTargetY - wheelCurrentY) < 0.55) {
+      window.scrollTo(0, wheelTargetY);
+      stopMouseWheelGlide();
+      return;
+    }
+
+    window.scrollTo(0, wheelCurrentY);
+    wheelRafId = requestAnimationFrame(stepMouseWheelGlide);
+  }
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (prefersReducedMotion) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (document.body.style.overflow === "hidden") return;
+      if (hasScrollableAncestor(e.target, e.deltaY)) return;
+
+      const now = performance.now();
+      if (!isDiscreteMouseWheel(e, now)) {
+        // Touchpad detected — stop any leftover wheel glide and let OS compositor handle it natively
+        stopMouseWheelGlide();
+        return;
+      }
+
+      e.preventDefault();
+
+      let deltaPx = e.deltaY;
+      if (e.deltaMode === 1) {
+        deltaPx = e.deltaY * 36;
+      } else if (e.deltaMode === 2) {
+        deltaPx = e.deltaY * window.innerHeight * 0.85;
+      } else {
+        deltaPx = e.deltaY * 1.1;
+      }
+
+      const maxScroll = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+
+      if (!wheelGlideActive) {
+        wheelCurrentY = window.scrollY || document.documentElement.scrollTop || 0;
+        wheelTargetY = wheelCurrentY;
+        wheelGlideActive = true;
+        wheelLastTs = now;
+        wheelRafId = requestAnimationFrame(stepMouseWheelGlide);
+      }
+
+      wheelTargetY = Math.min(maxScroll, Math.max(0, wheelTargetY + deltaPx));
+    },
+    { passive: false }
+  );
+
+  // Immediately yield control if user switches to touch, scrollbar drag, or keyboard navigation
+  window.addEventListener("touchstart", stopMouseWheelGlide, { passive: true });
+  window.addEventListener("pointerdown", stopMouseWheelGlide, { passive: true });
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (
+        e.key === "ArrowDown" ||
+        e.key === "ArrowUp" ||
+        e.key === "PageDown" ||
+        e.key === "PageUp" ||
+        e.key === "Home" ||
+        e.key === "End" ||
+        e.key === " "
+      ) {
+        stopMouseWheelGlide();
+      }
+    },
+    { passive: true }
+  );
+
   function smoothScrollToTarget(selector) {
+    stopMouseWheelGlide();
     const behavior = prefersReducedMotion ? "auto" : "smooth";
     if (!selector || selector === "#") {
       window.scrollTo({ top: 0, behavior });
@@ -735,14 +883,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectDatabase = [
     {
       title: "HyperII v3.0 Protocol",
-      desc: "Unified Identity-First, Post-Quantum, Zero-Copy Binary Communication Architecture. Designed and led a 12-crate memory-safe Rust protocol workspace featuring X-Wing hybrid KEM (ML-KEM-768 + X25519), ChaCha20-Poly1305 AEAD, 64-packet anti-replay + BLAKE3 FLIP idempotency, capability tokens, wire-level AI Tainted provenance barriers, and a browser WebAssembly/TypeScript SDK published v3.0.0 GA on crates.io & npm with a Windows installer.",
+      desc: "A high-speed, quantum-safe communication engine that protects private data and AI workflows against future decryption threats while stopping tampered or replayed network traffic. Led across a 12-module Rust workspace with a ready-to-use browser WebAssembly SDK, published v3.0.0 GA on crates.io and npm with a verified supply chain.",
       tags: [
-        "Rust (12 Crates)",
-        "Post-Quantum X-Wing",
+        "Rust (12 Modules)",
+        "Quantum-Safe Security",
         "WebAssembly SDK",
-        "Zero-Copy",
+        "High-Speed Binary",
         "TypeScript",
-        "SLSA L3",
+        "SLSA Level 3",
       ],
       repoLink: "https://github.com/hyperii-protocol/hyperii",
       liveLink: "https://hyperii.pages.dev/",
@@ -750,14 +898,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "AgentGate",
-      desc: "Enterprise Policy-Gated AI Agent Tool & Identity Gateway enforcing a fail-closed execution boundary with 6-point OIDC/JWKS cryptographic JWT verification (Choreo IAM / ThunderID PKCE), Choreo Cloud API Gateway governance, deterministic risk-tiered RBAC + OAuth2 scopes, per-subject 429 sliding-window quotas, forensic audit isolation, and a real-time 1,750-dot 3D Orbital Policy Core HUD.",
+      desc: "An enterprise security gate that keeps autonomous AI agents from running unauthorized actions or accessing sensitive company tools. Verifies every request's cryptographic identity (Choreo Cloud IAM), enforces strict permission tiers and per-user rate limits, records forensic audit trails, and displays live security decisions in an interactive 3D dashboard.",
       tags: [
-        "Zero-Trust OIDC",
-        "Choreo IAM",
-        "RS256 JWKS",
-        "OpenAPI 3.0.3",
+        "AI Access Control",
+        "Choreo Cloud IAM",
+        "Cryptographic Auth",
+        "API Governance",
         "React 19",
-        "TypeScript",
+        "3D Dashboard",
       ],
       repoLink: "https://github.com/NimnaOfficial/agentgate",
       liveLink: "https://agentgatex.vercel.app",
@@ -765,12 +913,12 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "Sinhala ASR Enterprise Suite",
-      desc: "100% offline, zero-cloud-dependency Automatic Speech Recognition & Translation production ecosystem (v1.0-gold). Trained across a 6-round progressive curriculum (Whisper + Fused LoRA, 0.1225 loss, 0.00% CER/WER) and quantized to a 90.5 MB INT8 ONNX engine (0.18x CPU RTF). Ships with native C++20/Lua plugins for DaVinci Resolve OpenFX, Adobe AE/Premiere, Final Cut Pro, OBS (<500ms), DAW VST3 (2.48 us), and C# .NET 10 Studio.",
+      desc: "A 100% private, offline Sinhala speech-to-text and translation suite with zero cloud fees or internet dependency. Trained across 6 refinement rounds to achieve 0.00% test error on target domain audio and compressed to a compact 90.5 MB engine running 5.5x faster than real time—shipping native plugins for DaVinci Resolve, Adobe Premiere, Final Cut Pro, OBS, and studio audio DAWs.",
       tags: [
-        "INT8 ONNX",
-        "Whisper LoRA",
+        "100% Offline AI",
+        "90.5 MB Engine",
         "C++20 Plugins",
-        "OpenFX / VST3",
+        "DaVinci / Premiere / OBS",
         "Python",
         "C# .NET 10",
       ],
@@ -780,14 +928,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "AquaIntel IoT v13.0",
-      desc: "Edge-first Dual-Core FreeRTOS ESP32 automated water management & mobile SCADA platform (NIBM HNDSE Capstone). Core 1 executes an offline 8-state FSM reading 3.3V pulsed BC547 conductive probes (~98% less electrolysis) and a YF-S201 flow meter with bidirectional Dead-Head pump guards and 60s dry-run lockout; Core 0 bridges Firebase Cloud Firestore and Local LAN WebSockets to a pure-black OLED Kotlin 2.2 Jetpack Compose Material 3 app.",
+      desc: "A fail-safe smart water-tank controller and Android control app engineered to prevent pump burnout, dry runs, and overflow—even when Wi-Fi drops. Its dual-core ESP32 hardware uses pulsed low-voltage sensors that cut corrosion by ~98%, monitors live flow rate, and syncs real-time controls over local LAN and Firebase to a high-contrast Kotlin Android app.",
       tags: [
-        "ESP32 FreeRTOS",
-        "Kotlin 2.2",
-        "Jetpack Compose",
-        "Firebase Firestore",
-        "WebSockets",
-        "Room DB",
+        "Smart Hardware (ESP32)",
+        "Kotlin Android App",
+        "Dry-Run Protection",
+        "Cloud & Local Sync",
+        "Real-Time Alerts",
+        "Offline-First",
       ],
       repoLink: "https://github.com/NimnaOfficial/Smart-WaterTank",
       liveLink: "",
@@ -795,11 +943,11 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "PixMath Studio",
-      desc: "Industrial-grade bidirectional cyber-physical workstation mediated by RabbitMQ AMQP job queues, Redis Pub/Sub telemetry, MinIO S3, and a FastAPI / Strawberry GraphQL gateway. Compiles algebraic formulas into secure GPU fragment shaders for 60–120 FPS WebGL2 rendering, and reverse-extracts symbolic equations from pixels via PyTorch SIREN/KAN neural fields and PySR distillation.",
+      desc: "A real-time visual mathematics studio that turns equations into smooth 120 FPS graphics—and uses AI to discover the underlying mathematical formula from any uploaded image. Backed by distributed background job queues (RabbitMQ), live progress streams (Redis), and PyTorch neural models behind a GraphQL and React 19 interface.",
       tags: [
         "React 19",
-        "WebGL2",
-        "PyTorch SIREN/KAN",
+        "120 FPS WebGL2",
+        "PyTorch AI",
         "RabbitMQ",
         "Redis",
         "FastAPI / GraphQL",
@@ -810,14 +958,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "CSx-PEDIA Matrix",
-      desc: "Next-generation cybersecurity intelligence portal and Quad-Protocol API Command Center (REST, GraphQL, gRPC-Web, SOAP 1.2) built with Next.js 14, Three.js / React Three Fiber, Express 5, Prisma 7, and Turso Cloud libSQL. Features DEFCON-1 platform lockdown, live IP threat filtering, database connection quarantine, Port 443 HTTPS cloud mail relays, and sub-20ms Discord mobile alerts.",
+      desc: "An interactive cybersecurity research portal and multi-standard API command center built with Next.js 14, Three.js 3D visuals, Express 5, and Turso edge databases. Connects REST, GraphQL, gRPC, and SOAP services under one roof, with instant emergency lockdown controls, live threat filtering, and sub-20ms mobile alerts.",
       tags: [
         "Next.js 14",
-        "Three.js R3F",
-        "GraphQL / gRPC / SOAP",
-        "Turso libSQL",
+        "Interactive 3D",
+        "4 API Standards",
+        "Edge Database",
         "Express 5",
-        "DEFCON-1",
+        "Emergency Lockdown",
       ],
       repoLink: "https://github.com/NimnaOfficial/CSx-PEDIA",
       liveLink: "https://csx-pedia.vercel.app",
@@ -825,11 +973,11 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "SmartMove Transit Platform",
-      desc: "Enterprise distributed transit intelligence platform engineered for Sri Lanka's national bus network. Powered by Spring Cloud API Gateway routing, Netflix Eureka service discovery, and polyglot persistence uniting an ACID-compliant Oracle 21c XE relational core with MongoDB Atlas for real-time unstructured fleet telemetry.",
+      desc: "A national bus transit coordination platform designed for Sri Lanka's public transport network. Combines a modular Spring Cloud backend with an Oracle relational database for strict ticketing accuracy and MongoDB for live vehicle GPS and fleet updates.",
       tags: [
-        "Spring Boot 3.x",
+        "Spring Boot 3",
         "Spring Cloud",
-        "Netflix Eureka",
+        "Service Discovery",
         "Oracle 21c",
         "MongoDB Atlas",
         "TypeScript",
@@ -840,14 +988,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "GhostPort OS",
-      desc: "High-performance C++20 multi-threaded systems utility engineered for zero-copy port reaping, thread-level application stasis, and Docker container subsystem control. Bypasses standard task managers by hooking directly into native Windows Kernel APIs (Toolhelp32/PDH), Linux /proc, and macOS Mach APIs to resolve runaway processes instantly.",
+      desc: "A fast cross-platform desktop utility built in C++20 that lets engineers find stuck background apps, free blocked network ports, pause runaway processes, and manage Docker containers in one click—working natively on Windows, Linux, and macOS.",
       tags: [
         "C++20",
-        "Windows Kernel",
-        "Linux /proc",
-        "Docker Hooks",
-        "Zero-Copy",
-        "Systems Telemetry",
+        "Windows / Linux / macOS",
+        "Port & Process Control",
+        "Docker Integration",
+        "Low-Latency",
+        "Systems Utility",
       ],
       repoLink: "https://github.com/NimnaOfficial/GhostPort",
       liveLink: "",
@@ -855,14 +1003,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "TechFix Mobile Edge",
-      desc: "Enterprise device repair lifecycle Android application powered by Cloudflare's serverless edge computing (Cloudflare Workers + Cloudflare D1 Edge SQLite). Implements Haversine geospatial auto-routing to match customers to optimal branches, stateless edge JWT RBAC, Room DB offline caching, and Cloudinary evidence storage.",
+      desc: "An end-to-end Android app for tracking device repairs from drop-off to pickup, backed by globally distributed Cloudflare edge servers for fast response times. Automatically routes customers to the nearest service branch, works offline with local caching, and stores photo inspection proof securely in the cloud.",
       tags: [
-        "Android Java/Kotlin",
-        "Cloudflare Workers",
-        "Cloudflare D1",
-        "Haversine Routing",
-        "Room DB",
-        "Cloudinary",
+        "Android App",
+        "Cloudflare Edge",
+        "Nearest-Branch Routing",
+        "Offline Caching",
+        "Role-Based Access",
+        "Photo Evidence",
       ],
       repoLink: "https://github.com/NimnaOfficial/TECHFIX",
       liveLink: "https://streamable.com/x1kgdd",
@@ -870,14 +1018,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "CropAssist Enterprise",
-      desc: "Scalable open-source agricultural management platform architected on four decoupled Spring Boot microservices (User, Crop, Comms, Mail) behind a centralized API Gateway with isolated MySQL databases and a 3D-accelerated Next.js + Framer Motion client bridging farmers and agricultural managers.",
+      desc: "An open-source agricultural platform connecting farmers and supply-chain managers across four independent backend services for users, crops, messaging, and email notifications—paired with a responsive, animated Next.js web interface.",
       tags: [
         "Spring Boot",
         "Microservices",
         "API Gateway",
         "Next.js",
         "MySQL",
-        "Framer Motion",
+        "Interactive UI",
       ],
       repoLink: "https://github.com/NimnaOfficial/CropAssist-webApp",
       liveLink: "",
@@ -885,13 +1033,13 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "AnyGPA Global SaaS",
-      desc: "Edge-native academic SaaS Progressive Web App running on Wasmer Edge WebAssembly (WASI) containers. Empowers students worldwide to architect custom grading frameworks, backed by a Google Gemini 1.5 Flash AI Vision transcript extractor with 5-key automated failover rotation and GPU-accelerated GSAP physics.",
+      desc: "A fast, installable global grade-tracking web app built for university students under any international grading system. Lets students photograph or upload transcripts for instant AI extraction via Google Gemini—with automatic 5-key failover to keep uptime reliable.",
       tags: [
-        "Wasmer WASI",
-        "WebAssembly",
-        "Gemini 1.5 Flash",
-        "GSAP 3D",
-        "PWA",
+        "Edge WebAssembly",
+        "Gemini AI Vision",
+        "Automatic Failover",
+        "Installable PWA",
+        "Custom Grading",
         "JavaScript",
       ],
       repoLink: "https://github.com/NimnaOfficial/AnyGPA",
@@ -900,13 +1048,13 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "Data Storm: Beverage Potential",
-      desc: "Enterprise Medallion Lakehouse machine learning pipeline predicting latent beverage demand across 20,000 Sri Lankan retail outlets for OCTAVE (John Keells Group). Treated historical sales as a left-censored constraint problem using Parquet columnar storage and dynamic geospatial intelligence.",
+      desc: "A retail demand forecasting pipeline built for John Keells Group's OCTAVE datathon to estimate missed beverage sales across 20,000 Sri Lankan stores. Accounts for out-of-stock periods alongside store location and foot-traffic patterns to uncover hidden revenue opportunities.",
       tags: [
         "Python 3",
-        "Medallion Lakehouse",
-        "Parquet",
-        "Geospatial ML",
-        "Left-Censored Demand",
+        "Retail Forecasting",
+        "20,000 Outlets",
+        "Location Analytics",
+        "Parquet Pipeline",
       ],
       repoLink: "https://github.com/NimnaOfficial/BaveragePotential",
       liveLink: "",
@@ -914,14 +1062,14 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       title: "EDU. 0 Engine",
-      desc: "Asynchronous cloud-native Telegram engine containerized with Docker. Extracts H5P interactive educational modules and dynamically compiles them entirely in RAM into 16:9 widescreen PPTX slides and typography-rich ReportLab PDF handouts with zero physical disk footprint.",
+      desc: "An automated Telegram study assistant running in Docker that converts interactive online course modules into ready-to-present 16:9 PowerPoint decks and clean print-ready PDF notes—processed entirely in memory for speed and privacy.",
       tags: [
         "Python 3.11",
-        "AsyncIO",
         "Docker",
-        "Telegram Bot API",
-        "In-RAM Compiler",
-        "ReportLab",
+        "Telegram Bot",
+        "Auto Slides & PDFs",
+        "In-Memory Processing",
+        "EdTech Automation",
       ],
       repoLink: "https://github.com/NimnaOfficial/EDU.-0-project",
       liveLink: "https://t.me/edu_0_bot",
@@ -1442,34 +1590,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const liveDemoCatalog = {
     hyperii: {
-      title: "HyperII v3.0 Protocol Docs",
+      title: "HyperII v3.0 — Security Protocol Docs",
       url: "https://hyperii.pages.dev/",
-      note: "12-crate post-quantum Rust communication protocol & WASM SDK documentation.",
+      note: "Quantum-safe Rust networking protocol and browser SDK documentation.",
     },
     agentgate: {
-      title: "AgentGate — Zero-Trust AI 3D HUD",
+      title: "AgentGate — AI Security Control HUD",
       url: "https://agentgatex.vercel.app",
-      note: "Choreo IAM OIDC/JWKS policy-gated AI agent gateway & real-time 3D Orbital HUD.",
+      note: "Interactive 3D security dashboard governing autonomous AI agent permissions.",
     },
     csxpedia: {
-      title: "CSx-PEDIA Scientific Research Matrix",
+      title: "CSx-PEDIA — Research & Security Portal",
       url: "https://csx-pedia.vercel.app",
-      note: "Quad-Protocol cybersecurity research lab & Three.js Quantum WebGL viewport.",
+      note: "Independent computer science, security research, and multi-standard API portal.",
     },
     anygpa: {
-      title: "AnyGPA Global WASI SaaS",
+      title: "AnyGPA — AI Grade & Transcript App",
       url: "https://anygpa.wasmer.app/",
-      note: "Wasmer Edge WebAssembly GPA platform with Gemini 1.5 Flash AI transcript vision.",
+      note: "Global GPA planner with AI photo transcript scanning on Wasmer Edge.",
     },
     autohub: {
-      title: "AutoHub — Auto Parts Online",
+      title: "AutoHub — Automotive Parts Store",
       url: "https://autopartsonlinex.infinityfree.me/",
-      note: "PHP 8.2 & MariaDB automotive aftermarket marketplace with live search & checkout.",
+      note: "Full-stack automotive aftermarket storefront with live catalog search and checkout.",
     },
     lankawashing: {
-      title: "Lanka Washing Hybrid ERP Portal",
+      title: "Lanka Washing — Hybrid Business Portal",
       url: "https://lankawashing.infinityfree.me",
-      note: "Live customer & supplier web portal synced with Java 21 Swing ERP & Stripe.",
+      note: "Customer and supplier web portal synced with desktop ERP billing and Stripe.",
     },
   };
 
@@ -1619,21 +1767,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const csxPillarData = {
     security: {
-      stat: ">90% MARKOV BIAS",
+      stat: ">90% PATTERN BIAS",
       summary:
-        "Modeling human password creation via Cowan's 4-chunk memory limits, keyboard-walk spatial graphs, and zero-heap byte sanitization inside CSx-PEDIA.",
+        "Investigating why people choose predictable passwords—measuring human memory limits and keyboard patterns to design safer authentication systems inside CSx-PEDIA.",
       source: "https://github.com/NimnaOfficial/CSx-PEDIA",
     },
     empirical: {
-      stat: "R² = 0.518 · N=322",
+      stat: "51.8% VARIANCE · N=322",
       summary:
-        "32-page NIBM sociotechnical computing study in IBM SPSS v27 validating algorithmic recommendation loops via OLS Regression (F = 85.009, p < 0.001).",
+        "A 32-page NIBM research study across 322 participants quantifying how social-media recommendation algorithms drive digital dependency (IBM SPSS, p < 0.001).",
       source: "https://github.com/NimnaOfficial/StatisticsForComputing",
     },
     neural: {
-      stat: "4 PROTOCOLS · INT8",
+      stat: "4 API STANDARDS · 90.5 MB AI",
       summary:
-        "Quad-Protocol REST / GraphQL / gRPC-Web / SOAP 1.2 command engine fused with air-gapped 90.5 MB INT8 ONNX ASR & PyTorch SIREN/KAN blueprints.",
+        "Connecting REST, GraphQL, gRPC, and SOAP enterprise APIs alongside blueprints for 100% offline speech recognition and neural equation discovery.",
       source: "https://github.com/NimnaOfficial/CSx-PEDIA",
     },
   };
@@ -1739,59 +1887,59 @@ document.addEventListener("DOMContentLoaded", () => {
   const lensProfiles = {
     all: {
       subtitle:
-        "Software Engineering undergraduate building memory-safe binary protocols, fail-closed AI identity boundaries, offline speech inference engines, embedded robotics, and high-throughput full-stack architectures.",
+        "Software Engineering undergraduate building fast, reliable software and connected hardware—from private offline voice AI and secure AI business controls to real-time cloud platforms and modern web applications.",
       signals: [
-        "<strong>12-crate Rust</strong> post-quantum protocol (v3.0.0 GA)",
-        "<strong>7+ live deployments</strong> across Vercel, Cloudflare &amp; Wasmer",
-        "<strong>0.00% CER/WER</strong> air-gapped INT8 ONNX speech AI",
+        "<strong>Quantum-safe networking</strong> in Rust (v3.0 GA)",
+        "<strong>7+ live web &amp; cloud products</strong> you can test now",
+        "<strong>100% offline Sinhala voice AI</strong> with zero cloud fees",
       ],
       ctaLabel: "Inspect live proof lab ↗",
       ctaHref: "#proof",
       proofTab: "hyperii",
       projectIndex: 0,
-      toast: "VIEW // ALL ENGINEERING DISCIPLINES",
+      toast: "VIEW // ALL DISCIPLINES",
     },
     client: {
       subtitle:
-        "I take products from architecture to live deployment—shipping fast full-stack web apps, zero-trust APIs, native Android tools, and IoT systems with clean code, clear milestones, and under-24h response times.",
+        "I take software products from early concept to live launch—delivering fast web apps, secure business APIs, Android tools, and smart hardware with clear milestones and replies within 24 hours.",
       signals: [
-        "<strong>7+ shipped web &amp; edge systems</strong> ready to inspect live",
-        "<strong>End-to-end delivery</strong> from database schema to deployed UI",
-        "<strong>Direct response &lt; 24h IST</strong> via scope brief or email",
+        "<strong>7+ live deployments</strong> ready to preview in-page",
+        "<strong>End-to-end delivery</strong> from design to cloud launch",
+        "<strong>Direct response &lt; 24h IST</strong> via form or email",
       ],
       ctaLabel: "Start your project ↓",
       ctaHref: "#contact",
       proofTab: "agentgate",
       projectIndex: 1,
-      toast: "VIEW // TAILORED FOR CLIENTS & FOUNDERS",
+      toast: "VIEW // CLIENTS & FOUNDERS",
     },
     tech: {
       subtitle:
-        "Systems-minded engineer comfortable across the entire stack—from X-Wing post-quantum Rust crates, C++20 OS kernel &amp; VST3 DSP hooks, and Dual-Core ESP32 FreeRTOS to Spring Cloud microservices and RS256 JWKS gateways.",
+        "Systems-focused engineer comfortable across the full stack—from 12-crate post-quantum Rust and C++20 desktop plugins to Dual-Core ESP32 hardware, Spring Cloud microservices, and OIDC/JWKS security gateways.",
       signals: [
         "<strong>SLSA Level 3 CI</strong> &amp; 12-crate Rust workspace on crates.io",
         "<strong>IEEEXtreme 20.0</strong> global score 1,111.73 pts (IEEE · CSSL)",
-        "<strong>Quad-Protocol</strong> REST, GraphQL, gRPC-Web &amp; SOAP 1.2",
+        "<strong>Quad-Protocol</strong> REST, GraphQL, gRPC &amp; SOAP backends",
       ],
       ctaLabel: "Run live architecture traces ↗",
       ctaHref: "#proof",
       proofTab: "hyperii",
       projectIndex: 0,
-      toast: "VIEW // TAILORED FOR TECH LEADS & CTOS",
+      toast: "VIEW // TECH LEADS & CTOS",
     },
     research: {
       subtitle:
-        "Bridging empirical computing science and production engineering—spanning 6-round curriculum Whisper+LoRA INT8 quantization, PyTorch SIREN/KAN symbolic extraction, cognitive security NLP, and N = 322 SPSS regression.",
+        "Connecting applied computer science with real-world products—spanning offline Whisper+LoRA speech compression, neural equation discovery, human password security modeling, and a 322-participant statistical study.",
       signals: [
-        "<strong>0.1225 loss · 90.5 MB</strong> offline INT8 ONNX speech engine",
-        "<strong>R² = 0.518 (p &lt; 0.001)</strong> 32-page NIBM empirical study",
-        "<strong>CSx-PEDIA</strong> live cybersecurity research platform",
+        "<strong>90.5 MB offline speech AI</strong> (0.00% test error)",
+        "<strong>32-page NIBM study</strong> (N = 322, R² = 0.518, p &lt; 0.001)",
+        "<strong>CSx-PEDIA</strong> independent security research portal",
       ],
       ctaLabel: "Explore CSx-PEDIA research ↗",
       ctaHref: "#research",
       proofTab: "asr",
       projectIndex: 2,
-      toast: "VIEW // TAILORED FOR RESEARCH & R&D",
+      toast: "VIEW // RESEARCH & R&D",
     },
   };
 
@@ -1924,27 +2072,27 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       cx: 86,
       offset: 788,
-      msg: "STAGE 01 // @hyperii/client WASM SDK serialized zero-copy binary header.",
+      msg: "STEP 01 // Browser SDK packages the message cleanly with zero extra memory copies.",
     },
     {
       cx: 283,
       offset: 591,
-      msg: "STAGE 02 // X-Wing Hybrid KEM completed ML-KEM-768 + X25519 shared secret.",
+      msg: "STEP 02 // Quantum-safe key lock established (hybrid ML-KEM-768 + X25519).",
     },
     {
       cx: 480,
       offset: 394,
-      msg: "STAGE 03 // ChaCha20-Poly1305 AEAD sealed frame payload & auth tag.",
+      msg: "STEP 03 // Payload sealed with tamper-proof encryption (ChaCha20-Poly1305).",
     },
     {
       cx: 677,
       offset: 197,
-      msg: "STAGE 04 // 64-packet sliding window & BLAKE3 FLIP verified non-replay.",
+      msg: "STEP 04 // Duplicate & replayed packets rejected automatically (BLAKE3 check).",
     },
     {
       cx: 874,
       offset: 0,
-      msg: "VERIFIED // Capability token & AI Tainted provenance barrier cleared (SLSA L3).",
+      msg: "VERIFIED // Permissions confirmed & untrusted AI data isolated safely (SLSA L3).",
     },
   ];
 
@@ -2024,18 +2172,18 @@ document.addEventListener("DOMContentLoaded", () => {
     agentStatus.classList.remove("status-ok", "status-blocked");
 
     const allowVerdicts = [
-      "Choreo IAM Issued",
-      "RS256 Signature Valid",
-      "Scope Allowed",
-      "14 / 60 req/min",
-      "200 OK · Logged",
+      "Identity Verified",
+      "Signature Valid",
+      "Permission Granted",
+      "Within Usage Limit",
+      "Approved & Logged",
     ];
     const blockVerdicts = [
-      "Token Present",
-      "RS256 Signature Valid",
-      "403 DENIED · Escalation",
-      "Halted · Fail-Closed",
-      "Quarantined · Audited",
+      "Identity Present",
+      "Signature Valid",
+      "Blocked · Overreach",
+      "Stopped Automatically",
+      "Quarantined & Logged",
     ];
 
     gateSteps.forEach((step, idx) => {
@@ -2055,11 +2203,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (mode === "allow") {
       agentStatus.textContent =
-        "AUTHORIZED // 200 OK — Valid RS256 OIDC token cleared all 5 Zero-Trust gates; forensic trace recorded.";
+        "APPROVED // Verified AI request cleared all 5 safety checks and was recorded in the audit log.";
       agentStatus.classList.add("status-ok");
     } else {
       agentStatus.textContent =
-        "BLOCKED // 403 FORBIDDEN — Risk-tiered RBAC halted unauthorized tool escalation; execution never reached backend.";
+        "BLOCKED // Unauthorized AI permission attempt was stopped automatically before touching business systems.";
       agentStatus.classList.add("status-blocked");
     }
   }

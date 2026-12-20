@@ -1266,7 +1266,7 @@ code {
 
 .role-reel-viewport {
     position: relative;
-    height: 2.55rem;
+    height: 2.75rem;
     flex: 1;
     overflow: hidden;
     display: flex;
@@ -1283,6 +1283,8 @@ code {
     font-family: var(--font-display);
     font-size: clamp(1.08rem, 2.15vw, 1.65rem);
     font-weight: 700;
+    line-height: 1.42;
+    padding-block: 2px;
     letter-spacing: -0.015em;
     background: var(--grad-spectral);
     background-size: 280% 280%;
@@ -4866,7 +4868,7 @@ code {
     .proj-layout,
     .asr-stage-grid,
     .scope-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     /* 1. HERO — Perfectly Centered Mobile Stage */
@@ -5035,7 +5037,7 @@ code {
     }
 
     .gate-pipeline {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 10px;
     }
 
@@ -5113,8 +5115,11 @@ code {
         overflow-x: auto;
         max-width: 100%;
         margin-inline: auto;
+        padding-inline-end: 26px;
         scrollbar-width: none;
         -webkit-overflow-scrolling: touch;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
     }
 
     .tab-bar-wrap::-webkit-scrollbar {
@@ -5271,7 +5276,7 @@ code {
     }
 
     .contact-right {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 26px;
         text-align: center;
     }
@@ -5302,7 +5307,7 @@ code {
     }
 
     .input-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 22px;
     }
 
@@ -5314,7 +5319,7 @@ code {
     }
 
     .footer-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 30px;
         text-align: center;
     }
@@ -5335,7 +5340,7 @@ code {
 
     /* 9. MODALS & FLOATING CONTROLS WITH SAFE-AREA INSETS */
     .modal-skills-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .modal-card {
@@ -5415,11 +5420,11 @@ code {
     .role-slide {
         font-size: 1.05rem;
         white-space: normal;
-        line-height: 1.25;
+        line-height: 1.38;
     }
 
     .role-reel-viewport {
-        height: 3.1rem;
+        height: 3.45rem;
     }
 
     .hero-actions {
@@ -5432,7 +5437,7 @@ code {
     }
 
     .open-metrics {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .tab-btn {
@@ -5484,6 +5489,57 @@ code {
     .thumb-card {
         width: 210px;
     }
+}
+
+/* ==========================================================================
+   BETTER-LAYOUT & BETTER-TYPOGRAPHY STABILITY RULES
+   ========================================================================== */
+
+.about-prose,
+.timeline-entry,
+.accordion-content,
+.proj-info-wrapper,
+.csx-gate-content,
+.pillar-copy,
+.proof-headline-group,
+.proof-live-status,
+.info-block {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.status-led,
+.autoplay-dot,
+.demo-live-dot,
+.pattern-dot,
+.pulse-beacon,
+.pillar-num,
+.thumb-img {
+    flex-shrink: 0;
+}
+
+.timeline-entry h3,
+.accordion-header h3,
+.form-overlap-card h3 {
+    text-wrap: balance;
+}
+
+.about-prose p,
+.timeline-body,
+.accordion-content p,
+.proj-description,
+.portal-lead,
+.proof-headline-group p {
+    max-width: 65ch;
+    text-wrap: pretty;
+}
+
+.timeline-date,
+.metric-num,
+.proj-counter-readout,
+.pillar-num,
+.gate-idx {
+    font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
