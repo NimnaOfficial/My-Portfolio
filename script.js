@@ -14,6 +14,71 @@ document.addEventListener("DOMContentLoaded", () => {
     !window.matchMedia("(pointer: coarse)").matches;
 
   // =========================================================
+  // 0. QUANTUM APERTURE PAGE LOADING TRANSITION
+  // =========================================================
+  const preloader = document.getElementById("page-preloader");
+  const preloaderFill = document.getElementById("preloader-lava-fill");
+  const preloaderPct = document.getElementById("preloader-pct");
+  const preloaderStatus = document.getElementById("preloader-status");
+
+  function dismissPreloader() {
+    document.body.classList.add("site-loaded");
+    if (!preloader) return;
+    preloader.classList.add("is-done");
+    setTimeout(() => {
+      preloader.style.display = "none";
+    }, 620);
+  }
+
+  if (preloader && !prefersReducedMotion) {
+    const startTs = performance.now();
+    const duration = 560;
+    const statusSteps = [
+      "INITIALIZING SYSTEMS",
+      "CALIBRATING LIQUID FIELD",
+      "VERIFYING INTERFACE",
+      "READY",
+    ];
+    let finished = false;
+
+    function tickPreloader(now) {
+      if (finished) return;
+      const p = Math.min(1, (now - startTs) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const pctVal = Math.round(eased * 100);
+
+      if (preloaderFill) preloaderFill.style.width = `${pctVal}%`;
+      if (preloaderPct) preloaderPct.textContent = `${String(pctVal).padStart(2, "0")}%`;
+      if (preloaderStatus) {
+        const sIdx = Math.min(
+          statusSteps.length - 1,
+          Math.floor(eased * statusSteps.length)
+        );
+        preloaderStatus.textContent = statusSteps[sIdx];
+      }
+
+      if (p < 1) {
+        requestAnimationFrame(tickPreloader);
+      } else {
+        finished = true;
+        setTimeout(dismissPreloader, 110);
+      }
+    }
+
+    requestAnimationFrame(tickPreloader);
+    // Hard failsafe so page never stalls even under heavy throttling
+    setTimeout(() => {
+      if (!finished) {
+        finished = true;
+        dismissPreloader();
+      }
+    }, 1350);
+  } else {
+    if (preloader) preloader.style.display = "none";
+    document.body.classList.add("site-loaded");
+  }
+
+  // =========================================================
   // 1. ZERO-SMEAR THEME ENGINE (DARK OBSIDIAN / ALABASTER PEARL)
   // =========================================================
   const themeToggleBtn = document.getElementById("theme-toggle");
@@ -85,24 +150,54 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 3. HERO KINETIC DISPLAY CARET + AUTOMATED ROLE REEL
+  // 3. HERO KINETIC TYPEWRITER, TYPING ROLE REEL & HEADING DECODE
   // =========================================================
   const heroText = document.getElementById("hero-text");
-  if (heroText && !heroText.querySelector(".cursor-caret")) {
-    const caret = document.createElement("span");
-    caret.className = "cursor-caret";
-    caret.setAttribute("aria-hidden", "true");
-    caret.textContent = "_";
-    heroText.appendChild(caret);
+  if (heroText) {
+    const line1 = "HI, I'M";
+    const line2 = "SANDANIMNE";
+    const fullLen = line1.length + line2.length;
+
+    function renderHeroTyped(count) {
+      const part1 = line1.slice(0, Math.min(count, line1.length));
+      const part2 =
+        count > line1.length ? line2.slice(0, count - line1.length) : "";
+      heroText.innerHTML = `${part1}${count > line1.length ? "<br>" : ""}${part2}<span class="cursor-caret" aria-hidden="true">_</span>`;
+    }
+
+    if (prefersReducedMotion) {
+      renderHeroTyped(fullLen);
+    } else {
+      renderHeroTyped(0);
+      let typed = 0;
+      const startDelay = 520;
+      setTimeout(() => {
+        const typeTimer = setInterval(() => {
+          typed += 1;
+          renderHeroTyped(typed);
+          if (typed >= fullLen) {
+            clearInterval(typeTimer);
+            heroText.classList.add("hero-typed-complete");
+          }
+        }, 42);
+      }, startDelay);
+    }
   }
 
+  // Kinetic Typing & Erasing Role Reel (#role-reel)
   const roleReel = document.getElementById("role-reel");
   if (roleReel) {
     const slides = Array.from(roleReel.querySelectorAll(".role-slide"));
-    let roleIdx = 0;
-    let rolePaused = false;
+    const rolePhrases = slides.map((s) => s.textContent.trim()).filter(Boolean);
 
-    if (slides.length > 1 && !prefersReducedMotion) {
+    if (rolePhrases.length > 0 && !prefersReducedMotion) {
+      roleReel.innerHTML = `<span class="role-slide active role-typing-stage"><span class="role-typed-text"></span><span class="role-type-caret" aria-hidden="true"></span></span>`;
+      const typedEl = roleReel.querySelector(".role-typed-text");
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let deleting = false;
+      let rolePaused = false;
+
       roleReel.addEventListener("mouseenter", () => {
         rolePaused = true;
       });
@@ -110,27 +205,110 @@ document.addEventListener("DOMContentLoaded", () => {
         rolePaused = false;
       });
 
-      setInterval(() => {
-        if (rolePaused || document.hidden) return;
-        const current = slides[roleIdx];
-        const nextIdx = (roleIdx + 1) % slides.length;
-        const next = slides[nextIdx];
+      function tickRoleType() {
+        if (rolePaused || document.hidden) {
+          setTimeout(tickRoleType, 240);
+          return;
+        }
+        const phrase = rolePhrases[phraseIdx];
+        if (!deleting) {
+          charIdx += 1;
+          if (typedEl) typedEl.textContent = phrase.slice(0, charIdx);
+          if (charIdx >= phrase.length) {
+            deleting = true;
+            setTimeout(tickRoleType, 2350);
+          } else {
+            setTimeout(tickRoleType, 36 + Math.random() * 20);
+          }
+        } else {
+          charIdx -= 1;
+          if (typedEl) typedEl.textContent = phrase.slice(0, Math.max(0, charIdx));
+          if (charIdx <= 0) {
+            deleting = false;
+            phraseIdx = (phraseIdx + 1) % rolePhrases.length;
+            setTimeout(tickRoleType, 260);
+          } else {
+            setTimeout(tickRoleType, 20);
+          }
+        }
+      }
 
-        current.classList.remove("active");
-        current.classList.add("exit");
-
-        next.classList.remove("exit");
-        // Force reflow so entry starts from bottom
-        void next.offsetWidth;
-        next.classList.add("active");
-
-        setTimeout(() => {
-          current.classList.remove("exit");
-        }, 620);
-
-        roleIdx = nextIdx;
-      }, 2900);
+      setTimeout(tickRoleType, 860);
     }
+  }
+
+  // Kinetic Alphanumeric Decode Reveal for Section Display Headings
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const decodeGlyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/+=#";
+    const kineticHeadings = Array.from(
+      document.querySelectorAll(
+        ".section-title, .editorial-statement, .portal-headline, .huge-text-sub"
+      )
+    );
+
+    function runHeadingDecode(el) {
+      if (el.dataset.decoded === "1") return;
+      el.dataset.decoded = "1";
+      const originalHTML = el.innerHTML;
+      const tokens = originalHTML.split(/(<br\s*\/?>)/gi);
+      const totalChars = tokens.reduce(
+        (sum, tk) => (tk.startsWith("<") ? sum : sum + tk.length),
+        0
+      );
+      if (totalChars === 0 || totalChars > 90) return;
+
+      const start = performance.now();
+      const duration = 520;
+
+      function frame(now) {
+        const progress = Math.min(1, (now - start) / duration);
+        const revealed = Math.floor(progress * totalChars);
+        let cursor = 0;
+
+        const nextHTML = tokens
+          .map((tk) => {
+            if (tk.startsWith("<")) return tk;
+            let out = "";
+            for (let i = 0; i < tk.length; i++) {
+              const ch = tk[i];
+              if (ch === " " || ch === "." || ch === "," || ch === "&") {
+                out += ch;
+              } else if (cursor < revealed) {
+                out += ch;
+              } else if (cursor < revealed + 4) {
+                out += decodeGlyphs[(cursor + Math.floor(now / 36)) % decodeGlyphs.length];
+              } else {
+                out += ch;
+              }
+              cursor += 1;
+            }
+            return out;
+          })
+          .join("");
+
+        el.innerHTML = progress >= 1 ? originalHTML : nextHTML;
+        if (progress < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          el.classList.add("kinetic-settled");
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    const headingObs = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            runHeadingDecode(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    kineticHeadings.forEach((h) => headingObs.observe(h));
   }
 
   // =========================================================
@@ -1376,17 +1554,104 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    document.querySelectorAll(".magnetic-btn").forEach((btn) => {
-      btn.addEventListener("pointermove", (e) => {
+    // Flexible Liquid-Motion Proximity Field + Cursor-Approach Color Inversion
+    const liquidTargets = Array.from(
+      document.querySelectorAll(
+        ".btn-primary, .btn-secondary, .contact-pill, .nav-demo-trigger, .skills-auto-pill, .autoplay-toggle, .copy-email-chip, .bg-pattern-btn, .back-to-top"
+      )
+    );
+    const allMagnetic = Array.from(document.querySelectorAll(".magnetic-btn"));
+    const APPROACH_RADIUS = 112;
+    let proxPointerX = -9999;
+    let proxPointerY = -9999;
+    let proxRaf = false;
+
+    function updateLiquidButtonField() {
+      proxRaf = false;
+      const px = proxPointerX;
+      const py = proxPointerY;
+
+      liquidTargets.forEach((btn) => {
         const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
-        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        if (rect.width === 0 || rect.height === 0) return;
+
+        // Shortest distance from pointer to button bounding box
+        const nearestX = Math.max(rect.left, Math.min(px, rect.right));
+        const nearestY = Math.max(rect.top, Math.min(py, rect.bottom));
+        const dist = Math.hypot(px - nearestX, py - nearestY);
+
+        if (dist < APPROACH_RADIUS) {
+          const prox = Math.max(0, Math.min(1, 1 - dist / APPROACH_RADIUS));
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const relX = Math.max(0, Math.min(100, ((px - rect.left) / rect.width) * 100));
+          const relY = Math.max(0, Math.min(100, ((py - rect.top) / rect.height) * 100));
+
+          // Organic magnetic flex pull + gentle directional liquid stretch
+          const pullX = Math.max(-12, Math.min(12, (px - cx) * 0.14 * prox));
+          const pullY = Math.max(-9, Math.min(9, (py - cy) * 0.14 * prox));
+          const stretchX = 1 + Math.abs(pullX) * 0.0065;
+          const stretchY = 1 - Math.abs(pullX) * 0.003 + Math.abs(pullY) * 0.005;
+
+          btn.style.setProperty("--btn-mx", `${relX.toFixed(1)}%`);
+          btn.style.setProperty("--btn-my", `${relY.toFixed(1)}%`);
+          btn.style.setProperty("--btn-prox", prox.toFixed(3));
+          btn.style.transform = `translate3d(${pullX.toFixed(1)}px, ${pullY.toFixed(1)}px, 0) scale(${stretchX.toFixed(3)}, ${stretchY.toFixed(3)})`;
+          btn.classList.add("is-approaching");
+          // Invert color smoothly as cursor reaches close proximity or enters button
+          btn.classList.toggle("is-inverted", prox >= 0.56);
+        } else if (btn.classList.contains("is-approaching")) {
+          btn.classList.remove("is-approaching", "is-inverted");
+          btn.style.setProperty("--btn-prox", "0");
+          btn.style.transform = "";
+        }
       });
-      btn.addEventListener("pointerleave", () => {
-        btn.style.transform = "";
-      });
+    }
+
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (e.pointerType === "touch") return;
+        proxPointerX = e.clientX;
+        proxPointerY = e.clientY;
+        if (!proxRaf) {
+          proxRaf = true;
+          requestAnimationFrame(updateLiquidButtonField);
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("pointerleave", () => {
+      proxPointerX = -9999;
+      proxPointerY = -9999;
+      updateLiquidButtonField();
     });
+
+    window.addEventListener(
+      "touchstart",
+      () => {
+        proxPointerX = -9999;
+        proxPointerY = -9999;
+        updateLiquidButtonField();
+      },
+      { passive: true }
+    );
+
+    // Keep subtle magnetic response on remaining icon/ghost magnetic buttons
+    allMagnetic
+      .filter((b) => !liquidTargets.includes(b))
+      .forEach((btn) => {
+        btn.addEventListener("pointermove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.15;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.15;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener("pointerleave", () => {
+          btn.style.transform = "";
+        });
+      });
   }
 
   // =========================================================
@@ -2850,6 +3115,41 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    // Logical Jagged Electric Micro-Lightning Arc Helper
+    let lastAmbientSparkTs = 0;
+    let ambientSpark = null;
+
+    function drawElectricArc(x1, y1, x2, y2, alpha, isLight) {
+      const segments = 5;
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 18) return;
+      const nx = -dy / dist;
+      const ny = dx / dist;
+
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      for (let s = 1; s < segments; s++) {
+        const frac = s / segments;
+        const jitter = (Math.random() - 0.5) * Math.min(18, dist * 0.16);
+        ctx.lineTo(x1 + dx * frac + nx * jitter, y1 + dy * frac + ny * jitter);
+      }
+      ctx.lineTo(x2, y2);
+      ctx.strokeStyle = isLight
+        ? `rgba(8, 145, 178, ${alpha})`
+        : `rgba(125, 249, 255, ${alpha})`;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+
+      // Core hot white plasma filament
+      ctx.strokeStyle = isLight
+        ? `rgba(109, 40, 217, ${alpha * 0.65})`
+        : `rgba(255, 255, 255, ${alpha * 0.85})`;
+      ctx.lineWidth = 0.55;
+      ctx.stroke();
+    }
+
     function drawVortexMode(isLight) {
       const nearPointer = [];
       for (let i = 0; i < vortexParticles.length; i++) {
@@ -2866,11 +3166,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      // Live glowing constellation triangulation around pointer/finger
+      // Live glowing constellation triangulation + occasional electric arc around pointer
       if (nearPointer.length > 1) {
         for (let i = 0; i < nearPointer.length; i++) {
           const a = nearPointer[i];
-          // Connect directly to pointer touch core
           const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
           if (dp < 150) {
             ctx.beginPath();
@@ -2897,6 +3196,56 @@ document.addEventListener("DOMContentLoaded", () => {
               ctx.stroke();
             }
           }
+        }
+
+        // Crisp electric arc discharge on rapid pointer motion
+        const pointerSpeed = Math.hypot(pointer.vx, pointer.vy);
+        if (!prefersReducedMotion && pointerSpeed > 7 && nearPointer.length >= 2) {
+          drawElectricArc(
+            pointer.x,
+            pointer.y,
+            nearPointer[0].x,
+            nearPointer[0].y,
+            Math.min(0.75, pointerSpeed * 0.04),
+            isLight
+          );
+        }
+      }
+
+      // Periodic subtle ambient electric spark between two nearby particles
+      const nowMs = performance.now();
+      if (!prefersReducedMotion && nowMs - lastAmbientSparkTs > 3200 && vortexParticles.length > 8) {
+        lastAmbientSparkTs = nowMs;
+        const idxA = Math.floor(Math.random() * vortexParticles.length);
+        const pA = vortexParticles[idxA];
+        let bestB = null;
+        let bestD = 190;
+        for (let k = 0; k < vortexParticles.length; k++) {
+          if (k === idxA) continue;
+          const d = Math.hypot(vortexParticles[k].x - pA.x, vortexParticles[k].y - pA.y);
+          if (d > 48 && d < bestD) {
+            bestD = d;
+            bestB = vortexParticles[k];
+          }
+        }
+        if (bestB) {
+          ambientSpark = { a: pA, b: bestB, start: nowMs, life: 240 };
+        }
+      }
+      if (ambientSpark) {
+        const age = nowMs - ambientSpark.start;
+        if (age < ambientSpark.life) {
+          const flashAlpha = (1 - age / ambientSpark.life) * 0.72;
+          drawElectricArc(
+            ambientSpark.a.x,
+            ambientSpark.a.y,
+            ambientSpark.b.x,
+            ambientSpark.b.y,
+            flashAlpha,
+            isLight
+          );
+        } else {
+          ambientSpark = null;
         }
       }
     }

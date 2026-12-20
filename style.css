@@ -3357,27 +3357,71 @@ code {
 }
 
 [data-theme="light"] .mega-footer .footer-massive-logo {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(139, 92, 246, 0.08) 55%, transparent 100%);
+    background: linear-gradient(
+        110deg,
+        rgba(226, 232, 248, 0.28) 0%,
+        rgba(255, 255, 255, 0.56) 28%,
+        rgba(167, 139, 250, 0.44) 52%,
+        rgba(34, 211, 238, 0.36) 76%,
+        rgba(226, 232, 248, 0.26) 100%
+    );
+    background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    animation: footerWordmarkDrift 14s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 28px rgba(139, 92, 246, 0.22));
 }
 
-/* Drifting Low-Lying Smoked Mist across Footer Depth (Seamless Top Feather) */
+/* Multi-Layer Billowing Smoked Mist across Deeper Footer */
 .footer-smoke-veil {
     position: absolute;
-    top: 32px;
-    left: -18%;
-    width: 136%;
-    height: 300px;
+    inset: -12px -20% 0 -20%;
+    width: 140%;
+    height: 100%;
     pointer-events: none;
     z-index: 0;
     background:
-        radial-gradient(ellipse 38% 48% at 24% 55%, rgba(88, 28, 135, 0.24) 0%, rgba(2, 2, 6, 0.55) 46%, transparent 72%),
-        radial-gradient(ellipse 40% 50% at 76% 58%, rgba(8, 145, 178, 0.18) 0%, rgba(2, 2, 6, 0.58) 46%, transparent 72%);
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 72%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 72%, transparent 100%);
-    animation: smokeDriftBottom 24s ease-in-out infinite alternate;
+        radial-gradient(ellipse 36% 42% at 20% 42%, rgba(88, 28, 135, 0.34) 0%, rgba(4, 4, 12, 0.62) 48%, transparent 74%),
+        radial-gradient(ellipse 40% 46% at 80% 56%, rgba(8, 145, 178, 0.26) 0%, rgba(4, 4, 12, 0.64) 48%, transparent 74%),
+        radial-gradient(ellipse 44% 38% at 50% 82%, rgba(124, 58, 237, 0.22) 0%, rgba(2, 2, 7, 0.52) 52%, transparent 78%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 92%, transparent 100%);
+    animation: footerSmokeBillowA 22s ease-in-out infinite alternate;
+}
+
+.footer-smoke-plume {
+    position: absolute;
+    left: -16%;
+    right: -16%;
+    bottom: -10%;
+    height: 74%;
+    pointer-events: none;
+    z-index: 1;
+    background:
+        radial-gradient(ellipse 32% 52% at 32% 72%, rgba(34, 211, 238, 0.16) 0%, rgba(15, 18, 36, 0.42) 44%, transparent 72%),
+        radial-gradient(ellipse 36% 56% at 68% 68%, rgba(244, 114, 182, 0.14) 0%, rgba(15, 12, 32, 0.4) 46%, transparent 72%),
+        radial-gradient(ellipse 46% 40% at 50% 90%, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 36%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 36%, #000 100%);
+    animation: footerSmokeBillowB 28s ease-in-out infinite alternate;
+}
+
+@keyframes footerSmokeBillowA {
+    0%   { transform: translate3d(-4%, 2%, 0) scale(1); opacity: 0.78; }
+    50%  { transform: translate3d(3%, -3%, 0) scale(1.06); opacity: 0.96; }
+    100% { transform: translate3d(-2%, 1%, 0) scale(1.02); opacity: 0.84; }
+}
+
+@keyframes footerSmokeBillowB {
+    0%   { transform: translate3d(4%, 4%, 0) scale(1.03); opacity: 0.65; }
+    50%  { transform: translate3d(-4%, -4%, 0) scale(1.1); opacity: 0.92; }
+    100% { transform: translate3d(2%, -1%, 0) scale(1); opacity: 0.72; }
+}
+
+@keyframes footerWordmarkDrift {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
 }
 
 .mega-footer .footer-grid,
@@ -3452,15 +3496,33 @@ code {
     font-weight: 800;
     line-height: 0.94;
     letter-spacing: -0.03em;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(139, 92, 246, 0.06) 58%, transparent 100%);
+    background: linear-gradient(
+        110deg,
+        rgba(226, 232, 248, 0.28) 0%,
+        rgba(255, 255, 255, 0.56) 28%,
+        rgba(167, 139, 250, 0.44) 52%,
+        rgba(34, 211, 238, 0.36) 76%,
+        rgba(226, 232, 248, 0.26) 100%
+    );
+    background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     user-select: none;
+    animation: footerWordmarkDrift 14s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 28px rgba(139, 92, 246, 0.22));
 }
 
 [data-theme="light"] .footer-massive-logo {
-    background: linear-gradient(180deg, rgba(15, 17, 28, 0.12) 0%, rgba(109, 40, 217, 0.06) 55%, transparent 100%);
+    background: linear-gradient(
+        110deg,
+        rgba(226, 232, 248, 0.28) 0%,
+        rgba(255, 255, 255, 0.56) 28%,
+        rgba(167, 139, 250, 0.44) 52%,
+        rgba(34, 211, 238, 0.36) 76%,
+        rgba(226, 232, 248, 0.26) 100%
+    );
+    background-size: 240% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -5543,6 +5605,531 @@ code {
 }
 
 /* ==========================================================================
+   QUANTUM APERTURE PAGE LOADER, LIQUID INVERT BUTTONS, LAVA LEVEL BARS,
+   KINETIC TYPOGRAPHY & ELECTRIC LOOPING MOTION SYSTEM
+   ========================================================================== */
+
+/* 1. Quantum Aperture Page Preloader */
+.page-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #0c1026 0%, #05050a 72%);
+    transition: opacity 560ms var(--ease-expo), transform 560ms var(--ease-expo), filter 560ms ease;
+}
+
+[data-theme="light"] .page-preloader {
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f3f1ea 72%);
+}
+
+.page-preloader.is-done {
+    opacity: 0;
+    transform: scale(1.04);
+    filter: blur(12px);
+    pointer-events: none;
+}
+
+.preloader-smoke {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 38% 44%, rgba(139, 92, 246, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 64% 58%, rgba(34, 211, 238, 0.18) 0%, transparent 48%);
+    animation: footerSmokeBillowA 8s ease-in-out infinite alternate;
+}
+
+.preloader-core {
+    position: relative;
+    z-index: 2;
+    width: min(320px, 82vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.preloader-brand {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--text-primary);
+}
+
+.preloader-lava-rail {
+    position: relative;
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+[data-theme="light"] .preloader-lava-rail {
+    background: rgba(15, 17, 28, 0.08);
+}
+
+.preloader-lava-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #f97316 0%, #ec4899 35%, #8b5cf6 68%, #22d3ee 100%);
+    background-size: 240% 100%;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.72), 0 0 8px rgba(236, 72, 153, 0.55);
+    animation: lavaLevelFlow 2.4s linear infinite;
+}
+
+.preloader-meta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+}
+
+.preloader-pct {
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+/* 2. Kinetic Typography Caret & Subtle Heading Shimmer */
+.role-typing-stage {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.role-typed-text {
+    background: var(--grad-spectral);
+    background-size: 260% 260%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: spectralFlow 6s ease-in-out infinite;
+}
+
+.role-type-caret {
+    display: inline-block;
+    width: 2.5px;
+    height: 1.05em;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #22d3ee, #a78bfa);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
+    animation: caretElectricBlink 0.9s steps(2, start) infinite;
+    flex-shrink: 0;
+}
+
+@keyframes caretElectricBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.15; }
+}
+
+.section-title.kinetic-settled,
+.editorial-statement.kinetic-settled,
+.portal-headline.kinetic-settled,
+.huge-text-sub.kinetic-settled {
+    animation: headingBreathAura 11s ease-in-out infinite alternate;
+}
+
+@keyframes headingBreathAura {
+    0%   { filter: drop-shadow(0 0 0px rgba(34, 211, 238, 0)); }
+    50%  { filter: drop-shadow(0 0 18px rgba(139, 92, 246, 0.2)); }
+    100% { filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.18)); }
+}
+
+/* 3. Flexible Movable Liquid-Motion Buttons + Cursor-Approach Color Inversion */
+@keyframes liquidBlobMorph {
+    0%, 100% {
+        border-radius: 28px 18px 26px 20px / 22px 26px 18px 24px;
+    }
+    33% {
+        border-radius: 20px 30px 18px 28px / 26px 18px 26px 20px;
+    }
+    66% {
+        border-radius: 26px 20px 30px 18px / 18px 26px 22px 28px;
+    }
+}
+
+.btn-primary,
+.btn-secondary,
+.contact-pill,
+.nav-demo-trigger,
+.skills-auto-pill,
+.autoplay-toggle,
+.copy-email-chip {
+    position: relative;
+}
+
+.btn-primary,
+.btn-secondary,
+.contact-pill,
+.nav-demo-trigger,
+.skills-auto-pill,
+.autoplay-toggle,
+.copy-email-chip,
+.bg-pattern-btn,
+.back-to-top {
+    overflow: hidden;
+    isolation: isolate;
+    border: none !important;
+    animation: liquidBlobMorph 9.5s ease-in-out infinite;
+    will-change: transform, border-radius;
+    transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 240ms ease,
+        box-shadow 280ms ease,
+        background-color 260ms ease,
+        filter 240ms ease;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        130deg,
+        rgba(124, 58, 237, 0.88) 0%,
+        rgba(14, 165, 233, 0.86) 52%,
+        rgba(236, 72, 153, 0.86) 100%
+    );
+    background-size: 240% 240%;
+    box-shadow:
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+        inset 0 -2px 6px rgba(10, 12, 28, 0.25),
+        0 12px 32px -8px rgba(124, 58, 237, 0.48),
+        0 0 22px -6px rgba(34, 211, 238, 0.36);
+    animation: liquidBlobMorph 9s ease-in-out infinite, spectralFlow 7s ease-in-out infinite;
+}
+
+.btn-secondary,
+.skills-auto-pill,
+.autoplay-toggle,
+.copy-email-chip,
+.nav-demo-trigger {
+    background: rgba(255, 255, 255, 0.045);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        inset 0 -1px 2px rgba(34, 211, 238, 0.14),
+        0 8px 24px -10px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] .btn-secondary,
+[data-theme="light"] .skills-auto-pill,
+[data-theme="light"] .autoplay-toggle,
+[data-theme="light"] .copy-email-chip,
+[data-theme="light"] .nav-demo-trigger {
+    background: rgba(15, 17, 28, 0.055);
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        0 8px 22px -10px rgba(15, 17, 28, 0.14);
+}
+
+/* Liquid Radial Inversion Layer expanding from Cursor Approach Point */
+.btn-primary::before,
+.btn-secondary::before,
+.contact-pill::before,
+.nav-demo-trigger::before,
+.skills-auto-pill::before,
+.autoplay-toggle::before,
+.copy-email-chip::before,
+.bg-pattern-btn::before,
+.back-to-top::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+        circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+        #ffffff 0%,
+        #e0f7ff 48%,
+        #bae6fd 100%
+    );
+    clip-path: circle(0% at var(--btn-mx, 50%) var(--btn-my, 50%));
+    opacity: 0;
+    pointer-events: none;
+    transition: clip-path 380ms cubic-bezier(0.2, 0.9, 0.25, 1), opacity 220ms ease;
+}
+
+[data-theme="light"] .btn-primary::before,
+[data-theme="light"] .btn-secondary::before,
+[data-theme="light"] .contact-pill::before,
+[data-theme="light"] .nav-demo-trigger::before,
+[data-theme="light"] .skills-auto-pill::before,
+[data-theme="light"] .autoplay-toggle::before,
+[data-theme="light"] .copy-email-chip::before,
+[data-theme="light"] .bg-pattern-btn::before,
+[data-theme="light"] .back-to-top::before {
+    background: radial-gradient(
+        circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+        #070914 0%,
+        #1e1b4b 56%,
+        #0e7490 100%
+    );
+}
+
+/* Approaching pre-glow wave */
+.btn-primary.is-approaching::before,
+.btn-secondary.is-approaching::before,
+.contact-pill.is-approaching::before,
+.nav-demo-trigger.is-approaching::before,
+.skills-auto-pill.is-approaching::before,
+.autoplay-toggle.is-approaching::before,
+.copy-email-chip.is-approaching::before,
+.bg-pattern-btn.is-approaching::before,
+.back-to-top.is-approaching::before {
+    opacity: 0.35;
+    clip-path: circle(calc(var(--btn-prox, 0) * 65%) at var(--btn-mx, 50%) var(--btn-my, 50%));
+}
+
+/* Full Color Inversion when cursor reaches close proximity or hovers */
+.btn-primary.is-inverted,
+.btn-primary:hover,
+.btn-secondary.is-inverted,
+.btn-secondary:hover,
+.contact-pill.is-inverted,
+.contact-pill:hover,
+.nav-demo-trigger.is-inverted,
+.nav-demo-trigger:hover,
+.skills-auto-pill.is-inverted,
+.skills-auto-pill:hover,
+.autoplay-toggle.is-inverted,
+.autoplay-toggle:hover,
+.copy-email-chip.is-inverted,
+.copy-email-chip:hover,
+.bg-pattern-btn.is-inverted,
+.bg-pattern-btn:hover,
+.back-to-top.is-inverted,
+.back-to-top:hover {
+    color: #060711 !important;
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        0 0 28px rgba(34, 211, 238, 0.52),
+        0 14px 36px -8px rgba(139, 92, 246, 0.45);
+}
+
+.btn-primary.is-inverted::before,
+.btn-primary:hover::before,
+.btn-secondary.is-inverted::before,
+.btn-secondary:hover::before,
+.contact-pill.is-inverted::before,
+.contact-pill:hover::before,
+.nav-demo-trigger.is-inverted::before,
+.nav-demo-trigger:hover::before,
+.skills-auto-pill.is-inverted::before,
+.skills-auto-pill:hover::before,
+.autoplay-toggle.is-inverted::before,
+.autoplay-toggle:hover::before,
+.copy-email-chip.is-inverted::before,
+.copy-email-chip:hover::before,
+.bg-pattern-btn.is-inverted::before,
+.bg-pattern-btn:hover::before,
+.back-to-top.is-inverted::before,
+.back-to-top:hover::before {
+    opacity: 1;
+    clip-path: circle(150% at var(--btn-mx, 50%) var(--btn-my, 50%));
+}
+
+[data-theme="light"] .btn-primary.is-inverted,
+[data-theme="light"] .btn-primary:hover,
+[data-theme="light"] .btn-secondary.is-inverted,
+[data-theme="light"] .btn-secondary:hover,
+[data-theme="light"] .contact-pill.is-inverted,
+[data-theme="light"] .contact-pill:hover,
+[data-theme="light"] .nav-demo-trigger.is-inverted,
+[data-theme="light"] .nav-demo-trigger:hover,
+[data-theme="light"] .skills-auto-pill.is-inverted,
+[data-theme="light"] .skills-auto-pill:hover,
+[data-theme="light"] .autoplay-toggle.is-inverted,
+[data-theme="light"] .autoplay-toggle:hover,
+[data-theme="light"] .copy-email-chip.is-inverted,
+[data-theme="light"] .copy-email-chip:hover,
+[data-theme="light"] .bg-pattern-btn.is-inverted,
+[data-theme="light"] .bg-pattern-btn:hover,
+[data-theme="light"] .back-to-top.is-inverted,
+[data-theme="light"] .back-to-top:hover {
+    color: #ffffff !important;
+    box-shadow:
+        inset 0 1px 1.5px rgba(34, 211, 238, 0.5),
+        0 14px 32px -8px rgba(15, 17, 28, 0.36);
+}
+
+.btn-primary:not(:disabled):active,
+.btn-secondary:not(:disabled):active,
+.contact-pill:not(:disabled):active,
+.skills-auto-pill:not(:disabled):active,
+.autoplay-toggle:not(:disabled):active {
+    transform: scale(0.96) !important;
+}
+
+/* 4. Molten Lava-Level Bars across Scroll, Benchmarks, Showcase & Forms */
+@keyframes lavaLevelFlow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 240% 50%; }
+}
+
+@keyframes lavaPulseGlow {
+    0%, 100% { filter: brightness(1) drop-shadow(0 0 6px rgba(249, 115, 22, 0.45)); }
+    50%      { filter: brightness(1.18) drop-shadow(0 0 14px rgba(34, 211, 238, 0.72)); }
+}
+
+.scroll-progress-bar,
+.meter-fill,
+.proj-progress-fill,
+.input-beam {
+    background: linear-gradient(
+        90deg,
+        #f97316 0%,
+        #ec4899 28%,
+        #8b5cf6 56%,
+        #22d3ee 82%,
+        #f97316 100%
+    ) !important;
+    background-size: 240% 100% !important;
+    animation: lavaLevelFlow 3.4s linear infinite, lavaPulseGlow 4.2s ease-in-out infinite;
+}
+
+.proj-cycle-sweep {
+    background: linear-gradient(
+        90deg,
+        #f97316 0%,
+        #ec4899 30%,
+        #8b5cf6 62%,
+        #22d3ee 100%
+    );
+    background-size: 240% 100%;
+}
+
+.proj-cycle-sweep.running {
+    animation: cycleSweep 6.5s linear forwards, lavaLevelFlow 2.8s linear infinite;
+}
+
+.meter-fill {
+    position: relative;
+    overflow: visible;
+}
+
+.meter-fill::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    box-shadow: 0 0 12px #22d3ee, 0 0 22px #ec4899;
+    animation: electricMicroPulse 2.8s ease-in-out infinite;
+}
+
+.timeline-spine-fill {
+    background: linear-gradient(
+        180deg,
+        #f97316 0%,
+        #ec4899 30%,
+        #8b5cf6 62%,
+        #22d3ee 88%,
+        #ffffff 100%
+    );
+    background-size: 100% 220%;
+    animation: lavaVerticalFlow 5s linear infinite;
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.55);
+}
+
+@keyframes lavaVerticalFlow {
+    0%   { background-position: 50% 0%; }
+    100% { background-position: 50% 220%; }
+}
+
+.accordion-item.active.auto-sweeping::after {
+    background: linear-gradient(90deg, #f97316, #ec4899, #8b5cf6, #22d3ee, #f97316);
+    background-size: 240% 100%;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+}
+
+/* 5. Slow Ultra-Smooth Looping Ambient Animations + Electric Flashing Accents */
+@keyframes gentleFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50%      { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes electricMicroPulse {
+    0%, 72%, 100% { opacity: 0.72; transform: translateY(-50%) scale(1); }
+    76%           { opacity: 1; transform: translateY(-50%) scale(1.45); }
+    80%           { opacity: 0.45; transform: translateY(-50%) scale(0.95); }
+    84%           { opacity: 1; transform: translateY(-50%) scale(1.3); }
+}
+
+@keyframes electricCoronaFlash {
+    0%, 80%, 100% { filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.28)); opacity: 0.78; }
+    83%           { filter: drop-shadow(0 0 18px rgba(125, 249, 255, 0.95)); opacity: 1; }
+    86%           { filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.45)); opacity: 0.7; }
+    89%           { filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.9)); opacity: 1; }
+}
+
+@keyframes sparkleOrbit {
+    0%   { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.45)); }
+    50%  { transform: rotate(180deg) scale(1.18); filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.85)); }
+    100% { transform: rotate(360deg) scale(1); filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.45)); }
+}
+
+/* Slow staggered levitation across About Metrics */
+.metric-col {
+    animation: gentleFloat 7.5s ease-in-out infinite;
+}
+.metric-col:nth-child(2) { animation-delay: -1.8s; }
+.metric-col:nth-child(3) { animation-delay: -3.6s; }
+.metric-col:nth-child(4) { animation-delay: -5.4s; }
+
+/* Slow breathing levitation + electric spark on active Proof Gate Steps */
+.gate-step.passed {
+    animation: gentleFloat 8s ease-in-out infinite;
+}
+.gate-step.passed:nth-child(2) { animation-delay: -1.4s; }
+.gate-step.passed:nth-child(3) { animation-delay: -2.8s; }
+.gate-step.passed:nth-child(4) { animation-delay: -4.2s; }
+.gate-step.passed:nth-child(5) { animation-delay: -5.6s; }
+
+/* Electric arc flash on Timeline Lit Nodes, Active Project Beam & Portal Ring */
+.timeline-dot.lit {
+    animation: electricCoronaFlash 4.6s ease-in-out infinite;
+}
+
+.thumb-card.active .thumb-beam {
+    animation: electricCoronaFlash 3.8s ease-in-out infinite;
+}
+
+.p-ring-mid {
+    animation: portalSpinRev 22s linear infinite, electricCoronaFlash 5.4s ease-in-out infinite;
+}
+
+.sparkle-icon,
+.sparkle-icon-center {
+    display: inline-block;
+    animation: sparkleOrbit 11s ease-in-out infinite;
+}
+
+/* Slow ambient breathing aura on active CSx Pillar & Proof SVG Active Wire */
+.csx-pillar.active {
+    animation: headingBreathAura 7s ease-in-out infinite alternate;
+}
+
+.svg-rail-active {
+    animation: electricCoronaFlash 4.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
    REDUCED MOTION ACCESSIBILITY
    ========================================================================== */
 
@@ -5553,7 +6140,39 @@ code {
 
     .smoke-veil,
     .footer-smoke-veil,
+    .footer-smoke-plume,
+    .footer-massive-logo,
     .portal-smoke-halo,
+    .preloader-smoke,
+    .preloader-lava-fill,
+    .role-typed-text,
+    .role-type-caret,
+    .section-title.kinetic-settled,
+    .editorial-statement.kinetic-settled,
+    .portal-headline.kinetic-settled,
+    .huge-text-sub.kinetic-settled,
+    .btn-primary,
+    .btn-secondary,
+    .contact-pill,
+    .nav-demo-trigger,
+    .skills-auto-pill,
+    .autoplay-toggle,
+    .copy-email-chip,
+    .bg-pattern-btn,
+    .back-to-top,
+    .scroll-progress-bar,
+    .meter-fill,
+    .meter-fill::after,
+    .proj-progress-fill,
+    .timeline-spine-fill,
+    .timeline-dot.lit,
+    .metric-col,
+    .gate-step.passed,
+    .thumb-card.active .thumb-beam,
+    .sparkle-icon,
+    .sparkle-icon-center,
+    .csx-pillar.active,
+    .svg-rail-active,
     .p-ring-outer,
     .p-ring-mid,
     .p-ring-inner,
@@ -5565,8 +6184,6 @@ code {
     .metric-num,
     .brand-dot,
     .sliding-bar,
-    .btn-primary,
-    .contact-pill,
     .nav-liquid-sheen::after,
     .accordion-item.active.auto-sweeping::after,
     .status-led,
