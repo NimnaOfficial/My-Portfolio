@@ -88,55 +88,62 @@
     <!-- Touchable Interactive Background Pattern Canvas (Zero-Lag GPU Composited) -->
     <canvas id="antigravity-canvas" class="antigravity-bg" aria-hidden="true"></canvas>
 
-    <!-- Borderless Floating Navigation -->
+    <!-- Liquid Glass 3D Motion Floating Navigation Dock -->
     <nav class="navbar" id="navbar">
-        <a href="#home" class="nav-logo">SANDANIMNE<span class="brand-dot">.</span></a>
-        
-        <div class="nav-links desktop-only" id="nav-links">
-            <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
-            <a href="#about">About</a>
-            <a href="#proof">Proof Lab</a>
-            <a href="#journey">Journey</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Systems</a>
-            <a href="#research">Research</a>
-            <a href="#contact">Contact</a>
-        </div>
-
-        <div class="nav-actions">
-            <button id="cmd-palette-trigger" class="nav-ghost-btn magnetic-btn desktop-only" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
-                <span class="cmd-trigger-label">Search</span>
-                <kbd class="cmd-kbd">⌘K</kbd>
-            </button>
-            <button id="resume-btn" class="nav-ghost-btn magnetic-btn desktop-only" aria-label="Open Curriculum Vitae">
-                <span>CV ↗</span>
-            </button>
-            <button id="theme-toggle" class="theme-btn magnetic-btn" aria-label="Toggle Dark and Light Theme">
-                <span class="theme-icon-slot theme-icon-moon">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                    </svg>
-                </span>
-                <span class="theme-icon-slot theme-icon-sun">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                    </svg>
-                </span>
-            </button>
-            <a href="#contact" class="contact-pill magnetic-btn desktop-only">Let's Talk</a>
+        <div class="nav-glass-shell" id="nav-glass-shell">
+            <span class="nav-liquid-sheen" aria-hidden="true"></span>
+            <a href="#home" class="nav-logo">SANDANIMNE<span class="brand-dot">.</span></a>
             
-            <button class="hamburger" id="hamburger" aria-label="Toggle Mobile Menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-links desktop-only" id="nav-links">
+                <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+                <a href="#about">About</a>
+                <a href="#proof">Proof Lab</a>
+                <a href="#journey">Journey</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Systems</a>
+                <a href="#research">Research</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button id="demo-launcher-btn" class="nav-ghost-btn nav-demo-trigger magnetic-btn desktop-only" aria-label="Open Live Demos Window" title="Open Dedicated Live Demos Window">
+                    <span class="demo-live-dot" aria-hidden="true"></span>
+                    <span>Demos</span>
+                </button>
+                <button id="cmd-palette-trigger" class="nav-ghost-btn magnetic-btn desktop-only" aria-label="Open Command Palette (Ctrl+K)" title="Command Palette (Ctrl+K)">
+                    <span class="cmd-trigger-label">Search</span>
+                    <kbd class="cmd-kbd">⌘K</kbd>
+                </button>
+                <button id="resume-btn" class="nav-ghost-btn magnetic-btn desktop-only" aria-label="Open Curriculum Vitae">
+                    <span>CV ↗</span>
+                </button>
+                <button id="theme-toggle" class="theme-btn magnetic-btn" aria-label="Toggle Dark and Light Theme">
+                    <span class="theme-icon-slot theme-icon-moon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                    <span class="theme-icon-slot theme-icon-sun">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </span>
+                </button>
+                <a href="#contact" class="contact-pill magnetic-btn desktop-only">Let's Talk</a>
+                
+                <button class="hamburger" id="hamburger" aria-label="Toggle Mobile Menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -150,6 +157,7 @@
             <a href="#projects" class="mobile-link">Systems</a>
             <a href="#research" class="mobile-link">Research</a>
             <a href="#contact" class="mobile-link">Contact</a>
+            <button id="mobile-demo-btn" class="mobile-link mobile-action-ghost">Open Live Demos Window ⧉</button>
             <button id="mobile-resume-btn" class="mobile-link mobile-action-ghost">Open Official CV ↗</button>
             <a href="#contact" class="mobile-link btn-primary">Start a project</a>
         </div>
@@ -716,6 +724,10 @@
             <div class="section-header-centered reveal-up">
                 <span class="cyber-tag">[ TECHNICAL CAPABILITIES // FULL-STACK ARSENAL ]</span>
                 <h2 class="section-title">CORE FOCUS</h2>
+                <button type="button" class="skills-auto-pill" id="skills-cycle-toggle" aria-pressed="true" title="Toggle slow sequential expansion">
+                    <span class="autoplay-dot" aria-hidden="true"></span>
+                    <span id="skills-cycle-label">AUTO-EXPAND: ON</span>
+                </button>
             </div>
             
             <div class="accordion reveal-up delay-1">
@@ -949,8 +961,8 @@
                     <a href="https://github.com/hyperii-protocol/hyperii" id="proj-repo-btn" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn">
                         Explore Repository ↗
                     </a>
-                    <a href="https://hyperii.pages.dev/" id="proj-live-btn" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn">
-                        Open Docs Portal ↗
+                    <a href="https://hyperii.pages.dev/" id="proj-live-btn" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn" data-open-demo="true">
+                        Preview Live Demo ⧉
                     </a>
                 </div>
             </div>
@@ -1098,86 +1110,6 @@
                 <button class="thumb-nav-btn thumb-nav-next" id="thumb-next-btn" aria-label="Next Architecture" title="Next Architecture"><span>▼</span></button>
             </div>
         </div>
-
-        <!-- BORDERLESS EXTENDED REPOSITORY INDEX (ZERO BOXES) -->
-        <div class="ecosystem-index reveal-up delay-1">
-            <div class="index-header">
-                <span class="section-index">EXTENDED ECOSYSTEM // ADDITIONAL DEPLOYED SYSTEMS</span>
-                <a href="https://github.com/NimnaOfficial?tab=repositories" target="_blank" rel="noopener noreferrer" class="index-all-link hover-underline">View All Repositories on GitHub ↗</a>
-            </div>
-
-            <div class="index-rows">
-                <div class="index-row">
-                    <div class="index-row-main">
-                        <span class="index-stack">PHP 8.2 · MARIADB</span>
-                        <h4>AutoHub — Auto Parts Online</h4>
-                        <p>Automotive aftermarket marketplace with live search, dual Buy Now / Cart flows, card gateway simulation, and SQLi-safe admin back-office.</p>
-                    </div>
-                    <div class="index-row-actions">
-                        <a href="https://autopartsonlinex.infinityfree.me/" target="_blank" rel="noopener noreferrer" class="index-link live">Live ↗</a>
-                        <a href="https://github.com/NimnaOfficial/AutoPartsOnline" target="_blank" rel="noopener noreferrer" class="index-link">Repo ⧉</a>
-                    </div>
-                </div>
-
-                <div class="index-row">
-                    <div class="index-row-main">
-                        <span class="index-stack">JAVA 21 · PHP · STRIPE</span>
-                        <h4>Lanka Washing Hybrid ERP</h4>
-                        <p>Integrated Java 21 Swing desktop ERP and PHP PDO customer/supplier portal sharing live MySQL stock, JasperReports PDFs, Stripe payments, and Google Drive invoices.</p>
-                    </div>
-                    <div class="index-row-actions">
-                        <a href="https://lankawashing.infinityfree.me" target="_blank" rel="noopener noreferrer" class="index-link live">Live ↗</a>
-                        <a href="https://github.com/NimnaOfficial/LankaWashingApp" target="_blank" rel="noopener noreferrer" class="index-link">App ⧉</a>
-                        <a href="https://github.com/NimnaOfficial/LankaWashingSite" target="_blank" rel="noopener noreferrer" class="index-link">Web ⧉</a>
-                    </div>
-                </div>
-
-                <div class="index-row">
-                    <div class="index-row-main">
-                        <span class="index-stack">KOTLIN 2.2 · COMPOSE M3</span>
-                        <h4>InstaPulse Relationship Engine</h4>
-                        <p>Native Android SDK 36 analytics suite with Jetpack Compose Material 3, StateFlow/Coroutines, reciprocity intelligence, and paced batch execution queues.</p>
-                    </div>
-                    <div class="index-row-actions">
-                        <a href="https://github.com/NimnaOfficial/InstarPulse" target="_blank" rel="noopener noreferrer" class="index-link">Repo ⧉</a>
-                    </div>
-                </div>
-
-                <div class="index-row">
-                    <div class="index-row-main">
-                        <span class="index-stack">IBM SPSS V27 · EMPIRICAL</span>
-                        <h4>Algorithmic Media Addiction Study</h4>
-                        <p>32-page NIBM sociotechnical research study (<i>N</i> = 322) constructing an OLS multiple linear regression model (<i>R</i><sup>2</sup> = 0.518, <i>p</i> &lt; 0.001) on algorithmic curation.</p>
-                    </div>
-                    <div class="index-row-actions">
-                        <a href="https://github.com/NimnaOfficial/StatisticsForComputing" target="_blank" rel="noopener noreferrer" class="index-link">Paper ⧉</a>
-                    </div>
-                </div>
-
-                <div class="index-row">
-                    <div class="index-row-main">
-                        <span class="index-stack">C++ · ESP32 ROBOTICS</span>
-                        <h4>AquaIntel Master OS v12.0</h4>
-                        <p>Embedded C++ ESP32 robotic firmware with non-blocking 6-task scheduler, 5-point moving average ultrasonic DSP, IRAM_ATTR atomic flow ISR, and 10 FPS OLED HUD.</p>
-                    </div>
-                    <div class="index-row-actions">
-                        <a href="https://github.com/NimnaOfficial/AutomatedWaterTank" target="_blank" rel="noopener noreferrer" class="index-link">Firmware ⧉</a>
-                    </div>
-                </div>
-
-                <div class="index-row">
-                    <div class="index-row-main">
-                        <span class="index-stack">JAVA 21 · C# .NET</span>
-                        <h4>Enterprise Desktop Suite</h4>
-                        <p>Role-based Java 21 + MySQL + JasperReports agricultural supply management system paired with a full C# .NET WinForms bookstore inventory &amp; order application.</p>
-                    </div>
-                    <div class="index-row-actions">
-                        <a href="https://github.com/NimnaOfficial/SmartCropSupplyManagementSystem" target="_blank" rel="noopener noreferrer" class="index-link">Crop ⧉</a>
-                        <a href="https://github.com/NimnaOfficial/BookShopApp" target="_blank" rel="noopener noreferrer" class="index-link">Books ⧉</a>
-                    </div>
-                </div>
-            </div>
-        </div>
     </section>
 
     <!-- =========================================================
@@ -1203,7 +1135,8 @@
                 </p>
 
                 <div class="portal-actions">
-                    <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn">Launch CSx-PEDIA ↗</a>
+                    <button type="button" class="btn-primary magnetic-btn" id="csx-window-btn">Preview CSx-PEDIA Window ⧉</button>
+                    <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="hero-text-action">Open External Tab ↗</a>
                     <a href="https://github.com/NimnaOfficial/CSx-PEDIA" target="_blank" rel="noopener noreferrer" class="hero-text-action">Explore Repository ⧉</a>
                 </div>
 
@@ -1501,6 +1434,66 @@
                 <button type="button" class="hero-text-action" id="modal-copy-email">
                     Copy Email ⧉
                 </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dedicated Standard-Size In-Portfolio Live Demo Viewport Window -->
+    <div class="demo-overlay" id="demo-window-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demo-window-title">
+        <div class="demo-window-shell" id="demo-window-shell">
+            <!-- Liquid Glass Window Chrome Header -->
+            <div class="demo-chrome-bar">
+                <div class="demo-chrome-left">
+                    <span class="status-led" aria-hidden="true"></span>
+                    <div class="demo-title-wrap">
+                        <h3 id="demo-window-title">HyperII v3.0 Protocol Docs</h3>
+                        <span class="demo-url-pill" id="demo-url-display">https://hyperii.pages.dev/</span>
+                    </div>
+                </div>
+
+                <div class="demo-chrome-controls">
+                    <div class="demo-viewport-switch desktop-only" role="group" aria-label="Preview viewport size">
+                        <button type="button" class="demo-vp-btn active" data-vp="desktop" title="Desktop View (100%)">Desktop</button>
+                        <button type="button" class="demo-vp-btn" data-vp="tablet" title="Tablet View (768px)">768px</button>
+                        <button type="button" class="demo-vp-btn" data-vp="mobile" title="Mobile View (390px)">390px</button>
+                    </div>
+                    <button type="button" class="demo-icon-btn" id="demo-reload-btn" aria-label="Reload live preview" title="Reload Live Demo">↻</button>
+                    <a href="https://hyperii.pages.dev/" target="_blank" rel="noopener noreferrer" class="demo-ext-btn" id="demo-external-link">Open Full Tab ↗</a>
+                    <button type="button" class="demo-close-btn" id="demo-close-btn" aria-label="Close Live Demo Window">&times;</button>
+                </div>
+            </div>
+
+            <!-- Instant Live Demo Switcher Bar -->
+            <div class="demo-switcher-bar" id="demo-switcher" role="tablist" aria-label="Switch live deployed demos">
+                <button type="button" class="demo-switch-chip active" role="tab" aria-selected="true" data-demo-key="hyperii">HyperII v3.0</button>
+                <button type="button" class="demo-switch-chip" role="tab" aria-selected="false" data-demo-key="agentgate">AgentGate 3D HUD</button>
+                <button type="button" class="demo-switch-chip" role="tab" aria-selected="false" data-demo-key="csxpedia">CSx-PEDIA Lab</button>
+                <button type="button" class="demo-switch-chip" role="tab" aria-selected="false" data-demo-key="anygpa">AnyGPA WASI</button>
+                <button type="button" class="demo-switch-chip" role="tab" aria-selected="false" data-demo-key="autohub">AutoHub Store</button>
+                <button type="button" class="demo-switch-chip" role="tab" aria-selected="false" data-demo-key="lankawashing">Lanka Washing ERP</button>
+            </div>
+
+            <!-- Dedicated Preview Viewport Stage -->
+            <div class="demo-stage-area" id="demo-stage-area" data-vp="desktop">
+                <div class="demo-loader" id="demo-loader" aria-live="polite">
+                    <span class="demo-spinner" aria-hidden="true"></span>
+                    <span class="demo-loader-text" id="demo-loader-text">CONNECTING TO LIVE DEPLOYMENT...</span>
+                </div>
+                <iframe
+                    id="demo-iframe"
+                    class="demo-iframe"
+                    title="Live Project Demo Viewport"
+                    src="about:blank"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allow="clipboard-read; clipboard-write"
+                ></iframe>
+            </div>
+
+            <!-- Reliability & Direct Launch Footer Strip -->
+            <div class="demo-footer-strip">
+                <span class="demo-note" id="demo-summary-note">Live production deployment rendered inside portfolio viewport.</span>
+                <a href="https://hyperii.pages.dev/" target="_blank" rel="noopener noreferrer" class="demo-fallback-link hover-underline" id="demo-fallback-link">Site blocked framing or prefer full screen? Launch in new tab ↗</a>
             </div>
         </div>
     </div>

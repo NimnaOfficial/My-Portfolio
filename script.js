@@ -290,9 +290,35 @@ document.addEventListener("DOMContentLoaded", () => {
       navActivePill.style.opacity = "0";
       return;
     }
-    navActivePill.style.width = `${activeLink.offsetWidth - 20}px`;
-    navActivePill.style.transform = `translate3d(${activeLink.offsetLeft + 10}px, 0, 0)`;
+    navActivePill.style.width = `${activeLink.offsetWidth}px`;
+    navActivePill.style.transform = `translate3d(${activeLink.offsetLeft}px, -50%, 0)`;
     navActivePill.style.opacity = "1";
+  }
+
+  // Liquid Glass 3D Motion Tilt & Specular Caustic Sheen on Floating Navbar
+  const navGlassShell = document.getElementById("nav-glass-shell");
+  if (navGlassShell && isFinePointer && !prefersReducedMotion) {
+    navGlassShell.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = navGlassShell.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / Math.max(rect.width, 1);
+        const relY = (e.clientY - rect.top) / Math.max(rect.height, 1);
+        const rotY = (relX - 0.5) * 4.2;
+        const rotX = (0.5 - relY) * 5.2;
+        navGlassShell.style.setProperty("--nav-x", `${(relX * 100).toFixed(1)}%`);
+        navGlassShell.style.setProperty("--nav-y", `${(relY * 100).toFixed(1)}%`);
+        navGlassShell.style.setProperty("--nav-rx", `${rotX.toFixed(2)}deg`);
+        navGlassShell.style.setProperty("--nav-ry", `${rotY.toFixed(2)}deg`);
+      },
+      { passive: true }
+    );
+    navGlassShell.addEventListener("pointerleave", () => {
+      navGlassShell.style.setProperty("--nav-x", "50%");
+      navGlassShell.style.setProperty("--nav-y", "50%");
+      navGlassShell.style.setProperty("--nav-rx", "0deg");
+      navGlassShell.style.setProperty("--nav-ry", "0deg");
+    });
   }
 
   // Sliding underline bar helper for [data-sliding-group]
@@ -453,24 +479,73 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // =========================================================
-  // 10. BORDERLESS CORE FOCUS ACCORDION (KEYBOARD ACCESSIBLE)
+  // 10. AUTOMATED SEQUENTIAL CORE FOCUS ACCORDION (SLOW BREATHE)
   // =========================================================
-  const accordionItems = document.querySelectorAll(".accordion-item");
-  accordionItems.forEach((item) => {
+  const skillsSection = document.getElementById("skills");
+  const accordionWrap = document.querySelector("#skills .accordion");
+  const accordionItems = Array.from(document.querySelectorAll(".accordion-item"));
+  const skillsCycleToggle = document.getElementById("skills-cycle-toggle");
+  const skillsCycleLabel = document.getElementById("skills-cycle-label");
+
+  let activeAccordionIdx = 0;
+  let skillsAutoEnabled = !prefersReducedMotion;
+  let skillsInView = false;
+  let skillsHovered = false;
+  let skillsAutoTimer = null;
+  const SKILLS_STEP_MS = 4800;
+
+  function setAccordionState(targetIdx, shouldSweep = false) {
+    accordionItems.forEach((other, idx) => {
+      const isOpen = idx === targetIdx;
+      other.classList.toggle("active", isOpen);
+      other.classList.remove("auto-sweeping");
+      const oh = other.querySelector(".accordion-header");
+      if (oh) oh.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen && shouldSweep && !prefersReducedMotion) {
+        void other.offsetWidth;
+        other.classList.add("auto-sweeping");
+      }
+    });
+    if (targetIdx >= 0) activeAccordionIdx = targetIdx;
+  }
+
+  function scheduleSkillsAutoCycle() {
+    clearTimeout(skillsAutoTimer);
+    accordionItems.forEach((it) => it.classList.remove("auto-sweeping"));
+
+    if (
+      !skillsAutoEnabled ||
+      !skillsInView ||
+      skillsHovered ||
+      prefersReducedMotion ||
+      accordionItems.length < 2
+    ) {
+      return;
+    }
+
+    const activeItem = accordionItems[activeAccordionIdx];
+    if (activeItem && activeItem.classList.contains("active")) {
+      void activeItem.offsetWidth;
+      activeItem.classList.add("auto-sweeping");
+    }
+
+    skillsAutoTimer = setTimeout(() => {
+      if (!document.hidden && skillsAutoEnabled && skillsInView && !skillsHovered) {
+        const nextIdx = (activeAccordionIdx + 1) % accordionItems.length;
+        setAccordionState(nextIdx, true);
+      }
+      scheduleSkillsAutoCycle();
+    }, SKILLS_STEP_MS);
+  }
+
+  accordionItems.forEach((item, idx) => {
     const header = item.querySelector(".accordion-header");
     if (!header) return;
 
     function toggleAccordion() {
       const willOpen = !item.classList.contains("active");
-      accordionItems.forEach((other) => {
-        other.classList.remove("active");
-        const oh = other.querySelector(".accordion-header");
-        if (oh) oh.setAttribute("aria-expanded", "false");
-      });
-      if (willOpen) {
-        item.classList.add("active");
-        header.setAttribute("aria-expanded", "true");
-      }
+      setAccordionState(willOpen ? idx : -1, false);
+      scheduleSkillsAutoCycle();
     }
 
     header.addEventListener("click", toggleAccordion);
@@ -481,6 +556,51 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  if (skillsCycleToggle) {
+    skillsCycleToggle.addEventListener("click", () => {
+      skillsAutoEnabled = !skillsAutoEnabled;
+      skillsCycleToggle.classList.toggle("paused", !skillsAutoEnabled);
+      skillsCycleToggle.setAttribute("aria-pressed", String(skillsAutoEnabled));
+      if (skillsCycleLabel) {
+        skillsCycleLabel.textContent = skillsAutoEnabled
+          ? "AUTO-EXPAND: ON"
+          : "AUTO-EXPAND: MANUAL";
+      }
+      if (skillsAutoEnabled) {
+        const anyOpen = accordionItems.some((it) => it.classList.contains("active"));
+        if (!anyOpen) setAccordionState(activeAccordionIdx, true);
+      }
+      scheduleSkillsAutoCycle();
+      showToast(
+        skillsAutoEnabled
+          ? "CORE FOCUS // SEQUENTIAL AUTO-EXPAND ON"
+          : "CORE FOCUS // MANUAL EXPANSION"
+      );
+    });
+  }
+
+  if (accordionWrap) {
+    accordionWrap.addEventListener("mouseenter", () => {
+      skillsHovered = true;
+      scheduleSkillsAutoCycle();
+    });
+    accordionWrap.addEventListener("mouseleave", () => {
+      skillsHovered = false;
+      scheduleSkillsAutoCycle();
+    });
+  }
+
+  if (skillsSection && "IntersectionObserver" in window) {
+    const skillsObs = new IntersectionObserver(
+      (entries) => {
+        skillsInView = entries.some((e) => e.isIntersecting);
+        scheduleSkillsAutoCycle();
+      },
+      { threshold: 0.2 }
+    );
+    skillsObs.observe(skillsSection);
+  }
 
   // =========================================================
   // 11. 13-SYSTEM AUTOMATED FULL-BLEED CINEMA SHOWCASE
@@ -831,7 +951,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (projLiveBtn) {
         if (data.liveLink) {
           projLiveBtn.href = data.liveLink;
-          projLiveBtn.textContent = data.liveLabel || "Launch Live ↗";
+          const isExternalOnly =
+            data.liveLink.includes("t.me/") || data.liveLink.includes("streamable.com/");
+          projLiveBtn.textContent = isExternalOnly
+            ? data.liveLabel || "Launch Live ↗"
+            : "Preview Live Demo ⧉";
+          projLiveBtn.setAttribute("data-open-demo", isExternalOnly ? "false" : "true");
           projLiveBtn.style.display = "inline-flex";
         } else {
           projLiveBtn.style.display = "none";
@@ -1162,6 +1287,213 @@ document.addEventListener("DOMContentLoaded", () => {
   if (resumeModal) {
     resumeModal.addEventListener("click", (e) => {
       if (e.target === resumeModal) closeResumeModal();
+    });
+  }
+
+  // =========================================================
+  // 14B. DEDICATED LIVE DEMO VIEWPORT WINDOW (#demo-window-modal)
+  // =========================================================
+  const demoModal = document.getElementById("demo-window-modal");
+  const demoIframe = document.getElementById("demo-iframe");
+  const demoTitleEl = document.getElementById("demo-window-title");
+  const demoUrlEl = document.getElementById("demo-url-display");
+  const demoExtLink = document.getElementById("demo-external-link");
+  const demoFallbackLink = document.getElementById("demo-fallback-link");
+  const demoSummaryNote = document.getElementById("demo-summary-note");
+  const demoLoader = document.getElementById("demo-loader");
+  const demoLoaderText = document.getElementById("demo-loader-text");
+  const demoCloseBtn = document.getElementById("demo-close-btn");
+  const demoReloadBtn = document.getElementById("demo-reload-btn");
+  const demoStageArea = document.getElementById("demo-stage-area");
+  const demoSwitchChips = Array.from(document.querySelectorAll(".demo-switch-chip"));
+  const demoVpBtns = Array.from(document.querySelectorAll(".demo-vp-btn"));
+  const demoLauncherBtn = document.getElementById("demo-launcher-btn");
+  const mobileDemoBtn = document.getElementById("mobile-demo-btn");
+  const csxWindowBtn = document.getElementById("csx-window-btn");
+
+  const liveDemoCatalog = {
+    hyperii: {
+      title: "HyperII v3.0 Protocol Docs",
+      url: "https://hyperii.pages.dev/",
+      note: "12-crate post-quantum Rust communication protocol & WASM SDK documentation.",
+    },
+    agentgate: {
+      title: "AgentGate — Zero-Trust AI 3D HUD",
+      url: "https://agentgatex.vercel.app",
+      note: "Choreo IAM OIDC/JWKS policy-gated AI agent gateway & real-time 3D Orbital HUD.",
+    },
+    csxpedia: {
+      title: "CSx-PEDIA Scientific Research Matrix",
+      url: "https://csx-pedia.vercel.app",
+      note: "Quad-Protocol cybersecurity research lab & Three.js Quantum WebGL viewport.",
+    },
+    anygpa: {
+      title: "AnyGPA Global WASI SaaS",
+      url: "https://anygpa.wasmer.app/",
+      note: "Wasmer Edge WebAssembly GPA platform with Gemini 1.5 Flash AI transcript vision.",
+    },
+    autohub: {
+      title: "AutoHub — Auto Parts Online",
+      url: "https://autopartsonlinex.infinityfree.me/",
+      note: "PHP 8.2 & MariaDB automotive aftermarket marketplace with live search & checkout.",
+    },
+    lankawashing: {
+      title: "Lanka Washing Hybrid ERP Portal",
+      url: "https://lankawashing.infinityfree.me",
+      note: "Live customer & supplier web portal synced with Java 21 Swing ERP & Stripe.",
+    },
+  };
+
+  let activeDemoUrl = "";
+  let demoLoaderTimer = null;
+  let lastFocusBeforeDemo = null;
+
+  function loadDemoInViewport({ key, url, title, note }) {
+    const entry = key && liveDemoCatalog[key] ? liveDemoCatalog[key] : null;
+    const targetUrl = url || entry?.url || liveDemoCatalog.hyperii.url;
+    const targetTitle = title || entry?.title || "Live Deployment Preview";
+    const targetNote =
+      note ||
+      entry?.note ||
+      "Live production deployment rendered inside dedicated portfolio viewport.";
+
+    activeDemoUrl = targetUrl;
+
+    if (demoTitleEl) demoTitleEl.textContent = targetTitle;
+    if (demoUrlEl) demoUrlEl.textContent = targetUrl;
+    if (demoExtLink) demoExtLink.href = targetUrl;
+    if (demoFallbackLink) demoFallbackLink.href = targetUrl;
+    if (demoSummaryNote) demoSummaryNote.textContent = targetNote;
+
+    // Sync active quick-switcher chip
+    demoSwitchChips.forEach((chip) => {
+      const chipKey = chip.getAttribute("data-demo-key");
+      const chipEntry = liveDemoCatalog[chipKey];
+      const match =
+        (key && chipKey === key) ||
+        (chipEntry &&
+          chipEntry.url.replace(/\/$/, "") === targetUrl.replace(/\/$/, ""));
+      chip.classList.toggle("active", Boolean(match));
+      chip.setAttribute("aria-selected", String(Boolean(match)));
+    });
+
+    // Show clean loader and dismiss on onload OR safe 3.2s fallback
+    clearTimeout(demoLoaderTimer);
+    if (demoLoader) demoLoader.classList.remove("hidden");
+    if (demoLoaderText) {
+      demoLoaderText.textContent = `LOADING // ${targetTitle.toUpperCase()}...`;
+    }
+
+    if (demoIframe) {
+      demoIframe.src = targetUrl;
+    }
+
+    demoLoaderTimer = setTimeout(() => {
+      if (demoLoader) demoLoader.classList.add("hidden");
+    }, 3200);
+  }
+
+  function openDemoWindow(config = { key: "hyperii" }) {
+    if (!demoModal) return;
+    lastFocusBeforeDemo = document.activeElement;
+    closeResumeModal();
+    closeCmdPalette();
+    setMobileMenuOpen(false);
+    demoModal.classList.add("open");
+    demoModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    loadDemoInViewport(config);
+    if (demoCloseBtn) demoCloseBtn.focus();
+    showToast("LIVE VIEWPORT // DEDICATED DEMO WINDOW OPEN");
+  }
+
+  function closeDemoWindow() {
+    if (!demoModal || !demoModal.classList.contains("open")) return;
+    clearTimeout(demoLoaderTimer);
+    demoModal.classList.remove("open");
+    demoModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    // Release iframe resources cleanly when closed
+    if (demoIframe) demoIframe.src = "about:blank";
+    if (lastFocusBeforeDemo && typeof lastFocusBeforeDemo.focus === "function") {
+      lastFocusBeforeDemo.focus();
+    }
+  }
+
+  if (demoIframe) {
+    demoIframe.addEventListener("load", () => {
+      if (demoIframe.src && demoIframe.src !== "about:blank") {
+        clearTimeout(demoLoaderTimer);
+        if (demoLoader) demoLoader.classList.add("hidden");
+      }
+    });
+  }
+
+  if (demoCloseBtn) demoCloseBtn.addEventListener("click", closeDemoWindow);
+  if (demoModal) {
+    demoModal.addEventListener("click", (e) => {
+      if (e.target === demoModal) closeDemoWindow();
+    });
+  }
+
+  if (demoReloadBtn) {
+    demoReloadBtn.addEventListener("click", () => {
+      if (!activeDemoUrl) return;
+      if (demoLoader) demoLoader.classList.remove("hidden");
+      if (demoIframe) demoIframe.src = activeDemoUrl;
+      clearTimeout(demoLoaderTimer);
+      demoLoaderTimer = setTimeout(() => {
+        if (demoLoader) demoLoader.classList.add("hidden");
+      }, 3000);
+      showToast("VIEWPORT // RELOADING LIVE DEPLOYMENT");
+    });
+  }
+
+  demoSwitchChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.getAttribute("data-demo-key");
+      if (key) loadDemoInViewport({ key });
+    });
+  });
+
+  demoVpBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const vp = btn.getAttribute("data-vp") || "desktop";
+      demoVpBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      if (demoStageArea) demoStageArea.setAttribute("data-vp", vp);
+    });
+  });
+
+  if (demoLauncherBtn) {
+    demoLauncherBtn.addEventListener("click", () =>
+      openDemoWindow({ key: "hyperii" })
+    );
+  }
+  if (mobileDemoBtn) {
+    mobileDemoBtn.addEventListener("click", () =>
+      openDemoWindow({ key: "hyperii" })
+    );
+  }
+  if (csxWindowBtn) {
+    csxWindowBtn.addEventListener("click", () =>
+      openDemoWindow({ key: "csxpedia" })
+    );
+  }
+
+  // Wire Projects Showcase Live Demo button to open inside dedicated window smoothly
+  if (projLiveBtn) {
+    projLiveBtn.addEventListener("click", (e) => {
+      if (projLiveBtn.getAttribute("data-open-demo") === "true") {
+        e.preventDefault();
+        const proj = projectDatabase[currentProjIndex];
+        if (proj && proj.liveLink) {
+          openDemoWindow({
+            url: proj.liveLink,
+            title: proj.title,
+            note: proj.desc.slice(0, 128) + "...",
+          });
+        }
+      }
     });
   }
 
@@ -1730,6 +2062,12 @@ document.addEventListener("DOMContentLoaded", () => {
       action: () => openResumeModal(),
     },
     {
+      title: "Open Dedicated Live Demos Window",
+      sub: "Preview HyperII, AgentGate, CSx-PEDIA, AnyGPA & more in-page",
+      cat: "Action",
+      action: () => openDemoWindow({ key: "hyperii" }),
+    },
+    {
       title: "Switch Interactive Background Pattern",
       sub: "Cycle Vortex Constellation · Elastic Wave Mesh · Quantum Flux",
       cat: "Action",
@@ -1910,6 +2248,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (e.key === "Escape") {
       closeCmdPalette();
       closeResumeModal();
+      closeDemoWindow();
       setMobileMenuOpen(false);
     }
   });
