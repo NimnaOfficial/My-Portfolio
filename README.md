@@ -1,110 +1,62 @@
-# K.G.L Sandanimne | Systems & Distributed Software Engineering Portfolio // CS.CORE
+# K.G.L. Sandanimne | Software Engineering Portfolio // CS.PORTFOLIO.V3
 
 [![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-ONLINE-success?style=for-the-badge&logo=googlechrome&logoColor=white)](https://nimnaofficial.github.io/My-Portfolio/)
+[![AgentGate HUD](https://img.shields.io/badge/AgentGate-LIVE_HUD-22D3EE?style=for-the-badge&logo=vercel&logoColor=white)](https://agentgatex.vercel.app)
+[![CSx-PEDIA](https://img.shields.io/badge/CSx--PEDIA-RESEARCH_LAB-9333EA?style=for-the-badge&logo=vercel&logoColor=white)](https://csx-pedia.vercel.app)
 [![GitHub Pages](https://img.shields.io/badge/Deploy-GitHub_Pages-blue?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/NimnaOfficial/My-Portfolio/actions)
-[![C++20](https://img.shields.io/badge/C++-20-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://github.com/NimnaOfficial/GhostPort)
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)](https://github.com/NimnaOfficial/SmartMove)
-[![Wasmer WASI](https://img.shields.io/badge/Wasmer-Edge_WASI-black?style=for-the-badge&logo=webassembly&logoColor=white)](https://anygpa.wasmer.app)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-yellow.svg?style=for-the-badge)](LICENSE)
 
-An industrial-grade, zero-dependency personal portfolio engineered to showcase low-level systems programming, distributed microservices, edge cloud architectures, and computational neural mathematics.
+An industrial-grade, zero-dependency software engineering portfolio showcasing Zero-Trust AI Agent Gateways, offline ONNX neural speech recognition systems, dual-core FreeRTOS ESP32 IoT SCADA platforms, C++20 kernel utilities, distributed cloud microservices, and empirical sociotechnical research.
 
-Built entirely with **Vanilla HTML5, CSS3, and ES6+** without bloated frameworks or build dependencies, delivering 60–120 FPS hardware-accelerated 3D DOM transforms, continuous angular rolling HUD cursor physics, and sub-millisecond static page loads on GitHub Pages.
+Built entirely with **Vanilla HTML5, CSS3, and ES6+** without heavy build pipelines, delivering hardware-accelerated 3D DOM transforms, fine-pointer HUD cursor physics, Lenis inertial smooth scrolling, and universal cross-browser compatibility on GitHub Pages.
 
-› **[Launch Live Portfolio](https://nimnaofficial.github.io/My-Portfolio/)** • › **[Download FlowCV Resume](K_G_L_Sandanimne_FlowCV_Resume_2026-10-28.pdf)**
+› **[Launch Live Portfolio](https://nimnaofficial.github.io/My-Portfolio/)** • › **[HyperII v3.0 Docs](https://hyperii.pages.dev/)** • › **[CSx-PEDIA Research Lab](https://csx-pedia.vercel.app)** • › **[AgentGate HUD](https://agentgatex.vercel.app)** • › **[Download Official CV](K_G_L_Sandanimne_ResumeFNL.pdf)**
 
 ---
 
 ## // Key Architectural & UI/UX Highlights
 
-* **[x] Evolved Tactical HUD Cursor:** A mathematical dual-element cursor using linear interpolation (lerp) position smoothing and continuous angular rolling physics (`currentRotation += rotationVelocity`) with `mix-blend-mode: difference` chromatic aberration.
-* **[+] 400-Particle Ambient Vortex Engine:** An HTML5 2D Canvas rendering concentric particle orbits with soft quadratic mouse repulsion physics.
-* **[#] Recruiter Discipline Filter Matrix:** Instantly toggles and filters projects across `SYSTEMS & C++`, `MICROSERVICES`, `AI & SHADERS`, and `EDGE & CLOUD`, automatically centering matching architecture cards.
-* **[§] Engineering Journey & Turning Points Timeline:** An interactive vertical cyber chronicle featuring 7 pivotal milestones: CS foundations, Cisco Networking credentials, 30-class enterprise UML defense, NIBM HDSE 26.1F, Data Storm 7.0 Lakehouse, empirical sociotechnical research publication ($N=322$, SPSS OLS Regression), and native C++20 kernel hooks / Wasmer WASI / Spring Cloud engines. Includes category filter chips for instant recruiter targeting.
-* **› Interactive Curriculum Vitae Modal:** Instant, in-browser credential verification with direct download for the official FlowCV PDF resume (`K_G_L_Sandanimne_FlowCV_Resume_2026-10-28.pdf`).
-* **[!] Tactical HUD Toast Notifications:** Real-time sliding status alerts providing feedback for clipboard actions, filter updates, and transmission acknowledgments.
-* **[%] Linear Scroll Progress Indicator:** A glowing top viewport meter visualizing read depth through the document.
-* **[~] Zero-Dependency Vector Theme Engine:** Smooth rotational scale transitions between Dark Mode and Light Mode with verified `localStorage` bidirectional persistence.
-* **[*] 3D Mouse-Tracking Parallax:** Perspective-transformed glassmorphism cards calculating normalized centroid offsets for real-time 3D tilt.
-* **[>] Physics-Based Smooth Scrolling:** Integrated with `@studio-freight/lenis` for inertial glides and smooth programmatic back-to-top navigation.
+* **[x] Evolved Tactical HUD Cursor:** Fine-pointer desktop cursor using lerp position smoothing, angular rolling velocity physics, and chromatic aberration—automatically bypassed on touch devices and hidden when idle or outside the viewport.
+* **[+] Adaptive Ambient Particle Vortex:** HTML5 2D Canvas rendering radial particle orbits with zero-division-safe mouse repulsion, automatic dark/light theme adaptation, and background-tab pause optimization.
+* **[#] 13-System Flagship 3D Carousel + Extended Archive:** Covers all 27+ repositories & crates across `@NimnaOfficial` and `hyperii-protocol` via an isometric 13-project showcase with isolated discipline filters (`AI & SECURITY`, `SYSTEMS & IOT`, `MICROSERVICES`, `EDGE & MOBILE`), race-condition-free transitions, and a 6-card Extended Repository Ecosystem grid.
+* **[§] 11-Milestone Engineering Journey:** Chronological turning points spanning British Way Leadership & NIBM Foundations, MD Computers Industry Experience, 30-Class UML Defense, HDSE 26.1F, Data Storm 7.0 Lakehouse, Systems/Edge Wave, IEEE/CSSL & IEEEXtreme 20.0 (1,111.73 pts), Empirical SPSS Study (N = 322), HyperII v3.0 & CSx-PEDIA, Sinhala ASR v1.0 & AquaIntel IoT v13.0, and AgentGate Zero-Trust AI Gateway.
+* **[✦] CSx-PEDIA Scientific Matrix Bridge:** Direct architectural gateway linking the portfolio to the Quad-Protocol (`REST`, `GraphQL`, `gRPC-Web`, `SOAP 1.2`) research platform and published papers.
+* **[>] Physics Smooth Scrolling & ScrollSpy:** Synchronized Lenis anchor gliding, live navbar active-section highlighting, modal scroll-locking, accessible keyboard accordions, and async AJAX Web3Forms submissions with HUD toast telemetry.
 
 ---
 
 ## // Flagship Systems Showcased
 
-| Project | Tech Stack | Architectural Highlight |
+| Project | Stack | Architectural Highlight |
 | :--- | :--- | :--- |
-| **[PixMath Studio](https://github.com/NimnaOfficial/PixMath)** | `React 19` `WebGL2` `PyTorch` `Python 3.11` `SIREN / KAN` | Continuous mathematics $\longleftrightarrow$ discrete fragment shaders (120 FPS) and neural symbolic equation extraction. |
-| **[SmartMove Transit](https://github.com/NimnaOfficial/SmartMove)** | `Spring Boot 3` `Spring Cloud` `Oracle 21c` `MongoDB` | Distributed enterprise microservices with Netflix Eureka discovery, ACID transactional core, and unstructured fleet telemetry. |
-| **[GhostPort OS](https://github.com/NimnaOfficial/GhostPort)** | `C++20` `WinKernel` `Linux /proc` `Docker` `CMake` | Multi-threaded systems utility with zero-copy port reaping and native OS scheduler hooks (Windows Toolhelp32, Linux `/proc`, Mach APIs). |
-| **[TechFix Mobile Edge](https://github.com/NimnaOfficial/TECHFIX)** | `Android` `Kotlin` `Cloudflare D1` `Workers` | Enterprise repair lifecycle app with sub-millisecond edge SQLite and real-time geospatial routing. |
-| **[AnyGPA Global SaaS](https://github.com/NimnaOfficial/AnyGPA)** | `Wasmer WASI` `PHP 8.2` `Gemini 1.5 Flash` `GSAP` | Edge-native WebAssembly SaaS featuring automated AI Vision OCR transcript extraction with 5-key failover rotation. |
-| **[Data Storm: Beverage Potential](https://github.com/NimnaOfficial/BaveragePotential)** | `Python` `Medallion Lakehouse` `Parquet` `Geospatial` | Latent purchase demand forecasting for 20,000 retail outlets (OCTAVE / John Keells Group) treating sales as a left-censored problem. |
-| **[EDU. 0 Engine](https://github.com/NimnaOfficial/EDU.-0-project)** | `Python 3.11` `Docker` `Telegram Bot API` `ReportLab` | Asynchronous zero-disk in-RAM compiler transforming `.h5p` modules into 16:9 widescreen PPTX and Platypus PDFs. |
+| **[HyperII v3.0](https://github.com/hyperii-protocol/hyperii)** ([Docs](https://hyperii.pages.dev/)) | `Rust (12 Crates)` `X-Wing Post-Quantum` `WASM` `TypeScript` `SLSA L3` | Unified Identity-First, Post-Quantum, Zero-Copy binary wire protocol published v3.0.0 GA on crates.io & npm with Windows installer and CI conformance. |
+| **[AgentGate](https://github.com/NimnaOfficial/agentgate)** ([Live](https://agentgatex.vercel.app)) | `TypeScript` `Choreo IAM` `OIDC/JWKS` `OpenAPI 3.0.3` `React 19` | Fail-closed Zero-Trust AI agent gateway with 6-point RS256/ES256 JWKS verification, risk-tiered RBAC, 429 quotas, audit isolation, and 3D Orbital Policy Core HUD. |
+| **[Sinhala ASR Suite](https://github.com/NimnaOfficial/Sinhala-asr-plugin)** | `Python` `INT8 ONNX` `Whisper LoRA` `C++20` `OpenFX / VST3` `C# .NET 10` | 100% air-gapped offline ASR & STTT ecosystem (0.1225 loss, 90.5 MB ONNX, 0.18x RTF) with native plugins for DaVinci Resolve, Adobe AE/Premiere, Final Cut Pro, OBS, and VST3 (2.48 us). |
+| **[AquaIntel IoT v13.0](https://github.com/NimnaOfficial/Smart-WaterTank)** | `ESP32 FreeRTOS` `Kotlin 2.2` `Jetpack Compose M3` `Firestore` `WebSockets` | Dual-core FreeRTOS 8-state FSM fluid controller with pulsed BC547 probes paired with a pure-black OLED Mobile SCADA app and 10-scenario offline simulator. |
+| **[PixMath Studio](https://github.com/NimnaOfficial/PixMath)** | `React 19` `WebGL2` `PyTorch SIREN/KAN` `RabbitMQ` `Redis` `FastAPI` | Asynchronous microservices platform compiling continuous math to 120 FPS fragment shaders and extracting symbolic formulas via neural fields & PySR. |
+| **[CSx-PEDIA Matrix](https://github.com/NimnaOfficial/CSx-PEDIA)** ([Live](https://csx-pedia.vercel.app)) | `Next.js 14` `Three.js R3F` `GraphQL/gRPC/SOAP` `Turso libSQL` `Express 5` | Quad-Protocol cybersecurity & research portal with DEFCON-1 lockdown, IP threat filtering, database quarantine, and Port 443 HTTPS cloud mailing. |
+| **[SmartMove Transit](https://github.com/NimnaOfficial/SmartMove)** | `Spring Boot 3` `Spring Cloud` `Eureka` `Oracle 21c` `MongoDB Atlas` | Distributed multi-tier microservices transit intelligence platform uniting ACID Oracle 21c with real-time MongoDB telemetry. |
+| **[GhostPort OS](https://github.com/NimnaOfficial/GhostPort)** | `C++20` `Windows Kernel` `Linux /proc` `Docker Hooks` | Multi-threaded systems utility for zero-copy port reaping, hardware telemetry, and thread-level process stasis. |
+| **[TechFix Mobile Edge](https://github.com/NimnaOfficial/TECHFIX)** | `Android Java/Kotlin` `Cloudflare Workers` `Cloudflare D1` `Room DB` | Serverless edge repair management platform with Haversine geospatial auto-routing and stateless JWT RBAC. |
+| **[CropAssist Enterprise](https://github.com/NimnaOfficial/CropAssist-webApp)** | `Spring Boot` `API Gateway` `Next.js` `MySQL` | Four decoupled agricultural microservices behind an API Gateway with a 3D-accelerated Next.js client. |
+| **[AnyGPA Global SaaS](https://github.com/NimnaOfficial/AnyGPA)** ([Live](https://anygpa.wasmer.app)) | `Wasmer WASI` `Gemini 1.5 Flash` `GSAP` `PWA` | Edge-native WebAssembly academic SaaS with 5-key failover AI transcript OCR. |
+| **[Beverage Potential](https://github.com/NimnaOfficial/BaveragePotential)** | `Python` `Medallion Lakehouse` `Parquet` `Geospatial ML` | Data Storm 7.0 pipeline forecasting latent demand across 20,000 Sri Lankan retail outlets. |
+| **[EDU. 0 Engine](https://github.com/NimnaOfficial/EDU.-0-project)** ([Bot](https://t.me/edu_0_bot)) | `Python 3.11` `AsyncIO` `Docker` `ReportLab` | In-RAM Dockerized Telegram engine compiling H5P modules into 16:9 PPTX and PDF handouts. |
 
----
-
-## // Technology Stack
-
-* **Structure & Semantics:** HTML5, Viewport Cover, WebP / Modern Raster Assets.
-* **Styling & Physics:** CSS3 (Variables, 3D Transforms, `perspective(1000px)`, Backdrop Filter, Keyframe Aberrations, CSS Grid).
-* **Kinetic Engines:** Vanilla ES6+ (requestAnimationFrame, Vector Lerp Math, Intersection Observer API, Web Animations API).
-* **Scroll Engine:** Studio Freight Lenis (Physics Inertial Scrolling).
-* **Serverless Backend:** Web3Forms API (Direct submissions via encrypted access token).
-* **Typography:** [Syne](https://fonts.google.com/specimen/Syne) (Brutalist Headers) & [Inter](https://fonts.google.com/specimen/Inter) (Body / Code UI).
-
----
-
-## // Project Structure
-
-```text
-.
-├── index.html                               # Semantic layout, HUD, Timeline, Projects & CV Modal
-├── style.css                                # Theming variables, HUD crosshair, 3D CSS & animations
-├── script.js                                # Physics engines, HUD lerp, carousel, filters & observers
-├── K_G_L_Sandanimne_FlowCV_Resume_2026-10-28.pdf # Official verified Curriculum Vitae document
-├── image.png                                # 32x32 Favicon icon
-├── README.md                                # Executive project documentation
-├── LICENSE                                  # Apache License 2.0
-└── .github/
-    └── workflows/
-        └── static.yml                       # GitHub Actions static deployment to GitHub Pages
-```
-
----
-
-## // Setup & Local Execution
-
-Because this project utilizes zero-dependency web technologies without a build step or package manager:
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/NimnaOfficial/My-Portfolio.git
-   cd My-Portfolio
-   ```
-2. **Run instantly with any static server:**
-   ```bash
-   # Using Python 3:
-   python3 -m http.server 8000
-
-   # Or open index.html directly in any browser:
-   open index.html
-   ```
-3. Navigate to `http://localhost:8000`.
+Additional repositories featured in the **Extended Repository Ecosystem**: **AutoHub E-Commerce** ([Live](https://autopartsonlinex.infinityfree.me/)), **Lanka Washing Hybrid ERP** ([Live](https://lankawashing.infinityfree.me)), **InstaPulse Android**, **Statistics for Computing (N = 322)**, **AquaIntel Master OS v12.0**, **Smart Crop Supply**, and **BookShopApp**.
 
 ---
 
 ## // Contact & Professional Coordinates
 
-* **Developer:** K.G.L. Sandanimne (Nimna)
+* **Developer:** K.G.L. Sandanimne (NimnaOfficial / nimna9c)
 * **Academic Institute:** National Institute of Business Management (NIBM Colombo 07, Sri Lanka)
-* **Student Registration ID:** `COHNDSE26.1F-004`
-* **Phone:** [+94 76 776 5833](tel:+94767765833)
+* **Memberships:** IEEE (NIBM Student Branch) • CSSL (GenZ Chapter, NIBM) • IEEEXtreme 20.0 (1,111.73 pts)
+* **Phone:** [+94 76 920 1156](tel:+94769201156)
 * **Emails:** [sandanimne01@gmail.com](mailto:sandanimne01@gmail.com) • [lochsand2022@gmail.com](mailto:lochsand2022@gmail.com)
-* **GitHub:** [@NimnaOfficial](https://github.com/NimnaOfficial)
-* **LinkedIn:** [linkedin.com/in/sandanimne-k-g-l-a276aa34a](https://www.linkedin.com/in/sandanimne-k-g-l-a276aa34a)
-* **Location:** Avissawella / Western Province, Sri Lanka
+* **Profiles:** [GitHub (@NimnaOfficial)](https://github.com/NimnaOfficial) • [GitLab (@nimna9c)](https://gitlab.com/nimna9c) • [LinkedIn](https://www.linkedin.com/in/sandanimne-k-g-l-a276aa34a) • [Stack Overflow](https://stackoverflow.com/users/32839075/nimna)
+* **Location:** Puwakpitiya, Western Province, Sri Lanka
 
 ---
 
-> Designed & Engineered with mathematical rigor by **K.G.L Sandanimne**.
+> Designed & Engineered with mathematical rigor by **K.G.L. Sandanimne**.

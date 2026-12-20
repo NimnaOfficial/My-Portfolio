@@ -6,14 +6,14 @@
     
     <!-- Main SEO -->
     <title>K.G.L. Sandanimne | Software Engineering Portfolio</title>
-    <meta name="description" content="Explore the portfolio of K.G.L. Sandanimne (KGL Sandanimne), a Software Engineering student at NIBM Sri Lanka. Discover projects in Java, C++, distributed systems, web development and cloud computing.">
+    <meta name="description" content="Explore the portfolio of K.G.L. Sandanimne (KGL Sandanimne / NimnaOfficial), a Software Engineering undergraduate at NIBM Sri Lanka building post-quantum Rust protocols (HyperII v3.0), Zero-Trust AI Agent Gateways (AgentGate), offline ONNX Neural ASR engines, ESP32 FreeRTOS IoT SCADA systems, and Spring Boot distributed microservices.">
     <link rel="canonical" href="https://nimnaofficial.github.io/My-Portfolio/">
     <meta name="robots" content="index, follow">
 
     <!-- Social sharing / Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="K.G.L. Sandanimne | Software Engineering Portfolio">
-    <meta property="og:description" content="Explore the software engineering projects and developer portfolio of K.G.L. Sandanimne, an NIBM student building full-stack, C++, cloud and distributed systems projects.">
+    <meta property="og:description" content="Systems & Full-Stack Developer at NIBM Sri Lanka building HyperII v3.0 (Rust/WASM), AgentGate (Zero-Trust AI), Sinhala ASR (INT8 ONNX), AquaIntel IoT (ESP32), PixMath, and CSx-PEDIA.">
     <meta property="og:url" content="https://nimnaofficial.github.io/My-Portfolio/">
     <meta property="og:site_name" content="K.G.L. Sandanimne Portfolio">
     <link rel="icon" type="image/png" href="image.png">
@@ -50,10 +50,15 @@
           "NimnaOfficial"
         ],
         "url": "https://nimnaofficial.github.io/My-Portfolio/",
-        "description": "Software Engineering student at NIBM Sri Lanka exploring full-stack development, C++, distributed systems, databases and cloud computing.",
+        "description": "Software Engineering undergraduate at NIBM Sri Lanka building post-quantum Rust communication protocols (HyperII), Zero-Trust AI Agent Gateways (AgentGate), offline ONNX speech recognition suites, dual-core ESP32 IoT SCADA platforms, and Java/Spring Boot distributed microservices.",
         "sameAs": [
           "https://github.com/NimnaOfficial",
-          "https://www.linkedin.com/in/sandanimne-k-g-l-a276aa34a"
+          "https://gitlab.com/nimna9c",
+          "https://www.linkedin.com/in/sandanimne-k-g-l-a276aa34a",
+          "https://stackoverflow.com/users/32839075/nimna",
+          "https://hyperii.pages.dev/",
+          "https://csx-pedia.vercel.app",
+          "https://agentgatex.vercel.app"
         ],
         "affiliation": {
           "@type": "CollegeOrUniversity",
@@ -76,7 +81,7 @@
         <span class="toast-text" id="toast-text">TRANSMISSION CONFIRMED</span>
     </div>
 
-    <div class="hud-cursor" id="hud-cursor">
+    <div class="hud-cursor" id="hud-cursor" aria-hidden="true">
         <div class="hud-crosshair">
             <div class="hud-pulse"></div>
         </div>
@@ -88,7 +93,7 @@
     <canvas id="antigravity-canvas" class="antigravity-bg"></canvas>
 
     <nav class="navbar" id="navbar">
-        <a href="#" class="nav-logo">SANDANIMNE<span class="brand-dot">.</span></a>
+        <a href="#home" class="nav-logo">SANDANIMNE<span class="brand-dot">.</span></a>
         
         <div class="nav-links desktop-only">
             <a href="#about" class="hover-underline magnetic-link">About</a>
@@ -125,14 +130,14 @@
             </button>
             <a href="#contact" class="contact-pill magnetic-btn desktop-only">Let's Talk</a>
             
-            <button class="hamburger" id="hamburger" aria-label="Toggle Mobile Menu">
+            <button class="hamburger" id="hamburger" aria-label="Toggle Mobile Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
             </button>
         </div>
     </nav>
 
-    <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <div class="mobile-links">
             <a href="#about" class="mobile-link">About</a>
             <a href="#journey" class="mobile-link">Journey</a>
@@ -146,9 +151,9 @@
     </div>
 
     <section class="hero" id="home">
-        <div class="hero-badge reveal-up">SYS.KERNEL // ACTIVE // CS.PORTFOLIO.V2</div>
+        <div class="hero-badge reveal-up">SYS.KERNEL // ACTIVE // CS.PORTFOLIO.V3</div>
         <h1 class="huge-text" id="hero-text">HI, I'M <br> SANDANIMNE</h1>
-        <p class="subtitle reveal-up delay-1">I'm K.G.L. Sandanimne (KGL Sandanimne), a Software Engineering student at NIBM Sri Lanka, exploring full-stack development, C++ systems programming, distributed architecture and cloud computing.</p>
+        <p class="subtitle reveal-up delay-1">I'm K.G.L. Sandanimne — Software Engineering Undergraduate, Systems &amp; Full-Stack Developer at NIBM Sri Lanka. Building post-quantum Rust binary protocols (HyperII v3.0), Zero-Trust AI Gateways (AgentGate), offline ONNX Neural ASR systems, ESP32 FreeRTOS IoT SCADA, and Spring Boot distributed microservices.</p>
         <div class="hero-actions reveal-up delay-2">
             <a href="#projects" class="btn-primary magnetic-btn">Explore Systems ↗</a>
             <button class="btn-secondary magnetic-btn hero-resume-trigger" id="hero-resume-btn">Curriculum Vitae ↗</button>
@@ -159,40 +164,44 @@
     <div class="marquee-container">
         <div class="marquee-track">
             <div class="marquee-group">
+                <span>ZERO-TRUST OIDC / JWKS</span><span class="dot">•</span>
                 <span>C++20</span><span class="dot">•</span>
+                <span>ONNX INT8 ASR</span><span class="dot">•</span>
+                <span>ESP32 FREERTOS</span><span class="dot">•</span>
+                <span>KOTLIN 2.2 / COMPOSE</span><span class="dot">•</span>
                 <span>SPRING BOOT 3</span><span class="dot">•</span>
-                <span>MICROSERVICES</span><span class="dot">•</span>
                 <span>REACT 19</span><span class="dot">•</span>
-                <span>DOCKER</span><span class="dot">•</span>
-                <span>PYTORCH</span><span class="dot">•</span>
-                <span>WASMER WASI</span><span class="dot">•</span>
+                <span>NEXT.JS 14</span><span class="dot">•</span>
+                <span>THREE.JS / WEBGL2</span><span class="dot">•</span>
+                <span>PYTORCH SIREN / KAN</span><span class="dot">•</span>
+                <span>RABBITMQ &amp; REDIS</span><span class="dot">•</span>
+                <span>GRAPHQL / GRPC / SOAP</span><span class="dot">•</span>
+                <span>TURSO LIBSQL</span><span class="dot">•</span>
                 <span>ORACLE 21C</span><span class="dot">•</span>
                 <span>CLOUDFLARE D1</span><span class="dot">•</span>
-                <span>KOTLIN</span><span class="dot">•</span>
-                <span>WEBGL2</span><span class="dot">•</span>
-                <span>NEXT.JS</span><span class="dot">•</span>
-                <span>PYTHON 3.11</span><span class="dot">•</span>
-                <span>REDIS</span><span class="dot">•</span>
-                <span>POSTGRESQL</span><span class="dot">•</span>
-                <span>SIREN / KAN</span><span class="dot">•</span>
+                <span>WASMER WASI</span><span class="dot">•</span>
+                <span>DOCKER</span><span class="dot">•</span>
+                <span>RUST</span><span class="dot">•</span>
             </div>
             <div class="marquee-group" aria-hidden="true">
+                <span>ZERO-TRUST OIDC / JWKS</span><span class="dot">•</span>
                 <span>C++20</span><span class="dot">•</span>
+                <span>ONNX INT8 ASR</span><span class="dot">•</span>
+                <span>ESP32 FREERTOS</span><span class="dot">•</span>
+                <span>KOTLIN 2.2 / COMPOSE</span><span class="dot">•</span>
                 <span>SPRING BOOT 3</span><span class="dot">•</span>
-                <span>MICROSERVICES</span><span class="dot">•</span>
                 <span>REACT 19</span><span class="dot">•</span>
-                <span>DOCKER</span><span class="dot">•</span>
-                <span>PYTORCH</span><span class="dot">•</span>
-                <span>WASMER WASI</span><span class="dot">•</span>
+                <span>NEXT.JS 14</span><span class="dot">•</span>
+                <span>THREE.JS / WEBGL2</span><span class="dot">•</span>
+                <span>PYTORCH SIREN / KAN</span><span class="dot">•</span>
+                <span>RABBITMQ &amp; REDIS</span><span class="dot">•</span>
+                <span>GRAPHQL / GRPC / SOAP</span><span class="dot">•</span>
+                <span>TURSO LIBSQL</span><span class="dot">•</span>
                 <span>ORACLE 21C</span><span class="dot">•</span>
                 <span>CLOUDFLARE D1</span><span class="dot">•</span>
-                <span>KOTLIN</span><span class="dot">•</span>
-                <span>WEBGL2</span><span class="dot">•</span>
-                <span>NEXT.JS</span><span class="dot">•</span>
-                <span>PYTHON 3.11</span><span class="dot">•</span>
-                <span>REDIS</span><span class="dot">•</span>
-                <span>POSTGRESQL</span><span class="dot">•</span>
-                <span>SIREN / KAN</span><span class="dot">•</span>
+                <span>WASMER WASI</span><span class="dot">•</span>
+                <span>DOCKER</span><span class="dot">•</span>
+                <span>RUST</span><span class="dot">•</span>
             </div>
         </div>
     </div>
@@ -200,7 +209,27 @@
     <section id="about" class="about-section section-padding">
         <h2 class="hollow-text reveal-up">ABOUT ME</h2><br><br>
         <div class="about-content reveal-up delay-1 tilt-card">
-            <p>I am a Software Engineering student at NIBM Colombo (HDSE) passionate about bridging the divide between low-level kernel performance and distributed enterprise architecture. From engineering multi-threaded C++20 utilities with native OS kernel hooks to deploying polyglot transit microservices (Oracle 21c + MongoDB) and edge-native WebAssembly engines, I design systems that are robust, scalable, and mathematically verified.</p>
+            <p class="about-motto">BUILD CLEAN // THINK SCALABLE // DESIGN INTENTIONALLY</p>
+            <p>Software Engineering undergraduate at the National Institute of Business Management (NIBM Colombo) with hands-on industry hardware/systems experience and deep engineering focus across Java/Spring Boot backends, React/TypeScript applications, and Rust/C++ systems programming. From leading the 12-crate post-quantum Rust HyperII v3.0 protocol and Zero-Trust Choreo IAM AI Gateways to training 100% offline INT8 ONNX Sinhala ASR plugins and dual-core ESP32 IoT SCADA controllers, I build mathematically verified, production-grade software.</p>
+            
+            <div class="about-stats-strip">
+                <div class="about-stat">
+                    <span class="stat-val">27+</span>
+                    <span class="stat-label">REPOS &amp; CRATES</span>
+                </div>
+                <div class="about-stat">
+                    <span class="stat-val">7+</span>
+                    <span class="stat-label">LIVE CLOUD APPS</span>
+                </div>
+                <div class="about-stat">
+                    <span class="stat-val">1,111.73</span>
+                    <span class="stat-label">IEEEXTREME 20.0 PTS</span>
+                </div>
+                <div class="about-stat">
+                    <span class="stat-val">IEEE / CSSL</span>
+                    <span class="stat-label">STUDENT MEMBER</span>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -208,14 +237,14 @@
         <div class="section-header-centered reveal-up">
             <span class="cyber-tag">[ CHRONOLOGY // TURNING POINTS ]</span>
             <h2 class="section-title">ENGINEERING JOURNEY</h2>
-            <p class="section-subtext">Academic foundations, empirical sociotechnical research, datathon lakehouses, and low-level kernel systems.</p>
+            <p class="section-subtext">From computer architecture fundamentals and enterprise UML panels to datathon lakehouses, air-gapped neural speech AI, dual-core IoT SCADA, and Zero-Trust AI agent security.</p>
             
             <div class="timeline-filter-row">
                 <div class="timeline-filters" id="timeline-filters">
-                    <button class="filter-chip active" data-tfilter="all">ALL TURNING POINTS (7)</button>
-                    <button class="filter-chip" data-tfilter="academic">ACADEMIC & ENTERPRISE</button>
-                    <button class="filter-chip" data-tfilter="research">RESEARCH & DATATHON</button>
-                    <button class="filter-chip" data-tfilter="systems">SYSTEMS & EDGE</button>
+                    <button class="filter-chip timeline-filter-chip active" data-tfilter="all">ALL TURNING POINTS (11)</button>
+                    <button class="filter-chip timeline-filter-chip" data-tfilter="academic">ACADEMIC &amp; EXPERIENCE</button>
+                    <button class="filter-chip timeline-filter-chip" data-tfilter="research">RESEARCH, AI &amp; IEEE</button>
+                    <button class="filter-chip timeline-filter-chip" data-tfilter="systems">SYSTEMS, PROTOCOL &amp; CLOUD</button>
                 </div>
             </div>
         </div>
@@ -228,37 +257,37 @@
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
-                        <span class="timeline-date">AUG 2024 — NOV 2024</span>
-                        <span class="timeline-badge">✦ THE AWAKENING</span>
+                        <span class="timeline-date">JUN 2024 — NOV 2024</span>
+                        <span class="timeline-badge">✦ FOUNDATIONS &amp; LEADERSHIP</span>
                     </div>
-                    <h3>Foundations in Computer Science & System Logic</h3>
-                    <h4>National Institute of Business Management (NIBM Colombo 07)</h4>
-                    <p>Transitioned into formal computer science with a focus on hardware execution and low-level system logic. Mastered computer architecture, memory allocation models, algorithmic complexity, and discrete mathematics, establishing the structural foundation for systems programming.</p>
+                    <h3>Foundation in Software Engineering &amp; Intensive Leadership</h3>
+                    <h4>NIBM Colombo 07 • British Way English Academy (50-Day Residential Camp)</h4>
+                    <p>Completed the 50-day full-time residential Intensive General English &amp; Leadership immersion before transitioning into the Foundation Course in Software Engineering at NIBM Colombo 07. Mastered computer architecture, memory models, discrete mathematics, and algorithmic logic alongside Cisco Networking Academy (Get Connected) hardware and networking credentials.</p>
                     <div class="timeline-tags">
-                        <span>Computer Architecture</span><span>Memory Models</span><span>Discrete Math</span><span>Algorithmic Logic</span>
+                        <span>NIBM Foundation</span><span>British Way Academy</span><span>Cisco NetAcad</span><span>Computer Architecture</span>
                     </div>
                 </div>
             </div>
 
             <!-- MILESTONE 2 -->
-            <div class="timeline-item reveal-up delay-1" data-index="1" data-tcategory="academic">
+            <div class="timeline-item reveal-up" data-index="1" data-tcategory="academic">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
-                        <span class="timeline-date">LATE 2024</span>
-                        <span class="timeline-badge">✦ CISCO CERTIFIED</span>
+                        <span class="timeline-date">AUG 2024 — JAN 2025</span>
+                        <span class="timeline-badge">✦ INDUSTRY EXPERIENCE</span>
                     </div>
-                    <h3>Cisco Networking Academy — Telemetry & Packet Routing</h3>
-                    <h4>Cisco Networking Academy Credentials</h4>
-                    <p>Deep-dive into digital networking infrastructure, TCP/IP socket structures, subnet addressing, and network security protocols. Understanding low-level packet traversal and port telemetry proved foundational for authoring socket-level network tools and port reapers.</p>
+                    <h3>Associate — Hardware Systems &amp; Diagnostics</h3>
+                    <h4>MD Computers (Pvt) Ltd • Homagama, Sri Lanka</h4>
+                    <p>Assembled, configured, and stress-tested custom desktop PC workstations, verifying hardware compatibility across CPUs, motherboards, GPUs, memory, and power supplies. Diagnosed and resolved hardware, BIOS/UEFI, driver, and operating system faults across customer laptops and desktops while managing component testing, warranty verification, and post-sales troubleshooting.</p>
                     <div class="timeline-tags">
-                        <span>Cisco Networking</span><span>TCP/IP Sockets</span><span>Packet Telemetry</span><span>Network Protocols</span>
+                        <span>Custom PC Engineering</span><span>BIOS / UEFI Diagnostics</span><span>OS Troubleshooting</span><span>Hardware Validation</span>
                     </div>
                 </div>
             </div>
 
             <!-- MILESTONE 3 -->
-            <div class="timeline-item reveal-up delay-1" data-index="2" data-tcategory="academic">
+            <div class="timeline-item reveal-up" data-index="2" data-tcategory="academic">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
@@ -267,41 +296,41 @@
                     </div>
                     <h3>Diploma in Software Engineering (Cohort DSE 25.1)</h3>
                     <h4>NIBM Colombo 07 • Academic Examination Panel Defense</h4>
-                    <p>Advanced from scripting to multi-tier enterprise architecture. Spearheaded technical designs for distributed systems (Lanka Washing System & Resource Management) with 30+ class UML schemas, sequence workflows, and shared MySQL ACID synchronization, achieving 99.9% uptime and 30% execution optimization.</p>
+                    <p>Advanced from scripting to multi-tier enterprise architecture. Developed and defended relational database architectures, 30+ class UML diagrams, and full-stack software designs (Lanka Washing Hybrid ERP, AutoHub E-Commerce, Smart Crop Supply) through practical academic evaluations.</p>
                     <div class="timeline-tags">
-                        <span>Enterprise Architecture</span><span>30+ Class UML</span><span>Java Swing</span><span>ACID MySQL</span>
+                        <span>Enterprise Architecture</span><span>30+ Class UML</span><span>Java 21 Swing</span><span>PHP 8.2 PDO</span><span>MySQL</span>
                     </div>
                 </div>
             </div>
 
             <!-- MILESTONE 4 -->
-            <div class="timeline-item reveal-up delay-1" data-index="3" data-tcategory="academic">
+            <div class="timeline-item reveal-up" data-index="3" data-tcategory="academic">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
-                        <span class="timeline-date">2025 — PRESENT</span>
-                        <span class="timeline-badge">✦ DISTRIBUTED SYSTEMS</span>
+                        <span class="timeline-date">APR 2026 — PRESENT</span>
+                        <span class="timeline-badge">✦ HDSE 26.1F COHORT</span>
                     </div>
-                    <h3>Higher Diploma in Software Engineering (HDSE 26.1F)</h3>
-                    <h4>National Institute of Business Management (NIBM Colombo)</h4>
-                    <p>Rigorous computer science curriculum focusing on Distributed Systems, Advanced Database Management, Concurrency, Operating Systems, and Network Security protocols. Student Registration: <code>COHNDSE26.1F-004</code>.</p>
+                    <h3>Higher National Diploma in Software Engineering (HDSE 26.1F)</h3>
+                    <h4>National Institute of Business Management (NIBM Colombo 07)</h4>
+                    <p>Advancing software engineering expertise with deep focus on enterprise-level application development, scalable polyglot databases (Oracle 21c + MongoDB), concurrent programming, robotics/embedded IoT, statistics for computing, and complex system architecture. Student Registration: <code>COHNDSE26.1F-004</code>.</p>
                     <div class="timeline-tags">
-                        <span>Distributed Systems</span><span>C++</span><span>Java</span><span>Spring Cloud</span><span>Oracle 21c</span>
+                        <span>Distributed Systems</span><span>Rust &amp; C++20</span><span>Spring Cloud</span><span>Oracle 21c</span><span>Embedded IoT</span>
                     </div>
                 </div>
             </div>
 
             <!-- MILESTONE 5 -->
-            <div class="timeline-item reveal-up delay-2" data-index="4" data-tcategory="research">
+            <div class="timeline-item reveal-up" data-index="4" data-tcategory="research">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
                         <span class="timeline-date">MAY 2026</span>
                         <span class="timeline-badge">✦ 20,000 RETAIL OUTLETS</span>
                     </div>
-                    <h3>Data Storm 7.0 — Advanced Demand Lakehouse</h3>
+                    <h3>Data Storm 7.0 — Medallion Demand Lakehouse</h3>
                     <h4>OCTAVE (John Keells Group) — Team CODE BLOODED</h4>
-                    <p>Competed under high-stakes datathon pressure against Sri Lanka's premier engineering teams. Addressed historical out-of-stock distortion by modeling sales as a left-censored demand problem. Architected a Medallion Lakehouse with Parquet columnar storage and geospatial foot-traffic modeling across 20,000 national outlets.</p>
+                    <p>Competed under high-stakes datathon pressure against Sri Lanka's premier engineering teams. Modeled historical out-of-stock sales as a left-censored constraint problem and architected a Medallion Lakehouse with Parquet columnar storage and geospatial foot-traffic modeling across 20,000 national retail outlets.</p>
                     <div class="timeline-tags">
                         <span>Data Storm 7.0</span><span>Medallion Lakehouse</span><span>Parquet</span><span>Geospatial ML</span><span>OCTAVE</span>
                     </div>
@@ -309,35 +338,103 @@
             </div>
 
             <!-- MILESTONE 6 -->
-            <div class="timeline-item reveal-up delay-2" data-index="5" data-tcategory="research">
+            <div class="timeline-item reveal-up" data-index="5" data-tcategory="systems">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
-                        <span class="timeline-date">OCTOBER 2026</span>
-                        <span class="timeline-badge">✦ N=322 EMPIRICAL PUBLICATION</span>
+                        <span class="timeline-date">JUN — OCT 2026</span>
+                        <span class="timeline-badge">✦ KERNEL, EDGE &amp; MICROSERVICES</span>
                     </div>
-                    <h3>Empirical Sociotechnical Research Publication</h3>
-                    <h4>School of Computing & Engineering, NIBM Sri Lanka</h4>
-                    <p>Authored formal 32-page empirical investigation: <em>"The Impact of Algorithmic Social Media on Digital Media Addiction"</em> ($N=322$). Formulated OLS Multiple Linear Regression ($R^2 = 0.518, F = 78.4, p < 0.001$) and ANOVA variance models in IBM SPSS Statistics 27, scientifically validating that digital dependency is driven by algorithmic feedback loops.</p>
+                    <h3>Systems, Edge WASI &amp; Distributed Microservices Wave</h3>
+                    <h4>GhostPort OS, SmartMove Transit, TechFix Edge, CropAssist &amp; AnyGPA</h4>
+                    <p>Shipped a wave of production systems: GhostPort C++20 daemon hooking Windows Kernel &amp; Docker APIs; SmartMove (MongoDB document layer with JSON Schema validation, indexing &amp; full-text search + Spring Cloud/Oracle PL/SQL); TechFix Android on Cloudflare Workers/D1; CropAssist microservices; AnyGPA on Wasmer WASI; and EDU. 0 in-RAM Dockerized Telegram compiler.</p>
                     <div class="timeline-tags">
-                        <span>IBM SPSS v27</span><span>OLS Regression</span><span>ANOVA</span><span>Empirical Research</span>
+                        <span>C++20 Kernel</span><span>Spring Cloud</span><span>Cloudflare D1</span><span>Wasmer WASI</span><span>MongoDB</span>
                     </div>
                 </div>
             </div>
 
             <!-- MILESTONE 7 -->
-            <div class="timeline-item reveal-up delay-2" data-index="6" data-tcategory="systems">
+            <div class="timeline-item reveal-up" data-index="6" data-tcategory="research">
                 <div class="timeline-dot"></div>
                 <div class="timeline-card">
                     <div class="timeline-header-row">
-                        <span class="timeline-date">2026 — PRESENT</span>
-                        <span class="timeline-badge">✦ KERNEL & CLOUD RUNTIMES</span>
+                        <span class="timeline-date">AUG — OCT 2026</span>
+                        <span class="timeline-badge">✦ IEEE &amp; CSSL • 1,111.73 PTS</span>
                     </div>
-                    <h3>Open-Source Systems & Edge Computing Deployments</h3>
-                    <h4>GhostPort OS, PixMath Studio, SmartMove & AnyGPA Edge</h4>
-                    <p>Built multi-threaded C++20 daemons hooking directly into Windows Toolhelp32 and Linux /proc for zero-copy port reaping; compiled continuous math to WebGL2 GPU fragment shaders with SIREN/KAN PyTorch networks; and deployed edge-native WebAssembly (WASI) micro-SaaS with Gemini AI Vision and Spring Cloud transit microservices.</p>
+                    <h3>IEEE &amp; CSSL Memberships + IEEEXtreme 20.0 Global Competition</h3>
+                    <h4>NIBM Student Branch (IEEE) &amp; GenZ Chapter (CSSL) • Team DarkModeDevs</h4>
+                    <p>Inducted as a Student Member of the Institute of Electrical and Electronics Engineers (IEEE — NIBM Student Branch) and the Computer Society of Sri Lanka (CSSL — GenZ Chapter, NIBM). Competed in IEEE's 24-hour global algorithmic programming competition (IEEEXtreme 20.0) with Team DarkModeDevs, achieving a total score of <strong>1,111.73 points</strong>.</p>
                     <div class="timeline-tags">
-                        <span>C++20 Kernel</span><span>WebGL2</span><span>PyTorch</span><span>Wasmer WASI</span><span>Spring Cloud</span>
+                        <span>IEEE Student Member</span><span>CSSL GenZ Chapter</span><span>IEEEXtreme 20.0</span><span>1,111.73 Points</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MILESTONE 8 -->
+            <div class="timeline-item reveal-up" data-index="7" data-tcategory="research">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header-row">
+                        <span class="timeline-date">OCT — NOV 2026</span>
+                        <span class="timeline-badge">✦ N = 322 EMPIRICAL STUDY</span>
+                    </div>
+                    <h3>Empirical Sociotechnical Research Publication</h3>
+                    <h4>School of Computing &amp; Engineering, NIBM Sri Lanka</h4>
+                    <p>Authored a formal 32-page empirical investigation: <em>"The Impact of Algorithmic Social Media on Digital Media Addiction"</em> (<i>N</i> = 322). Constructed an OLS Multiple Linear Regression model explaining 51.8% of variance (<i>R</i><sup>2</sup> = 0.518, <i>F</i>(4, 317) = 85.009, <i>p</i> &lt; 0.001) alongside Chi-Square and One-Way ANOVA validation in IBM SPSS Statistics 27.</p>
+                    <div class="timeline-tags">
+                        <span>IBM SPSS v27</span><span>OLS Regression</span><span>ANOVA</span><span>Chi-Square</span><span>Empirical Research</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MILESTONE 9 -->
+            <div class="timeline-item reveal-up" data-index="8" data-tcategory="systems">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header-row">
+                        <span class="timeline-date">OCT — PRESENT</span>
+                        <span class="timeline-badge">✦ V3.0.0 GA • 12-CRATE RUST</span>
+                    </div>
+                    <h3>HyperII v3.0 Protocol, CSx-PEDIA &amp; PixMath Studio</h3>
+                    <h4>crates.io/crates/hyperii • @hyperii/client • csx-pedia.vercel.app</h4>
+                    <p>Designed and led <strong>HyperII v3.0</strong>, a 12-crate memory-safe Rust communication protocol featuring X-Wing post-quantum key exchange, ChaCha20-Poly1305 AEAD, zero-copy binary framing, anti-replay, and a WebAssembly/TypeScript SDK published with a Windows installer and SLSA Level 3 CI. Built CSx-PEDIA's Quad-Protocol API engine and PixMath's RabbitMQ/PyTorch/WebGL2 symbolic recovery platform.</p>
+                    <div class="timeline-tags">
+                        <span>Rust 12-Crate</span><span>Post-Quantum KEM</span><span>WASM SDK</span><span>Quad-Protocol</span><span>WebGL2 / PyTorch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MILESTONE 10 -->
+            <div class="timeline-item reveal-up" data-index="9" data-tcategory="research">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header-row">
+                        <span class="timeline-date">NOV — DEC 2026</span>
+                        <span class="timeline-badge">✦ 0.00% CER/WER • DUAL-CORE SCADA</span>
+                    </div>
+                    <h3>Sinhala ASR Enterprise Suite v1.0 &amp; AquaIntel IoT v13.0</h3>
+                    <h4>Air-Gapped ONNX Speech AI &amp; HNDSE Robotics Capstone</h4>
+                    <p>Trained a 6-round progressive curriculum Whisper + Fused LoRA model (loss 1.5096 &rarr; 0.1225, 0.00% CER/WER) quantized to a 90.5 MB INT8 ONNX engine (0.18x CPU RTF) with native C++20/Lua plugins for DaVinci Resolve, Adobe AE/Premiere, Final Cut Pro, OBS, VST3 (2.48 &mu;s), and C# .NET 10 Studio. Delivered AquaIntel IoT v13.0 pairing Dual-Core FreeRTOS ESP32 8-state FSM interlocks with a Kotlin 2.2 Jetpack Compose M3 pure-black OLED Mobile SCADA suite.</p>
+                    <div class="timeline-tags">
+                        <span>INT8 ONNX</span><span>Whisper LoRA</span><span>OpenFX / VST3</span><span>ESP32 FreeRTOS</span><span>Jetpack Compose</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MILESTONE 11 -->
+            <div class="timeline-item reveal-up" data-index="10" data-tcategory="systems">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card">
+                    <div class="timeline-header-row">
+                        <span class="timeline-date">DEC 2026 — PRESENT</span>
+                        <span class="timeline-badge">✦ ZERO-TRUST AI GATEWAY</span>
+                    </div>
+                    <h3>AgentGate — Enterprise Policy-Gated AI Agent Gateway</h3>
+                    <h4>agentgatex.vercel.app • Choreo Cloud IAM &amp; API Management</h4>
+                    <p>Engineered a fail-closed Zero-Trust Policy Execution Boundary for autonomous AI agents: 6-point cryptographic OIDC/JWKS JWT verification (Choreo IAM / ThunderID PKCE S256), OpenAPI 3.0.3 governance on Choreo Cloud API Gateway, deterministic risk-tiered RBAC + OAuth2 scopes, per-subject sliding-window 429 quotas, identity-scoped forensic audit isolation, non-root UID 10001 Docker runtime, and a React 19 3D Orbital Policy Core HUD.</p>
+                    <div class="timeline-tags">
+                        <span>Zero-Trust OIDC</span><span>Choreo IAM</span><span>RS256 JWKS</span><span>OpenAPI 3.0.3</span><span>React 19 HUD</span>
                     </div>
                 </div>
             </div>
@@ -346,84 +443,128 @@
     </section>
 
     <section id="skills" class="services-section container section-padding">
-        <h2 class="section-title reveal-up">CORE FOCUS</h2>
+        <div class="section-header-centered reveal-up">
+            <span class="cyber-tag">[ TECHNICAL CAPABILITIES // FULL-STACK ARSENAL ]</span>
+            <h2 class="section-title">CORE FOCUS</h2>
+        </div>
         
         <div class="accordion reveal-up delay-1">
             <div class="accordion-item active">
-                <div class="accordion-header">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="true">
                     <span class="num">01</span>
-                    <h3>Distributed Systems & Microservices</h3>
+                    <h3>Zero-Trust AI Security &amp; Enterprise API Governance</h3>
                     <span class="icon"></span>
                 </div>
                 <div class="accordion-body">
                     <div class="accordion-content">
-                        <p>Architecting multi-tier distributed microservices using Spring Boot 3.x, Spring Cloud API Gateway, and Netflix Eureka for dynamic service discovery, resilient inter-service communication, and polyglot persistence.</p>
+                        <p>Engineering fail-closed policy execution boundaries for autonomous AI agents and enterprise platforms using Choreo Cloud IAM (OIDC PKCE S256), 6-point asymmetric RS256/ES256 JWKS verification, OpenAPI 3.0.3 gateway governance, risk-tiered RBAC, sliding-window 429 rate limits, and DEFCON-1 lockdown/quarantine security state machines.</p>
                     </div>
                 </div>
             </div>
 
             <div class="accordion-item">
-                <div class="accordion-header">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
                     <span class="num">02</span>
-                    <h3>Systems Programming & Low-Level Telemetry</h3>
+                    <h3>Offline Neural AI, Speech Processing &amp; Computational Math</h3>
                     <span class="icon"></span>
                 </div>
                 <div class="accordion-body">
                     <div class="accordion-content">
-                        <p>Building native C++20 daemons and terminal engines that interface directly with OS Kernel schedulers (Windows Toolhelp32/PDH, Linux /proc, macOS Mach APIs), zero-copy TCP sockets, and Docker container subsystems.</p>
+                        <p>Training and quantizing air-gapped neural models (Whisper + Fused LoRA to 90.5 MB INT8 ONNX at 0.18x CPU RTF), compiling continuous mathematical equations into 120 FPS WebGL2 fragment shaders, extracting symbolic equations via PyTorch SIREN/KAN and PySR, and building Medallion ML Lakehouses with Parquet columnar analytics.</p>
                     </div>
                 </div>
             </div>
 
             <div class="accordion-item">
-                <div class="accordion-header">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
                     <span class="num">03</span>
-                    <h3>Edge Computing & Serverless Runtimes</h3>
+                    <h3>Distributed Microservices &amp; Quad-Protocol Backends</h3>
                     <span class="icon"></span>
                 </div>
                 <div class="accordion-body">
                     <div class="accordion-content">
-                        <p>Deploying sub-millisecond edge architectures via Wasmer Edge WebAssembly (WASI) containers, Cloudflare Workers, and distributed edge storage like Cloudflare D1 SQLite.</p>
+                        <p>Architecting scalable multi-tier systems with Spring Boot 3.x, Spring Cloud Gateway, Netflix Eureka, Node.js 20 / Express 5, FastAPI, RabbitMQ AMQP brokers, and Redis Pub/Sub—supporting Quad-Protocol API routing across REST, GraphQL, gRPC-Web, and SOAP 1.2 XML.</p>
                     </div>
                 </div>
             </div>
 
             <div class="accordion-item">
-                <div class="accordion-header">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
                     <span class="num">04</span>
-                    <h3>Computational Mathematics & AI Vision</h3>
+                    <h3>Systems Programming, Native Plugins &amp; Embedded IoT SCADA</h3>
                     <span class="icon"></span>
                 </div>
                 <div class="accordion-body">
                     <div class="accordion-content">
-                        <p>Translating algebraic equations into GPU fragment shaders for 120 FPS WebGL2 rendering, training implicit neural representations (SIREN / KAN), and building Medallion Lakehouses with Parquet columnar storage.</p>
+                        <p>Building native C++20 daemons interfacing directly with OS kernels (Windows Toolhelp32/PDH, Linux /proc, macOS Mach APIs) and Docker subsystems; authoring ultra-low-latency C++20/Lua NLE &amp; VST3 DSP plugins (2.48 &mu;s); and engineering dual-core FreeRTOS ESP32 8-state FSM hardware controllers paired with Kotlin Jetpack Compose Material 3 mobile SCADA apps.</p>
                     </div>
                 </div>
             </div>
 
             <div class="accordion-item">
-                <div class="accordion-header">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
                     <span class="num">05</span>
+                    <h3>Edge Computing, WebAssembly &amp; Serverless Runtimes</h3>
+                    <span class="icon"></span>
+                </div>
+                <div class="accordion-body">
+                    <div class="accordion-content">
+                        <p>Deploying sub-millisecond global architectures across Wasmer Edge WebAssembly (WASI) containers, Cloudflare Workers + Cloudflare D1 Edge SQLite, Turso Cloud libSQL over TLS, Vercel Edge CDN, and non-root containerized Render services with Port 443 HTTPS relay infrastructure.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+                    <span class="num">06</span>
                     <h3>Polyglot Enterprise Database Architecture</h3>
                     <span class="icon"></span>
                 </div>
                 <div class="accordion-body">
                     <div class="accordion-content">
-                        <p>Designing high-availability data topologies combining relational ACID cores (Oracle 21c XE, PostgreSQL, MySQL) with unstructured real-time telemetry stores (MongoDB Atlas) and Prisma ORMs.</p>
+                        <p>Designing high-availability polyglot topologies uniting ACID relational cores (Oracle 21c XE, PostgreSQL, MySQL/MariaDB, MS SQL Server) with real-time NoSQL and edge stores (MongoDB Atlas, Firebase Cloud Firestore, Supabase, Room DB, Turso libSQL, Prisma 7, and MinIO S3).</p>
                     </div>
                 </div>
             </div>
 
             <div class="accordion-item">
-                <div class="accordion-header">
-                    <span class="num">06</span>
-                    <h3>High-Performance Cyber UI/UX & Shaders</h3>
+                <div class="accordion-header" role="button" tabindex="0" aria-expanded="false">
+                    <span class="num">07</span>
+                    <h3>High-Performance Cyber UI/UX, 3D WebGL &amp; Native Mobile</h3>
                     <span class="icon"></span>
                 </div>
                 <div class="accordion-body">
                     <div class="accordion-content">
-                        <p>Crafting kinetic desktop-class web applications combining React 19, Three.js, GSAP 3D physics, and tactile HUD difference shaders to make complex data visualization intuitive and engaging.</p>
+                        <p>Crafting cinematic, GPU-accelerated experiences with React 19, Next.js 14, Vite, Tailwind CSS, Three.js / React Three Fiber, GSAP, Framer Motion, pure-black OLED Jetpack Compose Material 3 mobile interfaces, and zero-dependency Vanilla WebGL/Canvas physics.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPACT TECH ARSENAL MATRIX -->
+        <div class="arsenal-matrix reveal-up delay-1">
+            <div class="arsenal-group">
+                <span class="arsenal-label">LANGUAGES //</span>
+                <div class="arsenal-chips">
+                    <span>C++20</span><span>Java 21</span><span>TypeScript</span><span>Python 3.11</span><span>Kotlin 2.2</span><span>Rust</span><span>PHP 8.2</span><span>C# .NET</span><span>JavaScript</span><span>Lua</span><span>SQL</span><span>Scheme</span>
+                </div>
+            </div>
+            <div class="arsenal-group">
+                <span class="arsenal-label">FRAMEWORKS &amp; AI //</span>
+                <div class="arsenal-chips">
+                    <span>React 19</span><span>Next.js 14</span><span>Spring Boot 3</span><span>FastAPI</span><span>Express 5</span><span>Jetpack Compose</span><span>Three.js / R3F</span><span>PyTorch</span><span>ONNX INT8</span><span>Whisper LoRA</span><span>WebGL2</span><span>Tailwind CSS</span>
+                </div>
+            </div>
+            <div class="arsenal-group">
+                <span class="arsenal-label">DATA, CLOUD &amp; OPS //</span>
+                <div class="arsenal-chips">
+                    <span>Choreo IAM</span><span>Docker</span><span>RabbitMQ</span><span>Redis</span><span>Oracle 21c</span><span>PostgreSQL</span><span>Turso libSQL</span><span>MongoDB Atlas</span><span>Cloudflare D1</span><span>Firebase Firestore</span><span>Wasmer WASI</span><span>AWS / Vercel / Render</span>
+                </div>
+            </div>
+            <div class="arsenal-group">
+                <span class="arsenal-label">SYSTEMS, SECURITY &amp; IOT //</span>
+                <div class="arsenal-chips">
+                    <span>ESP32 FreeRTOS</span><span>Arduino / Wokwi</span><span>Linux (Arch / Kali / Ubuntu)</span><span>OpenFX / VST3</span><span>Cisco / Wireshark</span><span>Hashcat / Vagrant</span><span>IBM SPSS v27</span><span>Figma / Blender</span>
                 </div>
             </div>
         </div>
@@ -432,26 +573,32 @@
     <section id="projects" class="immersive-projects">
         
         <div class="project-bg-container">
-            <div class="proj-bg-layer active bg-proj-1"></div>
+            <div class="proj-bg-layer active bg-proj-13"></div>
+            <div class="proj-bg-layer bg-proj-1"></div>
             <div class="proj-bg-layer bg-proj-2"></div>
             <div class="proj-bg-layer bg-proj-3"></div>
             <div class="proj-bg-layer bg-proj-4"></div>
             <div class="proj-bg-layer bg-proj-5"></div>
             <div class="proj-bg-layer bg-proj-6"></div>
             <div class="proj-bg-layer bg-proj-7"></div>
+            <div class="proj-bg-layer bg-proj-8"></div>
+            <div class="proj-bg-layer bg-proj-9"></div>
+            <div class="proj-bg-layer bg-proj-10"></div>
+            <div class="proj-bg-layer bg-proj-11"></div>
+            <div class="proj-bg-layer bg-proj-12"></div>
             <div class="proj-bg-overlay"></div>
         </div>
 
         <!-- TOP ARCHITECTURE FILTER MATRIX -->
         <div class="project-filter-container project-filter-top reveal-up">
             <div class="project-filter-header">
-                <span class="filter-label">SYSTEMS.MATRIX //</span>
+                <span class="filter-label">SYSTEMS.MATRIX // <span id="proj-counter">01 / 13</span></span>
                 <div class="project-filters">
-                    <button class="filter-chip active" data-filter="all">ALL ARCHITECTURES (7)</button>
-                    <button class="filter-chip" data-filter="systems">SYSTEMS & C++</button>
-                    <button class="filter-chip" data-filter="microservices">MICROSERVICES</button>
-                    <button class="filter-chip" data-filter="math-ai">AI & SHADERS</button>
-                    <button class="filter-chip" data-filter="edge-mobile">EDGE & CLOUD</button>
+                    <button class="filter-chip project-filter-chip active" data-filter="all">ALL FLAGSHIPS (13)</button>
+                    <button class="filter-chip project-filter-chip" data-filter="ai-security">AI &amp; SECURITY</button>
+                    <button class="filter-chip project-filter-chip" data-filter="systems-iot">SYSTEMS &amp; IOT</button>
+                    <button class="filter-chip project-filter-chip" data-filter="microservices">MICROSERVICES</button>
+                    <button class="filter-chip project-filter-chip" data-filter="edge-mobile">EDGE &amp; MOBILE</button>
                 </div>
             </div>
         </div>
@@ -461,20 +608,20 @@
             
             <div class="proj-info-wrapper reveal-up">
                 <div class="proj-tags" id="proj-tags">
-                    <span class="tag">React 19</span><span class="tag">WebGL2</span><span class="tag">PyTorch</span><span class="tag">Python 3.11</span><span class="tag">SIREN / KAN</span>
+                    <span class="tag">Rust (12 Crates)</span><span class="tag">Post-Quantum X-Wing</span><span class="tag">WebAssembly SDK</span><span class="tag">Zero-Copy</span><span class="tag">TypeScript</span><span class="tag">SLSA L3</span>
                 </div>
                 
-                <h2 class="massive-proj-title" id="proj-title">PixMath Studio</h2>
+                <h2 class="massive-proj-title" id="proj-title">HyperII v3.0 Protocol</h2>
                 <p class="proj-description" id="proj-desc">
-                    An industrial-grade cyber-physical workstation bridging continuous mathematics and discrete pixel architecture. Compiles algebraic formulas into GPU fragment shaders for 120 FPS WebGL2 rendering, with symbolic reverse-extraction via PyTorch SIREN/KAN implicit neural representations.
+                    Unified Identity-First, Post-Quantum, Zero-Copy Binary Communication Architecture. Designed and led a 12-crate memory-safe Rust protocol workspace featuring X-Wing hybrid KEM (ML-KEM-768 + X25519), ChaCha20-Poly1305 AEAD, 64-packet anti-replay + BLAKE3 FLIP idempotency, capability tokens, wire-level AI Tainted provenance barriers, and a browser WebAssembly/TypeScript SDK published v3.0.0 GA on crates.io &amp; npm with a Windows installer.
                 </p>
                 
                 <div class="proj-action-btns mt-base">
-                    <a href="https://github.com/NimnaOfficial/PixMath" id="proj-repo-btn" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn">
+                    <a href="https://github.com/hyperii-protocol/hyperii" id="proj-repo-btn" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn">
                         Explore Repository ↗
                     </a>
-                    <a href="#" id="proj-live-btn" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn hidden-btn">
-                        Visit Website ↗
+                    <a href="https://hyperii.pages.dev/" id="proj-live-btn" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn">
+                        Open Docs Portal ↗
                     </a>
                 </div>
             </div>
@@ -485,59 +632,107 @@
                     <span>▲</span>
                 </button>
 
-                <div class="proj-thumbnails" id="proj-thumbnails">
+                <div class="proj-thumbnails" id="proj-thumbnails" data-lenis-prevent>
                     <div class="thumb-track" id="thumb-track">
                         
-                        <div class="thumb-card active magnetic-link" data-index="0" data-category="math-ai">
+                        <div class="thumb-card active magnetic-link" data-index="0" data-category="systems-iot">
+                            <div class="thumb-img bg-thumb-13"></div>
+                            <div class="thumb-content">
+                                <h4>HyperII v3.0</h4>
+                                <p>12-Crate Rust Protocol</p>
+                            </div>
+                        </div>
+
+                        <div class="thumb-card magnetic-link" data-index="1" data-category="ai-security">
                             <div class="thumb-img bg-thumb-1"></div>
                             <div class="thumb-content">
-                                <h4>PixMath Studio</h4>
-                                <p>Math & GPU Shaders</p>
+                                <h4>AgentGate</h4>
+                                <p>Zero-Trust AI Gateway</p>
                             </div>
                         </div>
 
-                        <div class="thumb-card magnetic-link" data-index="1" data-category="microservices">
+                        <div class="thumb-card magnetic-link" data-index="2" data-category="ai-security">
                             <div class="thumb-img bg-thumb-2"></div>
                             <div class="thumb-content">
-                                <h4>SmartMove Transit</h4>
-                                <p>Microservices & Oracle</p>
+                                <h4>Sinhala ASR Suite</h4>
+                                <p>Offline ONNX &amp; C++20 NLE</p>
                             </div>
                         </div>
 
-                        <div class="thumb-card magnetic-link" data-index="2" data-category="systems">
+                        <div class="thumb-card magnetic-link" data-index="3" data-category="systems-iot">
                             <div class="thumb-img bg-thumb-3"></div>
+                            <div class="thumb-content">
+                                <h4>AquaIntel IoT v13.0</h4>
+                                <p>ESP32 FreeRTOS &amp; SCADA</p>
+                            </div>
+                        </div>
+
+                        <div class="thumb-card magnetic-link" data-index="4" data-category="ai-security">
+                            <div class="thumb-img bg-thumb-4"></div>
+                            <div class="thumb-content">
+                                <h4>PixMath Studio</h4>
+                                <p>WebGL2 Shaders &amp; PyTorch</p>
+                            </div>
+                        </div>
+
+                        <div class="thumb-card magnetic-link" data-index="5" data-category="microservices">
+                            <div class="thumb-img bg-thumb-5"></div>
+                            <div class="thumb-content">
+                                <h4>CSx-PEDIA Matrix</h4>
+                                <p>Quad-Protocol &amp; DEFCON-1</p>
+                            </div>
+                        </div>
+
+                        <div class="thumb-card magnetic-link" data-index="6" data-category="microservices">
+                            <div class="thumb-img bg-thumb-6"></div>
+                            <div class="thumb-content">
+                                <h4>SmartMove Transit</h4>
+                                <p>Spring Cloud &amp; Oracle 21c</p>
+                            </div>
+                        </div>
+
+                        <div class="thumb-card magnetic-link" data-index="7" data-category="systems-iot">
+                            <div class="thumb-img bg-thumb-7"></div>
                             <div class="thumb-content">
                                 <h4>GhostPort OS</h4>
                                 <p>C++20 Kernel Telemetry</p>
                             </div>
                         </div>
                         
-                        <div class="thumb-card magnetic-link" data-index="3" data-category="edge-mobile">
-                            <div class="thumb-img bg-thumb-4"></div>
+                        <div class="thumb-card magnetic-link" data-index="8" data-category="edge-mobile">
+                            <div class="thumb-img bg-thumb-8"></div>
                             <div class="thumb-content">
                                 <h4>TechFix Mobile</h4>
-                                <p>Cloudflare Edge & Android</p>
+                                <p>Cloudflare Edge &amp; Android</p>
                             </div>
                         </div>
 
-                        <div class="thumb-card magnetic-link" data-index="4" data-category="edge-mobile">
-                            <div class="thumb-img bg-thumb-5"></div>
+                        <div class="thumb-card magnetic-link" data-index="9" data-category="microservices">
+                            <div class="thumb-img bg-thumb-9"></div>
+                            <div class="thumb-content">
+                                <h4>CropAssist Enterprise</h4>
+                                <p>Spring Boot &amp; Next.js 3D</p>
+                            </div>
+                        </div>
+
+                        <div class="thumb-card magnetic-link" data-index="10" data-category="edge-mobile">
+                            <div class="thumb-img bg-thumb-10"></div>
                             <div class="thumb-content">
                                 <h4>AnyGPA Global</h4>
-                                <p>Wasmer WASI & Gemini AI</p>
+                                <p>Wasmer WASI &amp; Gemini AI</p>
                             </div>
                         </div>
 
-                        <div class="thumb-card magnetic-link" data-index="5" data-category="math-ai">
-                            <div class="thumb-img bg-thumb-6"></div>
+                        <div class="thumb-card magnetic-link" data-index="11" data-category="ai-security">
+                            <div class="thumb-img bg-thumb-11"></div>
                             <div class="thumb-content">
                                 <h4>Beverage Potential</h4>
-                                <p>Medallion Lakehouse</p>
+                                <p>Medallion Lakehouse ML</p>
                             </div>
                         </div>
 
-                        <div class="thumb-card magnetic-link" data-index="6" data-category="systems">
-                            <div class="thumb-img bg-thumb-7"></div>
+                        <div class="thumb-card magnetic-link" data-index="12" data-category="systems-iot">
+                            <div class="thumb-img bg-thumb-12"></div>
                             <div class="thumb-content">
                                 <h4>EDU. 0 Engine</h4>
                                 <p>In-RAM Compiler Bot</p>
@@ -555,28 +750,107 @@
         </div>
 
         <!-- BOTTOM ARCHITECTURE INDEX -->
-        <div class="project-filter-container project-filter-bottom reveal-up delay-2">
+        <div class="project-filter-container project-filter-bottom reveal-up delay-1">
             <div class="project-filter-header">
                 <span class="filter-label">ARCHITECTURE.INDEX //</span>
                 <div class="project-filters">
-                    <button class="filter-chip active" data-filter="all">ALL (7)</button>
-                    <button class="filter-chip" data-filter="systems">SYSTEMS & C++</button>
-                    <button class="filter-chip" data-filter="microservices">MICROSERVICES</button>
-                    <button class="filter-chip" data-filter="math-ai">AI & SHADERS</button>
-                    <button class="filter-chip" data-filter="edge-mobile">EDGE & CLOUD</button>
+                    <button class="filter-chip project-filter-chip active" data-filter="all">ALL (13)</button>
+                    <button class="filter-chip project-filter-chip" data-filter="ai-security">AI &amp; SECURITY</button>
+                    <button class="filter-chip project-filter-chip" data-filter="systems-iot">SYSTEMS &amp; IOT</button>
+                    <button class="filter-chip project-filter-chip" data-filter="microservices">MICROSERVICES</button>
+                    <button class="filter-chip project-filter-chip" data-filter="edge-mobile">EDGE &amp; MOBILE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXTENDED GITHUB ECOSYSTEM ARCHIVE (COMPLETE PROFILE COVERAGE) -->
+        <div class="ecosystem-archive reveal-up delay-1">
+            <div class="archive-header">
+                <span class="archive-label">EXTENDED REPOSITORY ECOSYSTEM // ALL DEPLOYED SYSTEMS</span>
+                <a href="https://github.com/NimnaOfficial?tab=repositories" target="_blank" rel="noopener noreferrer" class="archive-all-link hover-underline">VIEW ALL 26 REPOS ON GITHUB ↗</a>
+            </div>
+            <div class="archive-grid">
+                <div class="archive-card">
+                    <div class="archive-card-top">
+                        <span class="archive-lang">PHP 8.2 • MARIADB</span>
+                        <div class="archive-links">
+                            <a href="https://autopartsonlinex.infinityfree.me/" target="_blank" rel="noopener noreferrer" class="archive-pill live">LIVE ↗</a>
+                            <a href="https://github.com/NimnaOfficial/AutoPartsOnline" target="_blank" rel="noopener noreferrer" class="archive-pill">REPO ⧉</a>
+                        </div>
+                    </div>
+                    <h4>AutoHub — Auto Parts Online</h4>
+                    <p>Full-stack automotive aftermarket e-commerce platform with live search, dual Buy Now / Cart flows, simulated card gateway, and SQLi-safe admin back-office.</p>
+                </div>
+
+                <div class="archive-card">
+                    <div class="archive-card-top">
+                        <span class="archive-lang">JAVA 21 • PHP • STRIPE</span>
+                        <div class="archive-links">
+                            <a href="https://lankawashing.infinityfree.me" target="_blank" rel="noopener noreferrer" class="archive-pill live">LIVE ↗</a>
+                            <a href="https://github.com/NimnaOfficial/LankaWashingApp" target="_blank" rel="noopener noreferrer" class="archive-pill">APP ⧉</a>
+                            <a href="https://github.com/NimnaOfficial/LankaWashingSite" target="_blank" rel="noopener noreferrer" class="archive-pill">WEB ⧉</a>
+                        </div>
+                    </div>
+                    <h4>Lanka Washing Hybrid ERP</h4>
+                    <p>Integrated Java 21 Swing desktop ERP + PHP PDO customer/supplier portal sharing real-time MySQL inventory, JasperReports PDFs, Stripe payments, and Google Drive invoices.</p>
+                </div>
+
+                <div class="archive-card">
+                    <div class="archive-card-top">
+                        <span class="archive-lang">KOTLIN 2.2 • COMPOSE M3</span>
+                        <div class="archive-links">
+                            <a href="https://github.com/NimnaOfficial/InstarPulse" target="_blank" rel="noopener noreferrer" class="archive-pill">REPO ⧉</a>
+                        </div>
+                    </div>
+                    <h4>InstaPulse Relationship Engine</h4>
+                    <p>Native Android SDK 36 analytics suite built with Jetpack Compose M3, StateFlow/Coroutines, Bento intelligence grids, reciprocity metrics, and human-paced batch queues.</p>
+                </div>
+
+                <div class="archive-card">
+                    <div class="archive-card-top">
+                        <span class="archive-lang">IBM SPSS V27 • EMPIRICAL</span>
+                        <div class="archive-links">
+                            <a href="https://github.com/NimnaOfficial/StatisticsForComputing" target="_blank" rel="noopener noreferrer" class="archive-pill">PAPER ⧉</a>
+                        </div>
+                    </div>
+                    <h4>Algorithmic Media Addiction Study</h4>
+                    <p>32-page NIBM sociotechnical research study (<i>N</i> = 322) constructing an OLS multiple linear regression model (<i>R</i><sup>2</sup> = 0.518, <i>p</i> &lt; 0.001) on algorithmic curation.</p>
+                </div>
+
+                <div class="archive-card">
+                    <div class="archive-card-top">
+                        <span class="archive-lang">C++ • ESP32 ROBOTICS</span>
+                        <div class="archive-links">
+                            <a href="https://github.com/NimnaOfficial/AutomatedWaterTank" target="_blank" rel="noopener noreferrer" class="archive-pill">FIRMWARE ⧉</a>
+                        </div>
+                    </div>
+                    <h4>AquaIntel Master OS v12.0</h4>
+                    <p>Embedded C++ ESP32 robotic firmware with non-blocking 6-task scheduler, 5-point moving average ultrasonic DSP, IRAM_ATTR atomic flow ISR, and 10 FPS OLED HUD.</p>
+                </div>
+
+                <div class="archive-card">
+                    <div class="archive-card-top">
+                        <span class="archive-lang">JAVA 21 &amp; C# .NET</span>
+                        <div class="archive-links">
+                            <a href="https://github.com/NimnaOfficial/SmartCropSupplyManagementSystem" target="_blank" rel="noopener noreferrer" class="archive-pill">CROP ⧉</a>
+                            <a href="https://github.com/NimnaOfficial/BookShopApp" target="_blank" rel="noopener noreferrer" class="archive-pill">BOOKS ⧉</a>
+                        </div>
+                    </div>
+                    <h4>Enterprise Desktop Suite</h4>
+                    <p>Role-based Java 21 + MySQL + JasperReports agricultural supply management desktop system alongside a full C# .NET WinForms bookstore inventory &amp; order application.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =========================================================
-         8B. RESEARCH LAB & SCIENTIFIC MATRIX BRIDGE // CSx CORE
+         8B. RESEARCH LAB & SCIENTIFIC MATRIX BRIDGE // CSx-PEDIA
          ========================================================= -->
     <section id="research" class="research-bridge-section container section-padding">
         <div class="section-header-centered reveal-up">
-            <span class="cyber-tag">[ EMPIRICAL RESEARCH // CSx CORE GATEWAY ]</span>
-            <h2 class="section-title">DEEP RESEARCH & SCIENTIFIC LAB</h2>
-            <p class="section-subtext">Direct cybernetic bridge to my dedicated research platform (CSx CORE)—publishing peer-grade cybersecurity whitepapers, high-throughput NLP corpora pipelines, and autonomous AI system blueprints.</p>
+            <span class="cyber-tag">[ EMPIRICAL RESEARCH // CSx-PEDIA GATEWAY ]</span>
+            <h2 class="section-title">DEEP RESEARCH &amp; SCIENTIFIC LAB</h2>
+            <p class="section-subtext">Direct bridge to my dedicated research and cybersecurity platform (CSx-PEDIA)—powered by a Quad-Protocol API Engine (REST, GraphQL, gRPC-Web, SOAP 1.2), DEFCON-1 security controls, and interactive 3D WebGL views.</p>
         </div>
 
         <div class="bridge-matrix-wrapper reveal-up delay-1">
@@ -588,9 +862,9 @@
                     <span class="beacon-label">LIVE MATRIX NODE // csx-pedia.vercel.app</span>
                 </div>
                 <div class="bridge-meta-pills desktop-only">
+                    <span class="meta-pill"><span class="pill-dot"></span> QUAD-PROTOCOL API</span>
+                    <span class="meta-pill"><span class="pill-dot"></span> DEFCON-1 SECURITY</span>
                     <span class="meta-pill"><span class="pill-dot"></span> TURSO CLOUD LIBSQL</span>
-                    <span class="meta-pill"><span class="pill-dot"></span> NEXT.JS 14 + THREE.JS</span>
-                    <span class="meta-pill"><span class="pill-dot"></span> LEVEL-5 CIPHER GATE</span>
                 </div>
                 <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="bridge-quick-link magnetic-btn">
                     <span>ENTER MATRIX ↗</span>
@@ -604,58 +878,58 @@
                 <div class="bridge-hero-deck">
                     <div class="bridge-deck-badge">
                         <span class="badge-icon">✦</span>
-                        <span>DISTRIBUTED RESEARCH REPOSITORY</span>
+                        <span>QUAD-PROTOCOL RESEARCH COMMAND CENTER</span>
                     </div>
 
                     <h3 class="bridge-hero-heading">Where Theoretical Computer Science Meets Real-World Distributed Systems.</h3>
                     
                     <p class="bridge-hero-text">
-                        I engineered <strong>CSx CORE</strong> as my independent research matrix and production showcase. It operates on a decoupled architecture featuring Next.js 14, interactive GPU-accelerated Three.js workstations, Prisma 7 LibSQL distributed cloud persistence, and a Level-5 cryptographic cipher gate.
+                        I engineered <strong>CSx-PEDIA</strong> as my dedicated research repository and cybersecurity showcase. It pairs a <strong>Three.js / R3F Quantum WebGL viewport</strong> on Vercel Edge with an Express 5 / Prisma 7 <strong>Quad-Protocol API Engine</strong> (GraphQL, gRPC-Web, SOAP 1.2, REST), DEFCON-1 emergency lockdown &amp; database quarantine, Port 443 HTTPS cloud mail relays, and Turso Cloud libSQL.
                     </p>
 
                     <div class="bridge-highlights-grid">
                         <div class="highlight-item">
                             <span class="highlight-symbol">✦</span>
                             <div class="highlight-text">
-                                <strong>Cognitive Password Psychology:</strong>
-                                <span>Chunking limits, anchor selection, and orthographic mutation matrices.</span>
+                                <strong>Quad-Protocol Hybrid Routing:</strong>
+                                <span>GraphQL for deep content graphs, gRPC-Web for microsecond telemetry, SOAP 1.2 for XML security envelopes, and REST for binary PDF dossiers.</span>
                             </div>
                         </div>
                         <div class="highlight-item">
                             <span class="highlight-symbol">✦</span>
                             <div class="highlight-text">
-                                <strong>High-Throughput Corpora Pipelines:</strong>
-                                <span>Zero-heap byte sanitization, Mojibake repair, and optimal attacker guessing curves.</span>
+                                <strong>DEFCON-1 Cyber Defense Command:</strong>
+                                <span>One-click platform lockdown, live IP threat filtering, database connection quarantine with zero-lockout memory mode, and sub-20ms Discord push alerts.</span>
                             </div>
                         </div>
                         <div class="highlight-item">
                             <span class="highlight-symbol">✦</span>
                             <div class="highlight-text">
-                                <strong>PixMath & VitalFlow AI Systems:</strong>
-                                <span>Continuous mathematical OCR shaders and real-time patient telemetry models.</span>
+                                <strong>Cognitive Password &amp; Corpora Research:</strong>
+                                <span>Cowan's 4-chunk psychology, zero-heap byte sanitization, Mojibake repair, and linear programming bounds on attacker guessing curves.</span>
                             </div>
                         </div>
                         <div class="highlight-item">
                             <span class="highlight-symbol">✦</span>
                             <div class="highlight-text">
-                                <strong>Hardware Security Firewall:</strong>
-                                <span>Client viewport verification and cryptographic dual-path authentication.</span>
+                                <strong>AI, Speech &amp; Sociotechnical Publications:</strong>
+                                <span>PixMath symbolic distillation, VitalFlow AI telemetry, Offline Sinhala ASR curriculum training, and NIBM SPSS empirical addiction models.</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="bridge-actions-row">
                         <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn bridge-primary-btn">
-                            <span>Launch CSx CORE Matrix ↗</span>
+                            <span>Launch CSx-PEDIA Matrix ↗</span>
                         </a>
-                        <a href="https://github.com/NimnaOfficial/MyResearch" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn bridge-secondary-btn">
+                        <a href="https://github.com/NimnaOfficial/CSx-PEDIA" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn bridge-secondary-btn">
                             <span>Explore Repository // Papers ⧉</span>
                         </a>
                     </div>
 
                     <div class="bridge-hardware-notice">
                         <span class="notice-icon">▲</span>
-                        <span>DESKTOP WORKSTATION ADVISORY: CSx CORE enforces a hardware viewport firewall (&gt;=1024px) for full Three.js 3D immersion.</span>
+                        <span>DESKTOP WORKSTATION ADVISORY: CSx-PEDIA enforces a hardware viewport firewall (&gt;=1024px) for full Three.js 3D Quantum immersion.</span>
                     </div>
                 </div>
 
@@ -663,7 +937,7 @@
                 <div class="bridge-papers-deck">
                     <div class="deck-header">
                         <span class="deck-title">FEATURED RESEARCH PUBLICATIONS //</span>
-                        <span class="deck-count">4 ACTIVE PAPERS</span>
+                        <span class="deck-count">4 ACTIVE DOMAINS</span>
                     </div>
 
                     <div class="papers-grid">
@@ -675,7 +949,7 @@
                                 <span class="paper-ext-arrow">↗</span>
                             </div>
                             <h4 class="paper-title">Cognitive Psychology of Password Creation</h4>
-                            <p class="paper-desc">Formal modeling of human memory chunking limits (Cowan's 4-chunk model), anchor heuristics, and leetspeak probability matrices across multi-gigabyte breach corpora.</p>
+                            <p class="paper-desc">Formal modeling of human memory chunking limits (Cowan's 4-chunk model), anchor heuristics, keyboard-walk topography, and leetspeak probability matrices across multi-gigabyte breach corpora.</p>
                             <div class="paper-footer">
                                 <span class="paper-metric">&gt;90% Positional Bias</span>
                                 <span class="paper-metric">Markov Evolution Graphs</span>
@@ -688,8 +962,8 @@
                                 <span class="paper-tag">DATA ENGINEERING // STREAMING</span>
                                 <span class="paper-ext-arrow">↗</span>
                             </div>
-                            <h4 class="paper-title">High-Throughput Corpora Pipeline & Guessing Curves</h4>
-                            <p class="paper-desc">Zero-heap byte sanitization, automated Mojibake restoration via ftfy, and LP bounds on optimal attacker guessing curves under Kerckhoffs's principle.</p>
+                            <h4 class="paper-title">High-Throughput Corpora Pipeline &amp; Guessing Curves</h4>
+                            <p class="paper-desc">Zero-heap byte sanitization, automated Mojibake restoration via ftfy, external merge sort, and LP bounds on optimal attacker guessing curves under Kerckhoffs's principle.</p>
                             <div class="paper-footer">
                                 <span class="paper-metric">External Merge Sort</span>
                                 <span class="paper-metric">Zero Heap Exhaustion</span>
@@ -697,30 +971,30 @@
                         </a>
 
                         <!-- PAPER 3 -->
-                        <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="paper-card magnetic-link">
+                        <a href="https://github.com/NimnaOfficial/StatisticsForComputing" target="_blank" rel="noopener noreferrer" class="paper-card magnetic-link">
                             <div class="paper-top">
-                                <span class="paper-tag">AI SYSTEMS // VISION</span>
+                                <span class="paper-tag">EMPIRICAL // IBM SPSS V27</span>
                                 <span class="paper-ext-arrow">↗</span>
                             </div>
-                            <h4 class="paper-title">PixMath Studio & VitalFlow AI Systems</h4>
-                            <p class="paper-desc">Architectural blueprints for continuous mathematical OCR fragment shaders and distributed real-time patient physiological anomaly prediction.</p>
+                            <h4 class="paper-title">Algorithmic Social Media &amp; Digital Addiction</h4>
+                            <p class="paper-desc">32-page NIBM sociotechnical investigation (<i>N</i> = 322) validating algorithmic recommendation loops and parasocial attachment via OLS Multiple Regression and ANOVA.</p>
                             <div class="paper-footer">
-                                <span class="paper-metric">PyTorch Neural Extraction</span>
-                                <span class="paper-metric">WASI Microkernels</span>
+                                <span class="paper-metric">R&sup2; = 0.518 (p &lt; 0.001)</span>
+                                <span class="paper-metric">F(4, 317) = 85.009</span>
                             </div>
                         </a>
 
                         <!-- PAPER 4 -->
                         <a href="https://csx-pedia.vercel.app" target="_blank" rel="noopener noreferrer" class="paper-card magnetic-link">
                             <div class="paper-top">
-                                <span class="paper-tag">SECURITY // TURSO LIBSQL</span>
+                                <span class="paper-tag">AI SYSTEMS // NEURAL &amp; VISION</span>
                                 <span class="paper-ext-arrow">↗</span>
                             </div>
-                            <h4 class="paper-title">Level-5 Cryptographic Cipher Architecture</h4>
-                            <p class="paper-desc">Dual-path authentication system using 10-char random hex codes, single-purpose JWT tokens, and Turso distributed cloud database persistence.</p>
+                            <h4 class="paper-title">PixMath, VitalFlow &amp; Air-Gapped Neural ASR</h4>
+                            <p class="paper-desc">System blueprints spanning Whisper+LoRA 6-round curriculum INT8 ONNX speech recognition, SIREN/KAN symbolic equation extraction, and real-time clinical telemetry AI.</p>
                             <div class="paper-footer">
-                                <span class="paper-metric">Prisma 7 LibSQL</span>
-                                <span class="paper-metric">Hardware Security Firewall</span>
+                                <span class="paper-metric">0.1225 Loss / 90.5 MB</span>
+                                <span class="paper-metric">SIREN / KAN + PySR</span>
                             </div>
                         </a>
 
@@ -733,10 +1007,10 @@
             <div class="bridge-bottom-console">
                 <div class="console-ticker">
                     <span class="ticker-dot"></span>
-                    <span class="ticker-text">GATEWAY LINK ACTIVE // PEER: csx-pedia.vercel.app // PROTOCOL: TLS 1.3 // CLOUD DB: TURSO AWS-AP-SOUTH-1 // REPO: NimnaOfficial/MyResearch</span>
+                    <span class="ticker-text">GATEWAY LINK ACTIVE // PEER: csx-pedia.vercel.app // PROTOCOLS: REST • GRAPHQL • GRPC • SOAP // CLOUD DB: TURSO LIBSQL // REPO: NimnaOfficial/CSx-PEDIA</span>
                 </div>
                 <div class="console-actions">
-                    <a href="https://github.com/NimnaOfficial/MyResearch" target="_blank" rel="noopener noreferrer" class="console-git-link">
+                    <a href="https://github.com/NimnaOfficial/CSx-PEDIA" target="_blank" rel="noopener noreferrer" class="console-git-link">
                         <span>SOURCE CODE ⧉</span>
                     </a>
                 </div>
@@ -756,35 +1030,38 @@
                 <div class="contact-right">
                     <div class="info-block">
                         <h4>LOCATION:</h4>
-                        <p>Western Province,<br>Sri Lanka</p>
+                        <p>Puwakpitiya, Western Province,<br>Sri Lanka</p>
                     </div>
                     <div class="info-block">
-                        <h4>EMAIL:</h4>
+                        <h4>EMAIL &amp; PHONE:</h4>
                         <div class="email-action-row">
-                            <a href="mailto:lochsand2022@gmail.com" class="magnetic-link">lochsand2022@gmail.com ↗</a>
+                            <a href="mailto:sandanimne01@gmail.com" class="magnetic-link">sandanimne01@gmail.com ↗</a>
                             <button class="copy-email-chip magnetic-btn" id="copy-email-btn" aria-label="Copy Email to Clipboard">
                                 <span>Copy ⧉</span>
                             </button>
                         </div>
+                        <p class="secondary-email-note"><a href="tel:+94769201156" class="hover-underline">+94 76 920 1156</a> • <a href="mailto:lochsand2022@gmail.com" class="hover-underline">lochsand2022@gmail.com</a></p>
                     </div>
                     <div class="info-block">
-                        <h4>WORKING HOURS:</h4>
-                        <p>Mon - Fri: 9 am - 6 pm</p>
+                        <h4>AVAILABILITY:</h4>
+                        <p>Mon - Fri: 9 am - 6 pm (IST)<br>Open for Internships &amp; Collaborations</p>
                     </div>
                     <div class="info-block">
-                        <h4>SOCIALS:</h4>
+                        <h4>NETWORKS:</h4>
                         <div class="social-links-small">
-                            <a href="https://github.com/NimnaOfficial" class="magnetic-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            <a href="https://github.com/NimnaOfficial" class="magnetic-link" target="_blank" rel="noopener noreferrer">GitHub (@NimnaOfficial) ↗</a>
+                            <a href="https://gitlab.com/nimna9c" class="magnetic-link" target="_blank" rel="noopener noreferrer">GitLab (@nimna9c) ↗</a>
                             <a href="https://www.linkedin.com/in/sandanimne-k-g-l-a276aa34a" class="magnetic-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                            <a href="https://stackoverflow.com/users/32839075/nimna" class="magnetic-link" target="_blank" rel="noopener noreferrer">Stack Overflow ↗</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="map-form-container reveal-up delay-2">
+        <div class="map-form-container reveal-up delay-1">
             <div class="map-wrapper">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d507075.11542172247!2d79.76863826821504!3d6.827553088361815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae252b449969b99%3A0xa7c02f96941c3026!2sWestern%20Province!5e0!3m2!1sen!2slk!4v1772380317294!5m2!1sen!2slk" width="100%" height="600" class="map-iframe" title="Our Location Map" allowfullscreen="" loading="lazy"referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d507075.11542172247!2d79.76863826821504!3d6.827553088361815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae252b449969b99%3A0xa7c02f96941c3026!2sWestern%20Province!5e0!3m2!1sen!2slk!4v1772380317294!5m2!1sen!2slk" width="100%" height="600" class="map-iframe" title="Our Location Map" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
 
             <div class="form-overlap-card">
@@ -792,7 +1069,7 @@
                 <h3>Let's Bring Your Vision<br>Into Reality</h3>
                 <p class="form-subtext">Your email address will not be published. Required fields are marked *</p>
                 
-                <form action="https://api.web3forms.com/submit" method="POST" class="custom-form">
+                <form action="https://api.web3forms.com/submit" method="POST" class="custom-form" id="contact-form">
                     <input type="hidden" name="access_key" value="abd9e510-e95a-470b-8867-3f8134b0ad7c">
                     
                     <div class="input-row">
@@ -812,7 +1089,7 @@
                         <textarea name="message" placeholder="Your Comment *" required rows="4" aria-label="Enter your message"></textarea>
                     </div>
                     
-                    <button type="submit" class="btn-primary magnetic-btn form-submit-btn">Get In Touch</button>
+                    <button type="submit" class="btn-primary magnetic-btn form-submit-btn" id="contact-submit-btn">Get In Touch</button>
                 </form>
             </div>
         </div>
@@ -823,29 +1100,32 @@
             <div class="footer-col">
                 <h4>Core Disciplines</h4>
                 <ul>
-                    <li>Distributed Microservices</li>
-                    <li>Low-Level Systems (C++20)</li>
-                    <li>Edge & Serverless Computing</li>
-                    <li>Machine Learning Lakehouses</li>
+                    <li>Zero-Trust AI Agent Security</li>
+                    <li>Offline ONNX &amp; Neural Speech AI</li>
+                    <li>Distributed Microservices &amp; Cloud</li>
+                    <li>C++20 Systems &amp; ESP32 IoT SCADA</li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Contacts</h4>
-                <p>Western Province, Sri Lanka</p>
-                <p><a href="mailto:lochsand2022@gmail.com" class="hover-underline footer-email-link">lochsand2022@gmail.com</a></p>
+                <p>Puwakpitiya, Sri Lanka</p>
+                <p><a href="tel:+94769201156" class="hover-underline footer-email-link">+94 76 920 1156</a></p>
+                <p><a href="mailto:sandanimne01@gmail.com" class="hover-underline footer-email-link">sandanimne01@gmail.com</a></p>
             </div>
             <div class="footer-col">
-                <h4>In Socials</h4>
+                <h4>Live Platforms</h4>
                 <div class="footer-social-pills">
-                    <a href="https://github.com/NimnaOfficial" class="magnetic-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/sandanimne-k-g-l-a276aa34a" class="magnetic-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://csx-pedia.vercel.app" class="magnetic-btn" target="_blank" rel="noopener noreferrer">Research Lab ↗</a>
+                    <a href="https://github.com/NimnaOfficial" class="magnetic-btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://gitlab.com/nimna9c" class="magnetic-btn" target="_blank" rel="noopener noreferrer">GitLab ↗</a>
+                    <a href="https://hyperii.pages.dev/" class="magnetic-btn" target="_blank" rel="noopener noreferrer">HyperII Docs ↗</a>
+                    <a href="https://csx-pedia.vercel.app" class="magnetic-btn" target="_blank" rel="noopener noreferrer">CSx-PEDIA Lab ↗</a>
+                    <a href="https://agentgatex.vercel.app" class="magnetic-btn" target="_blank" rel="noopener noreferrer">AgentGate HUD ↗</a>
                 </div>
             </div>
         </div>
         
         <div class="footer-bottom-bar reveal-up delay-1">
-            <p>Copyright © 2026 K.G.L Sandanimne. All Rights Reserved.</p>
+            <p>Copyright © 2026 K.G.L. Sandanimne. All Rights Reserved.</p>
             <h1 class="footer-massive-logo">SANDANIMNE.</h1>
         </div>
     </footer>
@@ -857,77 +1137,105 @@
 
     <!-- Interactive Resume Modal -->
     <div class="modal-overlay" id="resume-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-card">
+        <div class="modal-card" data-lenis-prevent>
             <button class="modal-close-btn" id="modal-close" aria-label="Close Resume Modal">&times;</button>
             <div class="modal-header">
-                <div class="modal-badge">CURRICULUM VITAE // VERIFIED CANDIDATE</div>
+                <div class="modal-badge">CURRICULUM VITAE // UPDATED DEC 2026</div>
                 <h2 id="modal-title">K. G. L. SANDANIMNE</h2>
-                <p class="modal-subtitle">Software Engineering Student • Distributed Microservices & Low-Level C++20 Architecture</p>
+                <p class="modal-subtitle">Software Engineering Undergraduate • Systems &amp; Full-Stack Developer</p>
                 <div class="modal-meta-row">
-                    <span>[LOC] Avissawella / Western Province, Sri Lanka</span>
-                    <span>[TEL] +94 76 776 5833</span>
+                    <span>[LOC] Puwakpitiya, Sri Lanka</span>
+                    <span>[TEL] +94 76 920 1156</span>
                     <span>[EMAIL] sandanimne01@gmail.com</span>
-                    <span>[EDU] NIBM Colombo (HDSE)</span>
+                    <span>[GIT] NimnaOfficial • nimna9c</span>
                 </div>
             </div>
 
             <div class="modal-body">
                 <div class="modal-section">
-                    <h3>Academic Education</h3>
+                    <h3>Summary</h3>
                     <div class="modal-item">
-                        <div class="modal-item-title">Higher National Diploma in Software Engineering (Cohort DSE 26.1 / HDSE 26.1F)</div>
-                        <div class="modal-item-sub">National Institute of Business Management (NIBM Colombo 07) • 04/2025 – Present</div>
-                        <p>Advancing software engineering expertise with focus on enterprise application development, scalable database architectures, concurrent programming, and cloud integration. Student Registration ID: <code>COHNDSE26.1F-004</code>.</p>
+                        <p>Software Engineering undergraduate at the National Institute of Business Management (NIBM) with hands-on experience building Java/Spring Boot backends, React/TypeScript applications, and Rust/C++ systems projects. Experienced in REST API development, distributed architectures, SQL/NoSQL databases, and AI integration, with a strong interest in backend engineering and systems development.</p>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Education</h3>
+                    <div class="modal-item">
+                        <div class="modal-item-title">Higher National Diploma in Software Engineering</div>
+                        <div class="modal-item-sub">National Institute of Business Management (NIBM Colombo 07) • 04/2026 – Present</div>
+                        <p>Advancing software engineering expertise with a focus on enterprise-level application development, scalable databases, and complex system architecture. Student ID: <code>COHNDSE26.1F-004</code>.</p>
                     </div>
                     <div class="modal-item mt-base">
-                        <div class="modal-item-title">Diploma in Software Engineering (Cohort DSE 25.1)</div>
+                        <div class="modal-item-title">Diploma in Software Engineering</div>
                         <div class="modal-item-sub">National Institute of Business Management (NIBM Colombo 07) • 02/2025 – 02/2026</div>
-                        <p>Intensive curriculum focused on full-stack development, software architecture, 30+ class UML engineering, and database design defended during academic panel evaluations.</p>
+                        <p>Developed and defended database architectures, UML diagrams, and software designs through practical academic evaluations.</p>
                     </div>
                     <div class="modal-item mt-base">
-                        <div class="modal-item-title">Foundation in Computer Science</div>
-                        <div class="modal-item-sub">National Institute of Business Management (NIBM Colombo 07) • 08/2024 – 11/2024</div>
-                        <p>Core programming fundamentals, computer system internals, databases, and software logic.</p>
+                        <div class="modal-item-title">Foundation Course in Software Engineering</div>
+                        <div class="modal-item-sub">National Institute of Business Management (NIBM Colombo) • 08/2024 – 11/2024</div>
+                        <p>Successfully completed the Foundation Course in Software Engineering at the National Institute of Business Management (NIBM).</p>
+                    </div>
+                    <div class="modal-item mt-base">
+                        <div class="modal-item-title">Certificate in Intensive General English &amp; Leadership (50-Day Residential Camp)</div>
+                        <div class="modal-item-sub">British Way English Academy (Nittambuwa, Sri Lanka) • 06/2024 – 07/2024</div>
+                        <p>Completed a 50-day full-time residential English immersion program focused on spoken fluency, listening comprehension, and professional written communication.</p>
                     </div>
                 </div>
 
                 <div class="modal-section">
-                    <h3>Core Technical Competencies</h3>
+                    <h3>Professional Experience</h3>
+                    <div class="modal-item">
+                        <div class="modal-item-title">Associate — MD Computers (Pvt) Ltd</div>
+                        <div class="modal-item-sub">Homagama, Sri Lanka • 08/2024 – 01/2025</div>
+                        <ul class="modal-proj-list">
+                            <li>Assembled, configured, and stress-tested custom desktop PCs, verifying hardware compatibility across CPUs, motherboards, GPUs, memory, and power supplies.</li>
+                            <li>Diagnosed and resolved hardware, BIOS/UEFI, driver, and operating system faults across customer laptops and desktop workstations to minimize repair turnaround times.</li>
+                            <li>Handled component testing, warranty verification, and post-sales technical troubleshooting to maintain high customer satisfaction.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="modal-section">
+                    <h3>Technical Skills &amp; Competencies</h3>
                     <div class="modal-skills-grid">
-                        <div class="skill-category"><strong>Languages:</strong> C++20, Java 17/21, TypeScript, Python 3.11, PHP 8.2, Kotlin, SQL, C#, Scheme</div>
-                        <div class="skill-category"><strong>Architecture:</strong> Distributed Microservices, Spring Cloud Gateway, Eureka, RESTful APIs, Docker, MVC / DAO</div>
-                        <div class="skill-category"><strong>Databases:</strong> Oracle 21c XE, MongoDB Atlas, PostgreSQL, MySQL, Supabase, Cloudflare D1 (Edge SQLite)</div>
-                        <div class="skill-category"><strong>Specialties:</strong> OS Kernel Schedulers, WebGL2 Shaders, Wasmer WASI, PyTorch (SIREN/KAN), Medallion Lakehouse</div>
+                        <div class="skill-category"><strong>Languages:</strong> Java, Python, Rust, C, C++20, JavaScript, TypeScript, Kotlin, C#, Lua, PHP</div>
+                        <div class="skill-category"><strong>Backend &amp; APIs:</strong> Spring Boot, Node.js, FastAPI, PHP, REST API, GraphQL API, gRPC, SOAP API, Choreo IAM</div>
+                        <div class="skill-category"><strong>Frontend &amp; Mobile:</strong> React 19, Next.js 14, HTML5, CSS3, Tailwind CSS, Three.js, WebGL2, Jetpack Compose</div>
+                        <div class="skill-category"><strong>Databases &amp; Tools:</strong> Oracle, MySQL, MongoDB, PostgreSQL, MS SQL Server, MariaDB, Cloudflare D1, Turso libSQL, Docker, Git/GitHub/GitLab, CMake, Cargo, Vite</div>
                     </div>
                 </div>
 
                 <div class="modal-section">
-                    <h3>Key Systems & Project Leadership</h3>
+                    <h3>Key Projects &amp; Systems</h3>
                     <ul class="modal-proj-list">
-                        <li><strong>Software Architecture Lead — Integrated Production & Resource Management:</strong> Directed technical design, 30-class UML diagrams, sequence diagrams, achieving 99.9% uptime and 30% code efficiency gains.</li>
-                        <li><strong>Full-Stack Developer — Lanka Washing System:</strong> Hybrid Java Swing desktop + PHP web portal with real-time shared MySQL synchronization and RESTful backend integration.</li>
-                        <li><strong>Systems & AI Developer — PixMath Studio:</strong> Continuous mathematics to WebGL2 GPU fragment shaders + PyTorch neural equation extraction.</li>
-                        <li><strong>Distributed Systems Engineer — SmartMove Transit:</strong> Multi-tier microservices transit intelligence platform with Oracle 21c and MongoDB Atlas.</li>
-                        <li><strong>Systems Utility Engineer — GhostPort OS:</strong> Native C++20 daemon for zero-copy port reaping and kernel process stasis.</li>
+                        <li><strong>HyperII — Unified Identity-First Communication Protocol (10/2026 – Present):</strong> Designed and led a 12-crate Rust protocol workspace featuring hybrid cryptographic key exchange, authenticated encryption, zero-copy binary framing, anti-replay mechanisms, and a WebAssembly/TypeScript SDK (v3.0.0 GA with Windows installer &amp; CI conformance).</li>
+                        <li><strong>AgentGate — Zero-Trust AI Agent Gateway (12/2026):</strong> Choreo IAM OIDC PKCE + 6-point RS256/ES256 JWKS verification, OpenAPI 3.0.3 API Gateway governance, RBAC, 429 quotas, and React 19 Tactical HUD (<code>agentgatex.vercel.app</code>).</li>
+                        <li><strong>Sinhala ASR &amp; Translation Enterprise Suite (10/2026 – 12/2026):</strong> Offline Whisper + Fused LoRA ONNX Runtime inference pipeline (INT8, VAD, Audio DSP) with native C++20/Lua NLE &amp; VST3 plugins and desktop subtitle tooling.</li>
+                        <li><strong>PixMath Studio (09/2026 – 11/2026):</strong> Distributed mathematical visualization &amp; symbolic recovery platform with WebGL2 GPU rendering, PyTorch SIREN/KAN, RabbitMQ, Redis, and AST validation.</li>
+                        <li><strong>SmartMove — Transport Solutions (10/2026):</strong> Designed the MongoDB document layer (JSON Schema validation, indexing, full-text search) within a Spring Cloud Gateway, Eureka, Oracle PL/SQL, and React microservices platform.</li>
+                        <li><strong>TechFix &amp; AquaIntel IoT v13.0 (08/2026 – 12/2026):</strong> Serverless Cloudflare Workers/D1 Android repair system and Dual-Core FreeRTOS ESP32 + Kotlin Jetpack Compose M3 mobile SCADA capstone.</li>
                     </ul>
                 </div>
 
                 <div class="modal-section">
-                    <h3>Certifications & Academic Reference</h3>
+                    <h3>Memberships, Achievements &amp; Languages</h3>
                     <div class="modal-skills-grid">
                         <div>
-                            <strong>Cisco Networking Academy:</strong> Get Connected (Hardware, Network Configurations, Internet Safety & Digital Literacy).
+                            <strong>IEEE Student Member (08/2026 – Present):</strong> NIBM Student Branch (Global).<br>
+                            <strong>CSSL Student Member (08/2026 – Present):</strong> GenZ Chapter, NIBM Colombo.
                         </div>
                         <div>
-                            <strong>Academic Reference:</strong> Chandula Rajapaksa, Lecturer, National Institute of Business Management (NIBM Colombo).
+                            <strong>IEEEXtreme 20.0 (IEEE):</strong> Global 24-Hour Programming Competition (Team DarkModeDevs — <strong>1,111.73 points</strong>).<br>
+                            <strong>Cisco NetAcad:</strong> Get Connected • <strong>Languages:</strong> English (Proficient), Sinhala (Native/Bilingual).
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="modal-actions">
-                <a href="K_G_L_Sandanimne_FlowCV_Resume_2026-10-28.pdf" download="K_G_L_Sandanimne_Resume.pdf" class="btn-primary magnetic-btn">
-                    Download FlowCV PDF ↓
+                <a href="K_G_L_Sandanimne_ResumeFNL.pdf" download="K_G_L_Sandanimne_ResumeFNL.pdf" class="btn-primary magnetic-btn">
+                    Download Official CV PDF ↓
                 </a>
                 <a href="https://github.com/NimnaOfficial" target="_blank" rel="noopener noreferrer" class="btn-secondary magnetic-btn">
                     GitHub Matrix ↗
