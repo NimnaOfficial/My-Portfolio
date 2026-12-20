@@ -101,6 +101,7 @@
         <div class="nav-links desktop-only" id="nav-links">
             <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
             <a href="#about">About</a>
+            <a href="#proof">Proof Lab</a>
             <a href="#journey">Journey</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Systems</a>
@@ -149,13 +150,14 @@
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
         <div class="mobile-links">
             <a href="#about" class="mobile-link">About</a>
+            <a href="#proof" class="mobile-link">Proof Lab</a>
             <a href="#journey" class="mobile-link">Journey</a>
             <a href="#skills" class="mobile-link">Skills</a>
             <a href="#projects" class="mobile-link">Systems</a>
             <a href="#research" class="mobile-link">Research</a>
             <a href="#contact" class="mobile-link">Contact</a>
-            <button id="mobile-resume-btn" class="mobile-link mobile-action-ghost">View Official CV ↗</button>
-            <a href="#contact" class="mobile-link btn-primary">Let's Talk</a>
+            <button id="mobile-resume-btn" class="mobile-link mobile-action-ghost">Open Official CV ↗</button>
+            <a href="#contact" class="mobile-link btn-primary">Start a project</a>
         </div>
     </div>
 
@@ -185,14 +187,35 @@
                 </div>
             </div>
 
-            <p class="subtitle reveal-up delay-1">
+            <p class="subtitle reveal-up delay-1" id="hero-subtitle">
                 Software Engineering undergraduate building memory-safe binary protocols, fail-closed AI identity boundaries, offline speech inference engines, embedded robotics, and high-throughput full-stack architectures.
             </p>
 
+            <!-- Adaptive Visitor Lens Switcher (Customer-First Personalization) -->
+            <div class="audience-lens-block reveal-up delay-2">
+                <div class="lens-bar-row">
+                    <span class="lens-label">TAILOR VIEW</span>
+                    <div class="tab-bar-wrap lens-tabs" id="audience-lens" role="tablist" aria-label="Tailor portfolio view by visitor role" data-sliding-group>
+                        <span class="sliding-bar" aria-hidden="true"></span>
+                        <button type="button" class="tab-btn lens-btn active" role="tab" aria-selected="true" data-lens="all">All disciplines</button>
+                        <button type="button" class="tab-btn lens-btn" role="tab" aria-selected="false" data-lens="client">Clients &amp; founders</button>
+                        <button type="button" class="tab-btn lens-btn" role="tab" aria-selected="false" data-lens="tech">Tech leads &amp; CTOs</button>
+                        <button type="button" class="tab-btn lens-btn" role="tab" aria-selected="false" data-lens="research">Research &amp; R&amp;D</button>
+                    </div>
+                </div>
+                <div class="lens-signals" id="lens-signals" aria-live="polite">
+                    <span class="lens-signal-item"><strong>12-crate Rust</strong> post-quantum protocol (v3.0.0 GA)</span>
+                    <span class="lens-sep" aria-hidden="true">·</span>
+                    <span class="lens-signal-item"><strong>7+ live deployments</strong> across Vercel, Cloudflare &amp; Wasmer</span>
+                    <span class="lens-sep" aria-hidden="true">·</span>
+                    <span class="lens-signal-item"><strong>0.00% CER/WER</strong> air-gapped INT8 ONNX speech AI</span>
+                </div>
+            </div>
+
             <div class="hero-actions reveal-up delay-2">
-                <a href="#projects" class="btn-primary magnetic-btn">Explore Systems ↗</a>
-                <button type="button" class="hero-text-action" id="hero-resume-btn">Curriculum Vitae ↗</button>
-                <a href="https://github.com/NimnaOfficial" target="_blank" rel="noopener noreferrer" class="hero-text-action">GitHub ↗</a>
+                <a href="#proof" class="btn-primary magnetic-btn" id="hero-primary-cta">Inspect live proof lab ↗</a>
+                <a href="#projects" class="hero-text-action">Explore 13 systems ↗</a>
+                <button type="button" class="hero-text-action" id="hero-resume-btn">Open official CV ↗</button>
                 <button type="button" class="hero-text-action hero-cmd-trigger" id="hero-cmd-btn">Command <kbd>⌘K</kbd></button>
             </div>
         </div>
@@ -242,6 +265,258 @@
                 <span class="metric-desc">Active Student Member (NIBM)</span>
             </div>
         </div>
+    </section>
+
+    <!-- =========================================================
+         2B. INTERACTIVE LIVE ARCHITECTURE PROOF LAB (DATA PICTURES)
+         ========================================================= -->
+    <section id="proof" class="proof-lab container section-padding">
+        <div class="section-intro reveal-up">
+            <div>
+                <span class="section-index">01B // LIVE ARCHITECTURE PROOF</span>
+                <h2 class="section-title">Inspect the Engineering,<br>Not Just the Claims.</h2>
+            </div>
+            <p class="section-subtext">
+                Run real architectural traces and inspect measured system figures from shipped repositories—post-quantum wire framing, offline ONNX quantization curves, and fail-closed AI policy enforcement.
+            </p>
+        </div>
+
+        <!-- Borderless Sliding-Underline Architecture Selector -->
+        <div class="proof-toolbar reveal-up">
+            <div class="tab-bar-wrap proof-tabs" id="proof-tabs" role="tablist" aria-label="Select live system architecture trace" data-sliding-group>
+                <span class="sliding-bar" aria-hidden="true"></span>
+                <button type="button" class="tab-btn proof-tab-btn active" role="tab" aria-selected="true" aria-controls="proof-panel-hyperii" data-proof="hyperii">01 · HyperII v3.0 Wire</button>
+                <button type="button" class="tab-btn proof-tab-btn" role="tab" aria-selected="false" aria-controls="proof-panel-asr" data-proof="asr">02 · Sinhala ASR ONNX</button>
+                <button type="button" class="tab-btn proof-tab-btn" role="tab" aria-selected="false" aria-controls="proof-panel-agentgate" data-proof="agentgate">03 · AgentGate Policy</button>
+            </div>
+        </div>
+
+        <!-- PANEL 1: HYPERII v3.0 POST-QUANTUM WIRE HANDSHAKE -->
+        <figure class="proof-panel active reveal-up delay-1" id="proof-panel-hyperii" role="tabpanel" data-picture>
+            <figcaption class="proof-header">
+                <div class="proof-headline-group">
+                    <span class="proof-kicker">VERIFIED SYSTEM TRACE // CRATES.IO &amp; NPM V3.0.0 GA</span>
+                    <h3>Zero-Copy Post-Quantum Frame &amp; AI Taint Barrier</h3>
+                    <p>Every HyperII packet traverses hybrid ML-KEM-768 + X25519 key agreement, authenticated ChaCha20-Poly1305 framing, 64-packet anti-replay with BLAKE3 FLIP idempotency, and wire-level AI provenance isolation before delivery.</p>
+                </div>
+                <div class="proof-controls">
+                    <button type="button" class="btn-primary magnetic-btn" id="run-hyperii-trace">Run handshake trace ↗</button>
+                    <a href="https://hyperii.pages.dev/" target="_blank" rel="noopener noreferrer" class="hero-text-action">Open protocol docs ↗</a>
+                </div>
+            </figcaption>
+
+            <div class="proof-stage">
+                <svg class="trace-svg" id="hyperii-svg" viewBox="0 0 960 220" role="img" aria-label="HyperII v3.0 five-stage post-quantum wire pipeline from WASM client to verified sink">
+                    <defs>
+                        <linearGradient id="hyperii-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#8b5cf6"/>
+                            <stop offset="50%" stop-color="#22d3ee"/>
+                            <stop offset="100%" stop-color="#f472b6"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Base wire track -->
+                    <line x1="86" y1="96" x2="874" y2="96" class="svg-rail"/>
+                    <!-- Animated active signal wire -->
+                    <line x1="86" y1="96" x2="874" y2="96" class="svg-rail-active" id="hyperii-wire-fill" stroke="url(#hyperii-beam)"/>
+                    <!-- Traveling packet beacon -->
+                    <circle cx="86" cy="96" r="7" class="svg-packet" id="hyperii-packet"/>
+
+                    <!-- 5 Pipeline Nodes -->
+                    <g class="svg-node active" data-stage="0" transform="translate(86,96)">
+                        <circle r="22" class="svg-node-halo"/>
+                        <circle r="7" class="svg-node-core"/>
+                        <text y="-36" text-anchor="middle" class="svg-label-top">STAGE 01</text>
+                        <text y="44" text-anchor="middle" class="svg-label-main">WASM / TS SDK</text>
+                        <text y="64" text-anchor="middle" class="svg-label-sub">@hyperii/client</text>
+                    </g>
+                    <g class="svg-node" data-stage="1" transform="translate(283,96)">
+                        <circle r="22" class="svg-node-halo"/>
+                        <circle r="7" class="svg-node-core"/>
+                        <text y="-36" text-anchor="middle" class="svg-label-top">STAGE 02</text>
+                        <text y="44" text-anchor="middle" class="svg-label-main">X-Wing KEM</text>
+                        <text y="64" text-anchor="middle" class="svg-label-sub">ML-KEM-768 + X25519</text>
+                    </g>
+                    <g class="svg-node" data-stage="2" transform="translate(480,96)">
+                        <circle r="22" class="svg-node-halo"/>
+                        <circle r="7" class="svg-node-core"/>
+                        <text y="-36" text-anchor="middle" class="svg-label-top">STAGE 03</text>
+                        <text y="44" text-anchor="middle" class="svg-label-main">AEAD Frame</text>
+                        <text y="64" text-anchor="middle" class="svg-label-sub">ChaCha20-Poly1305</text>
+                    </g>
+                    <g class="svg-node" data-stage="3" transform="translate(677,96)">
+                        <circle r="22" class="svg-node-halo"/>
+                        <circle r="7" class="svg-node-core"/>
+                        <text y="-36" text-anchor="middle" class="svg-label-top">STAGE 04</text>
+                        <text y="44" text-anchor="middle" class="svg-label-main">Anti-Replay</text>
+                        <text y="64" text-anchor="middle" class="svg-label-sub">64-Pkt + BLAKE3 FLIP</text>
+                    </g>
+                    <g class="svg-node" data-stage="4" transform="translate(874,96)">
+                        <circle r="22" class="svg-node-halo"/>
+                        <circle r="7" class="svg-node-core"/>
+                        <text y="-36" text-anchor="middle" class="svg-label-top">STAGE 05</text>
+                        <text y="44" text-anchor="middle" class="svg-label-main">Taint Barrier</text>
+                        <text y="64" text-anchor="middle" class="svg-label-sub">Capability Verified</text>
+                    </g>
+                </svg>
+
+                <div class="proof-readout-strip">
+                    <div class="proof-live-status" id="hyperii-status" aria-live="polite">
+                        READY // Select "Run handshake trace" to step a live frame through all 5 protocol gates.
+                    </div>
+                    <div class="proof-facts">
+                        <span class="tabular-num"><strong>12</strong> Rust Crates</span>
+                        <span class="tabular-num"><strong>SLSA L3</strong> Build Provenance</span>
+                        <span class="tabular-num"><strong>Zero-Copy</strong> Binary Wire</span>
+                    </div>
+                </div>
+            </div>
+        </figure>
+
+        <!-- PANEL 2: SINHALA ASR 6-ROUND CURRICULUM & INT8 QUANTIZATION DATA PICTURE -->
+        <figure class="proof-panel" id="proof-panel-asr" role="tabpanel" hidden data-picture>
+            <figcaption class="proof-header">
+                <div class="proof-headline-group">
+                    <span class="proof-kicker">VERIFIED BENCHMARK DATA PICTURE // V1.0-GOLD AIR-GAPPED</span>
+                    <h3>6-Round Whisper + LoRA Loss Convergence &amp; INT8 Edge Footprint</h3>
+                    <p>Progressive curriculum training drove validation loss from <strong>1.5096 down to 0.1225</strong> with <strong>0.00% CER/WER</strong> on target domain audio, then quantized to a 90.5 MB INT8 ONNX model running at 0.18x CPU RTF and 2.48 &mu;s VST3 DSP latency.</p>
+                </div>
+                <div class="proof-controls">
+                    <a href="https://github.com/NimnaOfficial/Sinhala-asr-plugin" target="_blank" rel="noopener noreferrer" class="btn-primary magnetic-btn">Inspect ASR repository ↗</a>
+                </div>
+            </figcaption>
+
+            <div class="proof-stage asr-stage-grid">
+                <!-- Real Data Picture: Measured Loss Convergence SVG (Direct Labels, No Legend) -->
+                <div class="data-pic-wrap">
+                    <div class="data-pic-title">CURRICULUM TRAINING LOSS (ROUND 1 &rarr; ROUND 6 · MEASURED ENDPOINTS)</div>
+                    <svg class="curve-svg" viewBox="0 0 600 230" role="img" aria-label="Curriculum training loss decreasing from 1.5096 in round 1 to 0.1225 in round 6">
+                        <defs>
+                            <linearGradient id="asr-area" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.28"/>
+                                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="asr-line" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#8b5cf6"/>
+                                <stop offset="60%" stop-color="#22d3ee"/>
+                                <stop offset="100%" stop-color="#34d399"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Quiet horizontal reference hairlines -->
+                        <line x1="48" y1="34" x2="540" y2="34" class="svg-grid"/>
+                        <line x1="48" y1="110" x2="540" y2="110" class="svg-grid"/>
+                        <line x1="48" y1="186" x2="540" y2="186" class="svg-grid"/>
+
+                        <text x="40" y="38" text-anchor="end" class="svg-axis-label">1.6</text>
+                        <text x="40" y="114" text-anchor="end" class="svg-axis-label">0.8</text>
+                        <text x="40" y="190" text-anchor="end" class="svg-axis-label">0.0</text>
+
+                        <!-- Area under curve -->
+                        <path d="M 64 42 C 145 78, 225 126, 304 148 C 384 166, 456 172, 524 174 L 524 186 L 64 186 Z" fill="url(#asr-area)"/>
+                        <!-- Emphasized 3px convergence trace -->
+                        <path d="M 64 42 C 145 78, 225 126, 304 148 C 384 166, 456 172, 524 174" fill="none" stroke="url(#asr-line)" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Endpoint anchors with direct labels -->
+                        <circle cx="64" cy="42" r="5.5" fill="#a78bfa"/>
+                        <text x="76" y="36" class="svg-direct-val">1.5096 (Round 1)</text>
+
+                        <circle cx="524" cy="174" r="6" fill="#34d399"/>
+                        <text x="524" y="156" text-anchor="end" class="svg-direct-accent">0.1225 · 0.00% CER/WER</text>
+
+                        <!-- X-axis round ticks -->
+                        <text x="64" y="210" text-anchor="middle" class="svg-axis-label">R1</text>
+                        <text x="156" y="210" text-anchor="middle" class="svg-axis-label">R2</text>
+                        <text x="248" y="210" text-anchor="middle" class="svg-axis-label">R3</text>
+                        <text x="340" y="210" text-anchor="middle" class="svg-axis-label">R4</text>
+                        <text x="432" y="210" text-anchor="middle" class="svg-axis-label">R5</text>
+                        <text x="524" y="210" text-anchor="middle" class="svg-axis-label">R6 Final</text>
+                    </svg>
+                </div>
+
+                <!-- Proportional Speed & Footprint Meters (Real Verified Measurements) -->
+                <div class="asr-meters">
+                    <div class="meter-row">
+                        <div class="meter-head">
+                            <span>CPU Real-Time Factor (RTF)</span>
+                            <strong class="tabular-num">0.18x (5.5x faster than real-time)</strong>
+                        </div>
+                        <div class="meter-rail"><span class="meter-fill" style="width: 18%"></span></div>
+                        <span class="meter-note">Budget limit: 1.00x real-time audio</span>
+                    </div>
+                    <div class="meter-row">
+                        <div class="meter-head">
+                            <span>Quantized INT8 ONNX Footprint</span>
+                            <strong class="tabular-num">90.5 MB (Air-Gapped)</strong>
+                        </div>
+                        <div class="meter-rail"><span class="meter-fill meter-cyan" style="width: 34%"></span></div>
+                        <span class="meter-note">Zero external API calls · Local CPU/GPU</span>
+                    </div>
+                    <div class="meter-row">
+                        <div class="meter-head">
+                            <span>Native C++20 VST3 Audio DSP</span>
+                            <strong class="tabular-num">2.48 &mu;s / buffer</strong>
+                        </div>
+                        <div class="meter-rail"><span class="meter-fill meter-emerald" style="width: 12%"></span></div>
+                        <span class="meter-note">Ships for DaVinci OpenFX, Premiere, OBS &amp; DAW VST3</span>
+                    </div>
+                </div>
+            </div>
+        </figure>
+
+        <!-- PANEL 3: AGENTGATE ZERO-TRUST FAIL-CLOSED POLICY SIMULATOR -->
+        <figure class="proof-panel" id="proof-panel-agentgate" role="tabpanel" hidden data-picture>
+            <figcaption class="proof-header">
+                <div class="proof-headline-group">
+                    <span class="proof-kicker">INTERACTIVE SECURITY BOUNDARY // CHOREO IAM + RS256 JWKS</span>
+                    <h3>Fail-Closed AI Agent Execution Gate</h3>
+                    <p>Toggle an authorized agent tool call against a spoofed or over-quota prompt-injection attempt to see how AgentGate enforces 6-point OIDC/JWKS verification, risk-tiered RBAC, and isolated forensic logging.</p>
+                </div>
+                <div class="proof-controls">
+                    <button type="button" class="btn-primary magnetic-btn" id="sim-agent-allow">Simulate authorized call</button>
+                    <button type="button" class="hero-text-action sim-threat-btn" id="sim-agent-block">Simulate blocked threat ↗</button>
+                </div>
+            </figcaption>
+
+            <div class="proof-stage">
+                <div class="gate-pipeline" id="agentgate-pipeline" data-mode="allow">
+                    <div class="gate-step passed" data-gate="0">
+                        <span class="gate-idx tabular-num">01</span>
+                        <span class="gate-name">OIDC / PKCE Token</span>
+                        <span class="gate-verdict">Choreo IAM Issued</span>
+                    </div>
+                    <div class="gate-step passed" data-gate="1">
+                        <span class="gate-idx tabular-num">02</span>
+                        <span class="gate-name">6-Point JWKS Verify</span>
+                        <span class="gate-verdict">RS256 Signature Valid</span>
+                    </div>
+                    <div class="gate-step passed" data-gate="2">
+                        <span class="gate-idx tabular-num">03</span>
+                        <span class="gate-name">Risk-Tiered RBAC</span>
+                        <span class="gate-verdict">Scope Allowed</span>
+                    </div>
+                    <div class="gate-step passed" data-gate="3">
+                        <span class="gate-idx tabular-num">04</span>
+                        <span class="gate-name">Sliding 429 Quota</span>
+                        <span class="gate-verdict">14 / 60 req/min</span>
+                    </div>
+                    <div class="gate-step passed" data-gate="4">
+                        <span class="gate-idx tabular-num">05</span>
+                        <span class="gate-name">Tool Execution + Audit</span>
+                        <span class="gate-verdict">200 OK · Logged</span>
+                    </div>
+                </div>
+
+                <div class="proof-readout-strip">
+                    <div class="proof-live-status" id="agentgate-status" aria-live="polite">
+                        AUTHORIZED // 200 OK — Valid RS256 OIDC token cleared all 5 Zero-Trust gates; forensic trace recorded.
+                    </div>
+                    <div class="proof-facts">
+                        <span><strong>Non-Root</strong> UID 10001 Docker</span>
+                        <span><strong>OpenAPI 3.0.3</strong> Gateway</span>
+                        <a href="https://agentgatex.vercel.app" target="_blank" rel="noopener noreferrer" class="hover-underline">Launch Live 3D HUD ↗</a>
+                    </div>
+                </div>
+            </div>
+        </figure>
     </section>
 
     <!-- =========================================================
@@ -1032,6 +1307,47 @@
             </div>
         </div>
 
+        <!-- Interactive Client Project Scope & Architecture Fit Blueprint -->
+        <div class="container scope-blueprint reveal-up" id="scope-builder">
+            <div class="scope-header">
+                <span class="section-index">INTERACTIVE PROJECT SCOPER // ZERO GUESSWORK</span>
+                <h3>Match Your Need to a Proven Stack</h3>
+            </div>
+
+            <div class="scope-grid">
+                <div class="scope-controls">
+                    <div class="scope-group">
+                        <span class="scope-group-label">1. WHAT ARE YOU BUILDING OR HIRING FOR?</span>
+                        <div class="scope-options" id="scope-tracks">
+                            <button type="button" class="scope-chip active" aria-pressed="true" data-track="fullstack">Full-Stack Web / SaaS</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-track="backend">Backend &amp; Microservices</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-track="systems">Systems / Rust / C++</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-track="ai">AI &amp; Neural Pipelines</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-track="iot">Embedded IoT &amp; Mobile</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-track="role">Internship / Engineering Role</button>
+                        </div>
+                    </div>
+
+                    <div class="scope-group">
+                        <span class="scope-group-label">2. TARGET HORIZON</span>
+                        <div class="scope-options" id="scope-horizons">
+                            <button type="button" class="scope-chip active" aria-pressed="true" data-horizon="sprint">Focused Sprint (1–2 wks)</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-horizon="build">End-to-End Build (1–2 mos)</button>
+                            <button type="button" class="scope-chip" aria-pressed="false" data-horizon="longterm">Long-Term / Team Role</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scope-output" id="scope-output" aria-live="polite">
+                    <span class="scope-out-kicker">RECOMMENDED BLUEPRINT</span>
+                    <h4 id="scope-title">Production Full-Stack Web &amp; Edge SaaS</h4>
+                    <p id="scope-desc">React 19 / Next.js 14 or Vanilla ES6+ frontend paired with TypeScript, Spring Boot / Node.js APIs, PostgreSQL or Turso Edge DB, and CI/CD deployment.</p>
+                    <div class="scope-ref" id="scope-ref">Shipped proof: CSx-PEDIA · AnyGPA WASI · AgentGate HUD</div>
+                    <button type="button" class="hero-text-action scope-prefill-btn" id="scope-prefill-btn">Pre-fill brief into message ↓</button>
+                </div>
+            </div>
+        </div>
+
         <div class="map-form-container reveal-up delay-1">
             <div class="map-wrapper">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d507075.11542172247!2d79.76863826821504!3d6.827553088361815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae252b449969b99%3A0xa7c02f96941c3026!2sWestern%20Province!5e0!3m2!1sen!2slk!4v1772380317294!5m2!1sen!2slk" width="100%" height="560" class="map-iframe" title="Western Province Sri Lanka Location Map" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -1039,37 +1355,39 @@
 
             <div class="form-open-stage">
                 <h3>Start a Conversation</h3>
-                <p class="form-subtext">Direct encrypted transmission. Required fields are marked *</p>
+                <p class="form-subtext">Direct response within 24 hours (IST). Fields marked * are required.</p>
                 
-                <form action="https://api.web3forms.com/submit" method="POST" class="custom-form" id="contact-form">
+                <form action="https://api.web3forms.com/submit" method="POST" class="custom-form" id="contact-form" novalidate>
                     <input type="hidden" name="access_key" value="abd9e510-e95a-470b-8867-3f8134b0ad7c">
                     
                     <div class="input-row">
                         <div class="input-group">
-                            <label for="contact-name" class="sr-only">Your Name</label>
-                            <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Your Name *" required>
+                            <label for="contact-name" class="field-label">Full name *</label>
+                            <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Alex Perera" required>
                             <span class="input-beam" aria-hidden="true"></span>
                         </div>
                         <div class="input-group">
-                            <label for="contact-email" class="sr-only">Your Email</label>
-                            <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="Your Email *" required>
+                            <label for="contact-email" class="field-label">Work or personal email *</label>
+                            <input type="email" id="contact-email" name="email" autocomplete="email" placeholder="alex@company.com" required>
                             <span class="input-beam" aria-hidden="true"></span>
                         </div>
                     </div>
                     
                     <div class="input-group">
-                        <label for="contact-website" class="sr-only">Website or Portfolio Link</label>
-                        <input type="url" id="contact-website" name="website" autocomplete="url" placeholder="Website / Project Link (Optional)">
+                        <label for="contact-website" class="field-label">Company, repo, or project URL (optional)</label>
+                        <input type="url" id="contact-website" name="website" autocomplete="url" placeholder="https://yourcompany.com">
                         <span class="input-beam" aria-hidden="true"></span>
                     </div>
                     
                     <div class="input-group">
-                        <label for="contact-message" class="sr-only">Your Message</label>
-                        <textarea id="contact-message" name="message" placeholder="Tell me about your project or role *" required rows="4"></textarea>
+                        <label for="contact-message" class="field-label">Project goals, role details, or timeline *</label>
+                        <textarea id="contact-message" name="message" placeholder="Share what you are building, target timeline, or the engineering role..." required rows="4"></textarea>
                         <span class="input-beam" aria-hidden="true"></span>
                     </div>
+
+                    <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
                     
-                    <button type="submit" class="btn-primary magnetic-btn form-submit-btn" id="contact-submit-btn">Send Transmission ↗</button>
+                    <button type="submit" class="btn-primary magnetic-btn form-submit-btn" id="contact-submit-btn">Send message ↗</button>
                 </form>
             </div>
         </div>

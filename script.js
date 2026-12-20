@@ -1155,17 +1155,498 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // =========================================================
-  // 16. WEB3FORMS ASYNC TRANSMISSION FORM
+  // 16. ADAPTIVE VISITOR LENS ENGINE (#audience-lens)
+  // =========================================================
+  const lensGroup = document.getElementById("audience-lens");
+  const lensButtons = Array.from(document.querySelectorAll(".lens-btn"));
+  const heroSubtitle = document.getElementById("hero-subtitle");
+  const lensSignals = document.getElementById("lens-signals");
+  const heroPrimaryCta = document.getElementById("hero-primary-cta");
+
+  const lensProfiles = {
+    all: {
+      subtitle:
+        "Software Engineering undergraduate building memory-safe binary protocols, fail-closed AI identity boundaries, offline speech inference engines, embedded robotics, and high-throughput full-stack architectures.",
+      signals: [
+        "<strong>12-crate Rust</strong> post-quantum protocol (v3.0.0 GA)",
+        "<strong>7+ live deployments</strong> across Vercel, Cloudflare &amp; Wasmer",
+        "<strong>0.00% CER/WER</strong> air-gapped INT8 ONNX speech AI",
+      ],
+      ctaLabel: "Inspect live proof lab ↗",
+      ctaHref: "#proof",
+      proofTab: "hyperii",
+      projectIndex: 0,
+      toast: "VIEW // ALL ENGINEERING DISCIPLINES",
+    },
+    client: {
+      subtitle:
+        "I take products from architecture to live deployment—shipping fast full-stack web apps, zero-trust APIs, native Android tools, and IoT systems with clean code, clear milestones, and under-24h response times.",
+      signals: [
+        "<strong>7+ shipped web &amp; edge systems</strong> ready to inspect live",
+        "<strong>End-to-end delivery</strong> from database schema to deployed UI",
+        "<strong>Direct response &lt; 24h IST</strong> via scope brief or email",
+      ],
+      ctaLabel: "Scope your project ↓",
+      ctaHref: "#scope-builder",
+      proofTab: "agentgate",
+      projectIndex: 1,
+      toast: "VIEW // TAILORED FOR CLIENTS & FOUNDERS",
+    },
+    tech: {
+      subtitle:
+        "Systems-minded engineer comfortable across the entire stack—from X-Wing post-quantum Rust crates, C++20 OS kernel &amp; VST3 DSP hooks, and Dual-Core ESP32 FreeRTOS to Spring Cloud microservices and RS256 JWKS gateways.",
+      signals: [
+        "<strong>SLSA Level 3 CI</strong> &amp; 12-crate Rust workspace on crates.io",
+        "<strong>IEEEXtreme 20.0</strong> global score 1,111.73 pts (IEEE · CSSL)",
+        "<strong>Quad-Protocol</strong> REST, GraphQL, gRPC-Web &amp; SOAP 1.2",
+      ],
+      ctaLabel: "Run live architecture traces ↗",
+      ctaHref: "#proof",
+      proofTab: "hyperii",
+      projectIndex: 0,
+      toast: "VIEW // TAILORED FOR TECH LEADS & CTOS",
+    },
+    research: {
+      subtitle:
+        "Bridging empirical computing science and production engineering—spanning 6-round curriculum Whisper+LoRA INT8 quantization, PyTorch SIREN/KAN symbolic extraction, cognitive security NLP, and N = 322 SPSS regression.",
+      signals: [
+        "<strong>0.1225 loss · 90.5 MB</strong> offline INT8 ONNX speech engine",
+        "<strong>R² = 0.518 (p &lt; 0.001)</strong> 32-page NIBM empirical study",
+        "<strong>CSx-PEDIA</strong> live cybersecurity research platform",
+      ],
+      ctaLabel: "Explore CSx-PEDIA research ↗",
+      ctaHref: "#research",
+      proofTab: "asr",
+      projectIndex: 2,
+      toast: "VIEW // TAILORED FOR RESEARCH & R&D",
+    },
+  };
+
+  let lensSwapTimer = null;
+
+  function applyVisitorLens(lensKey, notify = true) {
+    const profile = lensProfiles[lensKey];
+    if (!profile) return;
+
+    lensButtons.forEach((btn) => {
+      const active = btn.getAttribute("data-lens") === lensKey;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    positionSlidingBar(lensGroup);
+
+    clearTimeout(lensSwapTimer);
+    if (!prefersReducedMotion) {
+      if (heroSubtitle) heroSubtitle.classList.add("lens-swap-out");
+      if (lensSignals) lensSignals.classList.add("lens-swap-out");
+    }
+
+    const commitSwap = () => {
+      if (heroSubtitle) heroSubtitle.innerHTML = profile.subtitle;
+      if (lensSignals) {
+        lensSignals.innerHTML = profile.signals
+          .map((s) => `<span class="lens-signal-item">${s}</span>`)
+          .join('<span class="lens-sep" aria-hidden="true">·</span>');
+      }
+      if (heroPrimaryCta) {
+        heroPrimaryCta.textContent = profile.ctaLabel;
+        heroPrimaryCta.setAttribute("href", profile.ctaHref);
+      }
+      if (heroSubtitle) heroSubtitle.classList.remove("lens-swap-out");
+      if (lensSignals) lensSignals.classList.remove("lens-swap-out");
+    };
+
+    if (prefersReducedMotion) {
+      commitSwap();
+    } else {
+      lensSwapTimer = setTimeout(commitSwap, 160);
+    }
+
+    if (typeof activateProofTab === "function" && profile.proofTab) {
+      activateProofTab(profile.proofTab, false);
+    }
+    if (typeof selectProject === "function" && typeof profile.projectIndex === "number") {
+      selectProject(profile.projectIndex, { skipScrollThumb: true });
+    }
+    if (notify) showToast(profile.toast);
+  }
+
+  lensButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      applyVisitorLens(btn.getAttribute("data-lens"), true);
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx =
+          e.key === "ArrowRight"
+            ? (idx + 1) % lensButtons.length
+            : (idx - 1 + lensButtons.length) % lensButtons.length;
+        lensButtons[nextIdx].focus();
+        applyVisitorLens(lensButtons[nextIdx].getAttribute("data-lens"), true);
+      }
+    });
+  });
+
+  // =========================================================
+  // 16B. INTERACTIVE LIVE ARCHITECTURE PROOF LAB (#proof)
+  // =========================================================
+  const proofSection = document.getElementById("proof");
+  const proofTabsGroup = document.getElementById("proof-tabs");
+  const proofTabBtns = Array.from(document.querySelectorAll(".proof-tab-btn"));
+  const proofPanels = {
+    hyperii: document.getElementById("proof-panel-hyperii"),
+    asr: document.getElementById("proof-panel-asr"),
+    agentgate: document.getElementById("proof-panel-agentgate"),
+  };
+
+  function activateProofTab(key, notify = false) {
+    if (!proofPanels[key]) return;
+    proofTabBtns.forEach((btn) => {
+      const isTarget = btn.getAttribute("data-proof") === key;
+      btn.classList.toggle("active", isTarget);
+      btn.setAttribute("aria-selected", String(isTarget));
+    });
+    Object.entries(proofPanels).forEach(([panelKey, panelEl]) => {
+      if (!panelEl) return;
+      const show = panelKey === key;
+      panelEl.hidden = !show;
+      panelEl.classList.toggle("active", show);
+    });
+    positionSlidingBar(proofTabsGroup);
+    if (notify) {
+      showToast(`PROOF LAB // ${key.toUpperCase()} ARCHITECTURE`);
+    }
+  }
+
+  proofTabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      activateProofTab(btn.getAttribute("data-proof"), true);
+    });
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nextIdx =
+          e.key === "ArrowRight"
+            ? (idx + 1) % proofTabBtns.length
+            : (idx - 1 + proofTabBtns.length) % proofTabBtns.length;
+        proofTabBtns[nextIdx].focus();
+        activateProofTab(proofTabBtns[nextIdx].getAttribute("data-proof"), true);
+      }
+    });
+  });
+
+  // HyperII v3.0 5-Stage Post-Quantum Wire Handshake Tracer
+  const runHyperiiBtn = document.getElementById("run-hyperii-trace");
+  const hyperiiWireFill = document.getElementById("hyperii-wire-fill");
+  const hyperiiPacket = document.getElementById("hyperii-packet");
+  const hyperiiStatus = document.getElementById("hyperii-status");
+  const hyperiiNodes = Array.from(
+    document.querySelectorAll("#hyperii-svg .svg-node")
+  );
+  let hyperiiTimers = [];
+  let hyperiiAutoRan = false;
+
+  const hyperiiStages = [
+    {
+      cx: 86,
+      offset: 788,
+      msg: "STAGE 01 // @hyperii/client WASM SDK serialized zero-copy binary header.",
+    },
+    {
+      cx: 283,
+      offset: 591,
+      msg: "STAGE 02 // X-Wing Hybrid KEM completed ML-KEM-768 + X25519 shared secret.",
+    },
+    {
+      cx: 480,
+      offset: 394,
+      msg: "STAGE 03 // ChaCha20-Poly1305 AEAD sealed frame payload & auth tag.",
+    },
+    {
+      cx: 677,
+      offset: 197,
+      msg: "STAGE 04 // 64-packet sliding window & BLAKE3 FLIP verified non-replay.",
+    },
+    {
+      cx: 874,
+      offset: 0,
+      msg: "VERIFIED // Capability token & AI Tainted provenance barrier cleared (SLSA L3).",
+    },
+  ];
+
+  function runHyperiiTrace() {
+    hyperiiTimers.forEach(clearTimeout);
+    hyperiiTimers = [];
+    if (!hyperiiWireFill || !hyperiiPacket || !hyperiiStatus) return;
+
+    hyperiiStatus.classList.remove("status-ok", "status-blocked");
+    hyperiiNodes.forEach((n) =>
+      n.classList.remove("active", "passed", "final-ok")
+    );
+
+    if (prefersReducedMotion) {
+      hyperiiWireFill.style.strokeDashoffset = "0";
+      hyperiiPacket.setAttribute("cx", "874");
+      hyperiiPacket.classList.add("active");
+      hyperiiNodes.forEach((n, i) => {
+        n.classList.add("passed");
+        if (i === 4) n.classList.add("final-ok");
+      });
+      hyperiiStatus.textContent = hyperiiStages[4].msg;
+      hyperiiStatus.classList.add("status-ok");
+      return;
+    }
+
+    hyperiiPacket.classList.add("active");
+    hyperiiStages.forEach((stage, i) => {
+      const timer = setTimeout(() => {
+        hyperiiWireFill.style.strokeDashoffset = String(stage.offset);
+        hyperiiPacket.setAttribute("cx", String(stage.cx));
+        hyperiiNodes.forEach((node, nIdx) => {
+          node.classList.toggle("passed", nIdx < i);
+          node.classList.toggle("active", nIdx === i);
+          node.classList.toggle("final-ok", i === 4 && nIdx === 4);
+        });
+        hyperiiStatus.textContent = stage.msg;
+        if (i === 4) {
+          hyperiiStatus.classList.add("status-ok");
+        }
+      }, i * 420);
+      hyperiiTimers.push(timer);
+    });
+  }
+
+  if (runHyperiiBtn) {
+    runHyperiiBtn.addEventListener("click", runHyperiiTrace);
+  }
+
+  // Trigger one organic handshake trace the first time Proof Lab scrolls into view
+  if (proofSection && "IntersectionObserver" in window && !prefersReducedMotion) {
+    const proofObs = new IntersectionObserver(
+      (entries, obs) => {
+        if (!hyperiiAutoRan && entries.some((e) => e.isIntersecting)) {
+          hyperiiAutoRan = true;
+          runHyperiiTrace();
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    proofObs.observe(proofSection);
+  }
+
+  // AgentGate Zero-Trust Fail-Closed Policy Simulator
+  const simAllowBtn = document.getElementById("sim-agent-allow");
+  const simBlockBtn = document.getElementById("sim-agent-block");
+  const agentPipeline = document.getElementById("agentgate-pipeline");
+  const agentStatus = document.getElementById("agentgate-status");
+  const gateSteps = Array.from(
+    document.querySelectorAll("#agentgate-pipeline .gate-step")
+  );
+
+  function runAgentGateSim(mode) {
+    if (!agentPipeline || !agentStatus || gateSteps.length < 5) return;
+    agentPipeline.setAttribute("data-mode", mode);
+    agentStatus.classList.remove("status-ok", "status-blocked");
+
+    const allowVerdicts = [
+      "Choreo IAM Issued",
+      "RS256 Signature Valid",
+      "Scope Allowed",
+      "14 / 60 req/min",
+      "200 OK · Logged",
+    ];
+    const blockVerdicts = [
+      "Token Present",
+      "RS256 Signature Valid",
+      "403 DENIED · Escalation",
+      "Halted · Fail-Closed",
+      "Quarantined · Audited",
+    ];
+
+    gateSteps.forEach((step, idx) => {
+      const verdictEl = step.querySelector(".gate-verdict");
+      step.classList.remove("passed", "blocked", "halted");
+
+      if (mode === "allow") {
+        step.classList.add("passed");
+        if (verdictEl) verdictEl.textContent = allowVerdicts[idx];
+      } else {
+        if (idx < 2) step.classList.add("passed");
+        else if (idx === 2) step.classList.add("blocked");
+        else step.classList.add("halted");
+        if (verdictEl) verdictEl.textContent = blockVerdicts[idx];
+      }
+    });
+
+    if (mode === "allow") {
+      agentStatus.textContent =
+        "AUTHORIZED // 200 OK — Valid RS256 OIDC token cleared all 5 Zero-Trust gates; forensic trace recorded.";
+      agentStatus.classList.add("status-ok");
+    } else {
+      agentStatus.textContent =
+        "BLOCKED // 403 FORBIDDEN — Risk-tiered RBAC halted unauthorized tool escalation; execution never reached backend.";
+      agentStatus.classList.add("status-blocked");
+    }
+  }
+
+  if (simAllowBtn) {
+    simAllowBtn.addEventListener("click", () => runAgentGateSim("allow"));
+  }
+  if (simBlockBtn) {
+    simBlockBtn.addEventListener("click", () => runAgentGateSim("block"));
+  }
+
+  // =========================================================
+  // 16C. INTERACTIVE CLIENT PROJECT SCOPE BLUEPRINT (#scope-builder)
+  // =========================================================
+  const trackBtns = Array.from(document.querySelectorAll("#scope-tracks .scope-chip"));
+  const horizonBtns = Array.from(document.querySelectorAll("#scope-horizons .scope-chip"));
+  const scopeTitle = document.getElementById("scope-title");
+  const scopeDesc = document.getElementById("scope-desc");
+  const scopeRef = document.getElementById("scope-ref");
+  const scopePrefillBtn = document.getElementById("scope-prefill-btn");
+
+  const scopeBlueprints = {
+    fullstack: {
+      title: "Production Full-Stack Web & Edge SaaS",
+      desc: "React 19 / Next.js 14 or Vanilla ES6+ frontend paired with TypeScript, Spring Boot or Node.js APIs, PostgreSQL / Turso Edge DB, and zero-downtime cloud CI/CD.",
+      ref: "Shipped proof: CSx-PEDIA · AnyGPA WASI · AgentGate HUD",
+    },
+    backend: {
+      title: "Distributed Microservices & Polyglot APIs",
+      desc: "Spring Boot 3.x + Spring Cloud Gateway, Eureka discovery, RabbitMQ / Redis messaging, Quad-Protocol routing (REST, GraphQL, gRPC, SOAP), and Oracle / MongoDB persistence.",
+      ref: "Shipped proof: SmartMove Transit · CropAssist · CSx-PEDIA",
+    },
+    systems: {
+      title: "High-Performance Rust, C++20 & Protocol Engineering",
+      desc: "Memory-safe Rust workspaces, zero-copy binary framing, WebAssembly SDKs, native OS kernel/process utilities, and low-latency C++20/Lua native audio/video plugins.",
+      ref: "Shipped proof: HyperII v3.0 (12 Crates) · GhostPort OS · VST3/OpenFX",
+    },
+    ai: {
+      title: "Air-Gapped Neural Inference & Zero-Trust AI Gateways",
+      desc: "Offline INT8 ONNX model quantization, Whisper+LoRA speech pipelines, PyTorch SIREN/KAN workloads, and Choreo IAM OIDC/JWKS policy-gated AI agent boundaries.",
+      ref: "Shipped proof: Sinhala ASR v1.0 · AgentGate · PixMath Studio",
+    },
+    iot: {
+      title: "Dual-Core ESP32 FreeRTOS SCADA & Native Android",
+      desc: "Fail-safe hardware FSM interlocks, pulsed sensor DSP, Firebase + Local LAN WebSocket bridges, and pure-black OLED Kotlin 2.2 Jetpack Compose Material 3 mobile control.",
+      ref: "Shipped proof: AquaIntel IoT v13.0 · TechFix Edge · InstaPulse",
+    },
+    role: {
+      title: "Software Engineering Internship or Junior Systems Role",
+      desc: "NIBM HNDSE undergraduate (COHNDSE26.1F-004) with commercial hardware diagnostics experience, IEEE & CSSL membership, IEEEXtreme 20.0 (1,111.73 pts), and 27+ shipped repositories.",
+      ref: "Verified credentials: Official Dec 2026 CV · GitHub (@NimnaOfficial)",
+    },
+  };
+
+  const horizonLabels = {
+    sprint: "Focused Sprint (1–2 weeks)",
+    build: "End-to-End Build (1–2 months)",
+    longterm: "Long-Term Engagement / Team Role",
+  };
+
+  let activeTrack = "fullstack";
+  let activeHorizon = "sprint";
+
+  function renderScopeBlueprint() {
+    const bp = scopeBlueprints[activeTrack];
+    if (!bp) return;
+    if (scopeTitle) scopeTitle.textContent = bp.title;
+    if (scopeDesc) scopeDesc.textContent = bp.desc;
+    if (scopeRef) scopeRef.textContent = bp.ref;
+  }
+
+  trackBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTrack = btn.getAttribute("data-track") || "fullstack";
+      trackBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      renderScopeBlueprint();
+    });
+  });
+
+  horizonBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeHorizon = btn.getAttribute("data-horizon") || "sprint";
+      horizonBtns.forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    });
+  });
+
+  if (scopePrefillBtn) {
+    scopePrefillBtn.addEventListener("click", () => {
+      const bp = scopeBlueprints[activeTrack];
+      const msgEl = document.getElementById("contact-message");
+      const nameEl = document.getElementById("contact-name");
+      if (msgEl && bp) {
+        msgEl.value = `Scope: ${bp.title}\nHorizon: ${horizonLabels[activeHorizon]}\nReference stack: ${bp.ref}\n\nDetails: `;
+      }
+      smoothScrollToTarget("#contact-form");
+      setTimeout(() => {
+        if (nameEl) nameEl.focus();
+      }, 450);
+      showToast("BRIEF PRE-FILLED // READY TO SEND");
+    });
+  }
+
+  // =========================================================
+  // 16D. WEB3FORMS ASYNC TRANSMISSION FORM (BETTER-WRITING RECOVERY)
   // =========================================================
   const contactForm = document.getElementById("contact-form");
   const contactSubmitBtn = document.getElementById("contact-submit-btn");
+  const formFeedback = document.getElementById("form-feedback");
+
+  function setFormFeedback(text, kind = "") {
+    if (!formFeedback) return;
+    formFeedback.textContent = text;
+    formFeedback.className = "form-feedback" + (kind ? ` ${kind}` : "");
+  }
 
   if (contactForm && contactSubmitBtn) {
     contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      const nameEl = document.getElementById("contact-name");
+      const emailEl = document.getElementById("contact-email");
+      const msgEl = document.getElementById("contact-message");
+
+      const nameVal = (nameEl?.value || "").trim();
+      const emailVal = (emailEl?.value || "").trim();
+      const msgVal = (msgEl?.value || "").trim();
+
+      if (!nameVal) {
+        setFormFeedback("Enter your name so I know who to reply to.", "error");
+        nameEl?.focus();
+        return;
+      }
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setFormFeedback(
+          "Enter a valid email address such as alex@company.com.",
+          "error"
+        );
+        emailEl?.focus();
+        return;
+      }
+      if (msgVal.length < 8) {
+        setFormFeedback(
+          "Add a brief note about your project, timeline, or role before sending.",
+          "error"
+        );
+        msgEl?.focus();
+        return;
+      }
+
       const origText = contactSubmitBtn.textContent;
       contactSubmitBtn.disabled = true;
-      contactSubmitBtn.textContent = "Transmitting...";
+      contactSubmitBtn.textContent = "Sending...";
+      setFormFeedback("Delivering your message...", "");
 
       try {
         const formData = new FormData(contactForm);
@@ -1176,12 +1657,24 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         const result = await response.json();
         if (response.ok && result.success) {
-          showToast("TRANSMISSION CONFIRMED // MESSAGE DELIVERED");
+          setFormFeedback(
+            "Message sent. Expect a direct reply within 24 hours (IST).",
+            "success"
+          );
+          showToast("MESSAGE SENT // REPLY WITHIN 24H IST");
           contactForm.reset();
         } else {
-          showToast("TRANSMISSION ERROR // TRY EMAIL DIRECTLY");
+          setFormFeedback(
+            "Unable to deliver right now. Email sandanimne01@gmail.com directly instead.",
+            "error"
+          );
+          showToast("DELIVERY BLOCKED // USE DIRECT EMAIL");
         }
       } catch (_) {
+        setFormFeedback(
+          "Network connection interrupted. Check your connection or email sandanimne01@gmail.com.",
+          "error"
+        );
         showToast("NETWORK ERROR // USE sandanimne01@gmail.com");
       } finally {
         contactSubmitBtn.disabled = false;
@@ -1210,6 +1703,39 @@ document.addEventListener("DOMContentLoaded", () => {
       sub: "#about — Background & Telemetry",
       cat: "Section",
       action: () => smoothScrollToTarget("#about"),
+    },
+    {
+      title: "Jump to Live Architecture Proof Lab",
+      sub: "#proof — Interactive HyperII, Sinhala ASR & AgentGate Traces",
+      cat: "Section",
+      action: () => smoothScrollToTarget("#proof"),
+    },
+    {
+      title: "Tailor View: Clients & Founders",
+      sub: "Focus portfolio on product delivery & project scoping",
+      cat: "Lens",
+      action: () => {
+        applyVisitorLens("client", true);
+        smoothScrollToTarget("#home");
+      },
+    },
+    {
+      title: "Tailor View: Tech Leads & CTOs",
+      sub: "Focus portfolio on Rust, C++20, SLSA L3 & distributed systems",
+      cat: "Lens",
+      action: () => {
+        applyVisitorLens("tech", true);
+        smoothScrollToTarget("#home");
+      },
+    },
+    {
+      title: "Tailor View: Research & R&D",
+      sub: "Focus portfolio on ONNX ASR, SPSS N=322 & CSx-PEDIA",
+      cat: "Lens",
+      action: () => {
+        applyVisitorLens("research", true);
+        smoothScrollToTarget("#home");
+      },
     },
     {
       title: "Jump to Engineering Journey",
