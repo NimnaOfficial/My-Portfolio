@@ -1,6 +1,8 @@
 import React, { useEffect } from "react";
 import { AppWindow, FileText, Send } from "lucide-react";
+import { m, AnimatePresence } from "motion/react";
 import { usePortfolio } from "../../context/PortfolioContext";
+import { usePerformance } from "../../context/PerformanceContext";
 import { LiquidButton } from "../ui/LiquidButton";
 
 interface MobileDrawerProps {
@@ -20,6 +22,7 @@ const LINKS = [
 
 export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => {
   const { openDemoWindow, openResumeModal, scrollToSection } = usePortfolio();
+  const { reducedMotion } = usePerformance();
 
   useEffect(() => {
     if (!open) return;
@@ -30,14 +33,19 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
     };
   }, [open]);
 
-  if (!open) return null;
-
   return (
-    <div
-      id="mobile-menu"
-      className="fixed inset-0 z-[990] flex items-center justify-center overflow-y-auto overscroll-contain backdrop-blur-xl px-6 py-24"
-      style={{ backgroundColor: "var(--bg-overlay)" }}
-    >
+    <AnimatePresence>
+      {open && (
+        <m.div
+          key="mobile-drawer"
+          id="mobile-menu"
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-[990] flex items-center justify-center overflow-y-auto overscroll-contain backdrop-blur-xl px-6 py-24"
+          style={{ backgroundColor: "var(--bg-overlay)" }}
+        >
       <div className="flex flex-col items-center gap-5 w-full max-w-xs text-center">
         {LINKS.map((link) => (
           <a
@@ -92,6 +100,8 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({ open, onClose }) => 
           <span>Start a project</span>
         </LiquidButton>
       </div>
-    </div>
+    </m.div>
+      )}
+    </AnimatePresence>
   );
 };

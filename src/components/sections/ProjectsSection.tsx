@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppWindow, ChevronUp, ChevronDown, Globe } from "lucide-react";
 import { m, AnimatePresence, useInView } from "motion/react";
 import { PROJECTS, PROJECT_FILTERS, type ProjectCategory } from "../../data/projects";
@@ -10,14 +10,32 @@ import { GitHubIcon, TelegramIcon } from "../icons/BrandIcons";
 
 export const ProjectsSection: React.FC = () => {
   const { activeProjectIndex, setActiveProjectIndex, openDemoWindow } = usePortfolio();
-  const { reducedMotion } = usePerformance();
+  const { reducedMotion, tier } = usePerformance();
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const inView = useInView(sectionRef, { amount: 0.15 });
 
+  const scrollerRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<Record<number, HTMLButtonElement | null>>({});
+
+  // Drag-to-scroll with smooth inertial coasting
+  const dragRef = useRef({
+    down: false,
+    dragging: false,
+    justDragged: false,
+    startPos: 0,
+    startScroll: 0,
+    lastPos: 0,
+    lastTs: 0,
+    velocity: 0,
+    momentumRaf: 0,
+    curveRaf: 0,
+  });
+
   const [filter, setFilter] = useState<ProjectCategory>("all");
   const [autoplay, setAutoplay] = useState(!reducedMotion);
   const [hovered, setHovered] = useState(false);
+  const [isDraggingDeck, setIsDraggingDeck] = useState(false);
 
   const filtered = useMemo(
     () => (filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter)),
@@ -32,21 +50,235 @@ export const ProjectsSection: React.FC = () => {
     filtered.findIndex((p) => p.index === currentProject.index)
   );
 
-  const stepProject = (dir: 1 | -1) => {
-    const nextIdx = (posInFiltered + dir + filtered.length) % filtered.length;
-    setActiveProjectIndex(filtered[nextIdx].index);
-  };
+  // Live 3D Cylindrical Arc Curve calculation on desktop scroll/drag
+  const applyCurvedArc = useCallback(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const isDesktop = window.innerWidth >= 901;
+
+    if (!isDesktop || reducedMotion) {
+      filtered.forEach((proj) => {
+        const el = cardRefs.current[proj.index];
+        if (!el) return;
+        el.style.transform = "";
+        el.style.opacity = "";
+      });
+      return;
+    }
+
+    const sRect = scroller.getBoundingClientRect();
+    const centerY = sRect.top + sRect.height * 0.5;
+    const halfH = Math.max(180, sRect.height * 0.52);
+
+    filtered.forEach((proj) => {
+      const el = cardRefs.current[proj.index];
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const cardCenterY = r.top + r.height * 0.5;
+      const norm = Math.max(-1.35, Math.min(1.35, (cardCenterY - centerY) / halfH));
+      const absN = Math.abs(norm);
+      const isActive = proj.index === currentProject.index;
+
+      // Cylindrical curved arc: bows gracefully forward at center and curves back along top/bottom
+      const arcX = (1 - Math.cos(Math.min(1.2, absN) * 1.05)) * 56;
+      const rotX = -norm * 16.5;
+      const rotY = -15.5 + absN * 4.5;
+      const rotZ = norm * 4.2;
+      const tz = isActive ? 54 : Math.max(-30, 22 - absN * 42);
+      const scale = isActive ? 1.04 : Math.max(0.86, 1 - absN * 0.11);
+      const opacity = isActive ? 1 : Math.max(0.42, 0.9 - absN * 0.42);
+
+      el.style.transform = `translate3d(${arcX.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      el.style.opacity = opacity.toFixed(3);
+    });
+  }, [filtered, currentProject.index, reducedMotion]);
+
+  const scheduleCurve = useCallback(() => {
+    const d = dragRef.current;
+    if (!d.curveRaf) {
+      d.curveRaf = requestAnimationFrame(() => {
+        d.curveRaf = 0;
+        applyCurvedArc();
+      });
+    }
+  }, [applyCurvedArc]);
+
+  const scrollCardToCenter = useCallback(
+    (projIndex: number, instant = false) => {
+      const scroller = scrollerRef.current;
+      const card = cardRefs.current[projIndex];
+      if (!scroller || !card) return;
+      const behavior: ScrollBehavior = instant || reducedMotion ? "auto" : "smooth";
+
+      if (window.innerWidth < 901) {
+        const targetLeft = card.offsetLeft - scroller.clientWidth / 2 + card.offsetWidth / 2;
+        scroller.scrollTo({ left: Math.max(0, targetLeft), behavior });
+      } else {
+        const targetTop = card.offsetTop - scroller.clientHeight / 2 + card.offsetHeight / 2;
+        scroller.scrollTo({ top: Math.max(0, targetTop), behavior });
+      }
+    },
+    [reducedMotion]
+  );
+
+  const selectProject = useCallback(
+    (projIndex: number) => {
+      setActiveProjectIndex(projIndex);
+      scrollCardToCenter(projIndex);
+    },
+    [setActiveProjectIndex, scrollCardToCenter]
+  );
+
+  const stepProject = useCallback(
+    (dir: 1 | -1) => {
+      const nextIdx = (posInFiltered + dir + filtered.length) % filtered.length;
+      selectProject(filtered[nextIdx].index);
+    },
+    [posInFiltered, filtered, selectProject]
+  );
+
+  // Sync curved geometry on mount, active change, filter change & resize
+  useEffect(() => {
+    scheduleCurve();
+    const t = window.setTimeout(applyCurvedArc, 80);
+    window.addEventListener("resize", scheduleCurve, { passive: true });
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", scheduleCurve);
+    };
+  }, [applyCurvedArc, scheduleCurve, filtered.length, currentProject.index]);
+
+  // Cancel RAFs on unmount
+  useEffect(() => {
+    const d = dragRef.current;
+    return () => {
+      if (d.momentumRaf) cancelAnimationFrame(d.momentumRaf);
+      if (d.curveRaf) cancelAnimationFrame(d.curveRaf);
+    };
+  }, []);
 
   // Viewport-gated autoplay (0% CPU when scrolled away!)
   useEffect(() => {
-    if (!autoplay || !inView || hovered || reducedMotion || filtered.length <= 1) return;
+    if (!autoplay || !inView || hovered || isDraggingDeck || reducedMotion || filtered.length <= 1) {
+      return;
+    }
     const id = window.setInterval(() => {
       if (!document.hidden) {
-        setActiveProjectIndex(filtered[(posInFiltered + 1) % filtered.length].index);
+        stepProject(1);
       }
     }, 6500);
     return () => clearInterval(id);
-  }, [autoplay, inView, hovered, reducedMotion, filtered, posInFiltered, setActiveProjectIndex]);
+  }, [autoplay, inView, hovered, isDraggingDeck, reducedMotion, filtered.length, stepProject]);
+
+  // Keyboard ArrowLeft / ArrowRight when Projects section is in view
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!inView) return;
+      const tag = (document.activeElement?.tagName || "").toUpperCase();
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if (e.key === "ArrowRight") stepProject(1);
+      else if (e.key === "ArrowLeft") stepProject(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [inView, stepProject]);
+
+  // Pointer drag-to-scroll with smooth momentum inertia
+  const onDeckPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || e.pointerType === "touch") return;
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const d = dragRef.current;
+    if (d.momentumRaf) {
+      cancelAnimationFrame(d.momentumRaf);
+      d.momentumRaf = 0;
+    }
+    const isDesktop = window.innerWidth >= 901;
+    d.down = true;
+    d.dragging = false;
+    d.startPos = isDesktop ? e.clientY : e.clientX;
+    d.lastPos = d.startPos;
+    d.lastTs = performance.now();
+    d.startScroll = isDesktop ? scroller.scrollTop : scroller.scrollLeft;
+    d.velocity = 0;
+    try {
+      scroller.setPointerCapture(e.pointerId);
+    } catch {
+      // ignore
+    }
+  };
+
+  const onDeckPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const scroller = scrollerRef.current;
+    const d = dragRef.current;
+    if (!d.down || !scroller) return;
+
+    const isDesktop = window.innerWidth >= 901;
+    const curPos = isDesktop ? e.clientY : e.clientX;
+    const deltaTotal = curPos - d.startPos;
+
+    if (!d.dragging && Math.abs(deltaTotal) > 6) {
+      d.dragging = true;
+      setIsDraggingDeck(true);
+    }
+
+    if (d.dragging) {
+      const now = performance.now();
+      const dt = Math.max(8, now - d.lastTs);
+      const stepDelta = curPos - d.lastPos;
+      d.velocity = (stepDelta / dt) * 16; // px per frame
+      d.lastPos = curPos;
+      d.lastTs = now;
+
+      const target = d.startScroll - deltaTotal * 1.18;
+      if (isDesktop) {
+        scroller.scrollTop = target;
+      } else {
+        scroller.scrollLeft = target;
+      }
+      scheduleCurve();
+    }
+  };
+
+  const endDeckDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const scroller = scrollerRef.current;
+    const d = dragRef.current;
+    if (!d.down) return;
+    d.down = false;
+
+    try {
+      if (scroller?.hasPointerCapture(e.pointerId)) {
+        scroller.releasePointerCapture(e.pointerId);
+      }
+    } catch {
+      // ignore
+    }
+
+    if (d.dragging) {
+      d.dragging = false;
+      d.justDragged = true;
+      setIsDraggingDeck(false);
+      window.setTimeout(() => {
+        d.justDragged = false;
+      }, 140);
+
+      // Inertial momentum coasting along the curved arc
+      const isDesktop = window.innerWidth >= 901;
+      let vel = -d.velocity * 1.15;
+      const coast = () => {
+        d.momentumRaf = 0;
+        if (!scroller || Math.abs(vel) < 0.35) return;
+        if (isDesktop) scroller.scrollTop += vel;
+        else scroller.scrollLeft += vel;
+        vel *= 0.92;
+        scheduleCurve();
+        d.momentumRaf = requestAnimationFrame(coast);
+      };
+      if (Math.abs(vel) >= 0.4) {
+        d.momentumRaf = requestAnimationFrame(coast);
+      }
+    }
+  };
 
   const progressPct = ((posInFiltered + 1) / Math.max(filtered.length, 1)) * 100;
   const isTelegram = currentProject.liveLink?.includes("t.me/");
@@ -57,45 +289,55 @@ export const ProjectsSection: React.FC = () => {
       id="projects"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`relative overflow-hidden py-[clamp(90px,12vh,150px)] cv-auto ${!inView ? "anim-paused" : ""}`}
+      className={`projects-cinema-section relative overflow-hidden py-[clamp(96px,13vh,158px)] cv-auto ${
+        !inView ? "anim-paused" : ""
+      }`}
     >
       {/* Top & Bottom Seamless Drifting Smoked Motion Veils (No Hard Border Lines) */}
       <div
         aria-hidden="true"
-        className="smoke-veil-top pointer-events-none absolute -top-4 -inset-x-[10%] h-36 z-[3]"
+        className="smoke-veil-top pointer-events-none absolute -top-4 -inset-x-[12%] h-36 z-[3]"
       />
       <div
         aria-hidden="true"
-        className="smoke-veil-bottom pointer-events-none absolute -bottom-4 -inset-x-[10%] h-36 z-[3]"
+        className="smoke-veil-bottom pointer-events-none absolute -bottom-4 -inset-x-[12%] h-36 z-[3]"
       />
 
-      {/* Lazy Single Active Cinema Backdrop (90% less image RAM on low-end devices!) */}
-      <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
-        <AnimatePresence mode="wait">
+      {/* Luminous Cinema Banner Backdrop (High Visibility + Volumetric Vignette + Slow Ken Burns) */}
+      <div className="absolute inset-0 z-0 pointer-events-none bg-[#06070d]" aria-hidden="true">
+        <AnimatePresence mode="wait" initial={false}>
           <m.img
             key={currentProject.id}
             src={currentProject.bgImage}
             alt=""
-            loading="lazy"
+            loading="eager"
             decoding="async"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.22 }}
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.07 }}
+            animate={
+              reducedMotion || tier === "eco"
+                ? { opacity: 0.64, scale: 1 }
+                : { opacity: 0.74, scale: 1 }
+            }
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-            className="w-full h-full object-cover"
+            transition={{
+              opacity: { duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+              scale: { duration: 6.5, ease: "easeOut" },
+            }}
+            className="w-full h-full object-cover brightness-[1.08] saturate-[1.12]"
           />
         </AnimatePresence>
+        {/* Single directional cinema vignette: crisp left text readability while banner artwork shines vibrantly */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 25% 50%, rgba(5,5,10,0.68) 0%, rgba(5,5,10,0.92) 78%)",
+              "radial-gradient(ellipse 75% 65% at 18% 36%, rgba(124,58,237,0.18) 0%, transparent 62%), radial-gradient(ellipse 65% 60% at 86% 24%, rgba(6,182,212,0.14) 0%, transparent 58%), linear-gradient(90deg, rgba(5,5,10,0.74) 0%, rgba(5,5,10,0.34) 48%, rgba(5,5,10,0.14) 100%)",
           }}
         />
       </div>
 
       {/* Main Content Shell (Wide 1680px desktop cinema width) */}
-      <div className="relative z-[4] max-w-[1640px] mx-auto px-[clamp(18px,4vw,56px)] text-[#f4f5fa]">
+      <div className="relative z-[4] max-w-[1680px] mx-auto px-[clamp(18px,4vw,56px)] text-[#f4f5fa]">
         {/* Top Filter & Autoplay Bar */}
         <div className="mb-10 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4 max-[900px]:flex-col max-[900px]:text-center">
@@ -103,12 +345,12 @@ export const ProjectsSection: React.FC = () => {
               <span className="font-mono-code text-[0.74rem] font-semibold tracking-[0.18em] uppercase text-spectral">
                 04 // FLAGSHIP SYSTEMS
               </span>
-              <span className="font-mono-code text-[0.8rem] text-slate-300 tabular-num">
+              <span className="font-mono-code text-[0.82rem] text-slate-200 tabular-num">
                 {String(posInFiltered + 1).padStart(2, "0")} / {String(filtered.length).padStart(2, "0")}
               </span>
             </div>
 
-            <div className="inline-flex items-center gap-1.5 overflow-x-auto max-w-full pb-1.5 border-b border-white/10 journey-scroll-hidden">
+            <div className="inline-flex items-center gap-1.5 overflow-x-auto max-w-full pb-1.5 border-b border-white/15 journey-scroll-hidden">
               {PROJECT_FILTERS.map((f) => {
                 const active = filter === f.key;
                 return (
@@ -118,17 +360,17 @@ export const ProjectsSection: React.FC = () => {
                     onClick={() => {
                       setFilter(f.key);
                       const first = f.key === "all" ? PROJECTS[0] : PROJECTS.find((p) => p.category === f.key);
-                      if (first) setActiveProjectIndex(first.index);
+                      if (first) selectProject(first.index);
                     }}
                     className={`relative px-3 py-1.5 font-mono-code text-[0.78rem] whitespace-nowrap transition-colors min-h-[38px] ${
-                      active ? "text-white font-semibold" : "text-slate-400 hover:text-white"
+                      active ? "text-white font-semibold" : "text-slate-300/75 hover:text-white"
                     }`}
                   >
                     {f.label}
                     {active && (
                       <m.span
                         layoutId="proj-filter-bar"
-                        transition={{ type: "spring", duration: 0.35, bounce: 0 }}
+                        transition={{ type: "spring", duration: 0.38, bounce: 0 }}
                         className="absolute left-0 right-0 -bottom-[7px] h-[2px] rounded-full bg-gradient-to-r from-violet-400 via-cyan-400 to-pink-400"
                       />
                     )}
@@ -144,7 +386,7 @@ export const ProjectsSection: React.FC = () => {
               onClick={() => setAutoplay((v) => !v)}
               className="px-4 py-1.5 font-mono-code text-[0.72rem] tracking-[0.14em] text-white min-h-[40px]"
             >
-              <span className={`w-2 h-2 rounded-full ${autoplay ? "bg-emerald-400 status-led-pulse" : "bg-slate-400"}`} />
+              <span className={`w-2 h-2 rounded-full ${autoplay ? "bg-emerald-400 status-led-pulse" : "bg-amber-400"}`} />
               <span>{autoplay ? "AUTO" : "PAUSED"}</span>
             </LiquidButton>
           </div>
@@ -153,28 +395,31 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* 2-Column Cinema Layout */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1.25fr)_minmax(310px,0.75fr)] gap-10 min-[901px]:gap-14 items-center">
+        <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1.22fr)_minmax(370px,490px)] gap-10 min-[901px]:gap-14 items-center">
           {/* Left: Active Architecture Story */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <m.div
               key={currentProject.id}
-              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? undefined : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.28 }}
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, filter: "blur(4px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -12, filter: "blur(4px)" }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="min-w-0 max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center"
             >
-              <div className="flex flex-wrap max-[900px]:justify-center gap-x-3 gap-y-1.5 mb-5 font-mono-code text-[0.72rem] tracking-[0.1em] uppercase text-cyan-300/90">
+              <div className="flex flex-wrap max-[900px]:justify-center gap-x-3.5 gap-y-1.5 mb-5 font-mono-code text-[0.74rem] tracking-[0.09em] uppercase text-cyan-300">
                 {currentProject.tags.map((tag) => (
-                  <span key={tag}>// {tag}</span>
+                  <span key={tag}>
+                    <span className="text-violet-400/80">// </span>
+                    {tag}
+                  </span>
                 ))}
               </div>
 
-              <h2 className="font-display font-extrabold text-[clamp(1.7rem,3.8vw,3.3rem)] leading-[1.06] tracking-[-0.03em] text-white mb-5 [text-wrap:balance]">
+              <h2 className="font-display font-extrabold text-[clamp(1.7rem,3.8vw,3.4rem)] leading-[1.06] tracking-[-0.03em] text-white mb-5 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] [text-wrap:balance]">
                 {currentProject.title}
               </h2>
 
-              <p className="text-[clamp(0.96rem,1.2vw,1.08rem)] leading-[1.78] text-slate-300 max-w-[62ch] mb-8 [text-wrap:pretty]">
+              <p className="text-[clamp(0.96rem,1.2vw,1.08rem)] leading-[1.78] text-slate-200/90 max-w-[62ch] mb-8 [text-wrap:pretty]">
                 {currentProject.desc}
               </p>
 
@@ -222,53 +467,79 @@ export const ProjectsSection: React.FC = () => {
             </m.div>
           </AnimatePresence>
 
-          {/* Right: 3D Isometric Deck (Desktop) / Snap Strip (Mobile) */}
+          {/* Right: Curved 3D Arc Draggable Carousel Deck (Desktop) / Draggable Snap Strip (Mobile) */}
           <div className="flex flex-col items-center gap-3 min-w-0 w-full">
-            <button
-              type="button"
-              onClick={() => stepProject(-1)}
-              aria-label="Previous System"
-              className="hidden min-[901px]:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-200 transition-colors"
-            >
-              <ChevronUp className="w-4 h-4" />
-            </button>
+            <div className="hidden min-[901px]:flex items-center justify-between w-full px-6">
+              <span className="font-mono-code text-[0.66rem] tracking-[0.16em] uppercase text-slate-300/70">
+                DRAG OR SCROLL ARC
+              </span>
+              <button
+                type="button"
+                onClick={() => stepProject(-1)}
+                aria-label="Previous System"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0f111e]/75 border border-white/15 hover:border-violet-400 hover:text-cyan-300 text-slate-200 transition-[transform,color,border-color] duration-200 active:scale-[0.96]"
+              >
+                <ChevronUp className="w-4 h-4" />
+              </button>
+            </div>
 
-            <div className="iso-deck-stage w-full min-[901px]:max-h-[470px] min-[901px]:overflow-y-auto max-[900px]:overflow-x-auto max-[900px]:snap-x max-[900px]:snap-mandatory journey-scroll-hidden py-2">
-              <div className="iso-deck-track flex min-[901px]:flex-col max-[900px]:flex-row gap-3.5 px-1">
+            <div
+              ref={scrollerRef}
+              id="proj-thumbnails"
+              onScroll={scheduleCurve}
+              onPointerDown={onDeckPointerDown}
+              onPointerMove={onDeckPointerMove}
+              onPointerUp={endDeckDrag}
+              onPointerCancel={endDeckDrag}
+              onClickCapture={(e) => {
+                if (dragRef.current.justDragged) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }
+              }}
+              className={`proj-curved-scroller w-full min-[901px]:h-[540px] min-[901px]:overflow-y-auto max-[900px]:overflow-x-auto max-[900px]:snap-x max-[900px]:snap-mandatory journey-scroll-hidden ${
+                isDraggingDeck ? "cursor-grabbing" : "cursor-grab"
+              }`}
+            >
+              <div className="proj-curved-track flex min-[901px]:flex-col max-[900px]:flex-row gap-4 px-1">
                 {filtered.map((proj, idx) => {
                   const active = proj.index === currentProject.index;
                   return (
                     <button
                       key={proj.id}
+                      ref={(el) => {
+                        cardRefs.current[proj.index] = el;
+                      }}
                       type="button"
-                      onClick={() => setActiveProjectIndex(proj.index)}
-                      className={`iso-card group relative flex items-center gap-3.5 p-3 rounded-2xl text-left max-[900px]:w-[240px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden ${
+                      onClick={() => selectProject(proj.index)}
+                      className={`iso-card group relative flex items-center gap-4 p-3.5 rounded-[18px] text-left max-[900px]:w-[260px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden backdrop-blur-md ${
                         active
-                          ? "is-active bg-white/[0.11] border-cyan-400/55"
-                          : "bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.07]"
+                          ? "is-active bg-[#12152a]/85 border-violet-400/80"
+                          : "bg-[#0c0e1a]/65 border-white/10 hover:bg-[#14172d]/75 hover:border-white/25"
                       }`}
                     >
-                      {active && (
-                        <span
-                          aria-hidden="true"
-                          className="electric-flash absolute left-0 inset-y-2 w-[3px] rounded-full bg-gradient-to-b from-violet-400 via-cyan-400 to-pink-400 shadow-[0_0_12px_#22d3ee]"
-                        />
-                      )}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-0 top-[18%] bottom-[18%] w-[3px] rounded-full bg-gradient-to-b from-violet-400 via-cyan-400 to-pink-400 shadow-[0_0_14px_rgba(34,211,238,0.85)] transition-transform duration-300 ${
+                          active ? "scale-y-100 electric-flash" : "scale-y-0"
+                        }`}
+                      />
                       <img
                         src={proj.thumbImage}
                         alt=""
-                        loading="lazy"
+                        loading={idx < 4 ? "eager" : "lazy"}
                         decoding="async"
-                        className="w-14 h-14 rounded-xl object-cover shrink-0 bg-slate-900"
+                        draggable={false}
+                        className="w-[74px] h-[74px] min-[901px]:w-[82px] min-[901px]:h-[82px] rounded-[13px] object-cover shrink-0 bg-slate-900 outline outline-1 -outline-offset-1 outline-white/10 transition-transform duration-300 group-hover:scale-[1.06]"
                       />
-                      <div className="min-w-0">
-                        <span className="block font-mono-code text-[0.68rem] text-cyan-300 tabular-num">
+                      <div className="min-w-0 flex-1">
+                        <span className="block font-mono-code text-[0.68rem] text-cyan-300 tracking-[0.1em] tabular-num mb-0.5">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <h4 className="font-display font-bold text-[0.95rem] text-white truncate">
+                        <h4 className="font-display font-bold text-[0.98rem] text-white truncate">
                           {proj.shortTitle}
                         </h4>
-                        <p className="text-[0.76rem] text-slate-400 truncate">
+                        <p className="text-[0.78rem] text-slate-300/75 truncate">
                           {proj.shortSubtitle}
                         </p>
                       </div>
@@ -282,7 +553,7 @@ export const ProjectsSection: React.FC = () => {
               type="button"
               onClick={() => stepProject(1)}
               aria-label="Next System"
-              className="hidden min-[901px]:inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 text-slate-200 transition-colors"
+              className="hidden min-[901px]:inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#0f111e]/75 border border-white/15 hover:border-violet-400 hover:text-cyan-300 text-slate-200 transition-[transform,color,border-color] duration-200 active:scale-[0.96]"
             >
               <ChevronDown className="w-4 h-4" />
             </button>

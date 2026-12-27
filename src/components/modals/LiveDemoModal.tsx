@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { RotateCw, ExternalLink, X } from "lucide-react";
+import { m, AnimatePresence } from "motion/react";
 import { LIVE_DEMOS } from "../../data/projects";
 import { usePortfolio } from "../../context/PortfolioContext";
+import { usePerformance } from "../../context/PerformanceContext";
 
 export const LiveDemoModal: React.FC = () => {
   const { demoModalOpen, activeDemo, openDemoWindow, closeDemoWindow } = usePortfolio();
+  const { reducedMotion } = usePerformance();
   const [vp, setVp] = useState<"desktop" | "tablet" | "mobile">("desktop");
   const [reloadNonce, setReloadNonce] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -26,25 +29,34 @@ export const LiveDemoModal: React.FC = () => {
     };
   }, [demoModalOpen, activeDemo.url, reloadNonce, closeDemoWindow]);
 
-  if (!demoModalOpen) return null;
-
   const vpWidth = vp === "mobile" ? "390px" : vp === "tablet" ? "768px" : "100%";
 
   return (
-    <div
-      id="demo-window-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="demo-window-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeDemoWindow();
-      }}
-      className="fixed inset-0 z-[2200] flex items-center justify-center p-3 min-[901px]:p-6 bg-black/75 backdrop-blur-md"
-    >
-      <div
-        className="w-full max-w-[1220px] h-[88dvh] rounded-2xl overflow-hidden flex flex-col border border-white/15"
-        style={{ backgroundColor: "var(--bg-canvas)" }}
-      >
+    <AnimatePresence>
+      {demoModalOpen && (
+        <m.div
+          key="demo-backdrop"
+          id="demo-window-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="demo-window-title"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeDemoWindow();
+          }}
+          className="fixed inset-0 z-[2200] flex items-center justify-center p-3 min-[901px]:p-6 bg-black/75 backdrop-blur-md overscroll-contain"
+        >
+          <m.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-[1220px] h-[88dvh] rounded-2xl overflow-hidden flex flex-col border border-white/15"
+            style={{ backgroundColor: "var(--bg-canvas)" }}
+          >
         {/* Window Header */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--hairline)]">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -161,7 +173,9 @@ export const LiveDemoModal: React.FC = () => {
             Prefer full screen? Launch in new tab ↗
           </a>
         </div>
-      </div>
-    </div>
+      </m.div>
+    </m.div>
+      )}
+    </AnimatePresence>
   );
 };

@@ -135,7 +135,7 @@ export const HeroSection: React.FC = () => {
             ENGINEERING
           </span>
           <div className="relative h-[2.7rem] max-[480px]:h-[3.2rem] flex-1 max-[900px]:w-full overflow-hidden flex items-center max-[900px]:justify-center">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <m.span
                 key={roleIndex}
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}

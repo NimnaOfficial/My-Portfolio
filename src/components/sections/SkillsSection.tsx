@@ -149,22 +149,16 @@ export const SkillsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Dual Automated Counter-Scrolling Kinetic Tech Streams (Paused off-screen & Eco) */}
-      <div className="mt-16 space-y-4 overflow-hidden select-none" aria-label="Technology Arsenal">
-        <div
-          className="overflow-hidden"
-          style={{
-            WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-            maskImage: "linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-          }}
-        >
-          <div className="marquee-left-track gap-6 font-display font-extrabold text-[clamp(1.1rem,2.4vw,1.8rem)] tracking-[0.06em] text-[var(--text-secondary)] opacity-75">
+      {/* Dual Automated Counter-Scrolling Kinetic Tech Streams — Exact Previous Large Editorial UI */}
+      <div className="tech-streams select-none" aria-label="Technology Arsenal">
+        <div className="w-full overflow-hidden">
+          <div className="marquee-left-track">
             {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center gap-6 pr-6" aria-hidden={dup === 1}>
+              <div key={dup} className="marquee-editorial-group" aria-hidden={dup === 1}>
                 {TECH_STREAM_TOP.map((item) => (
                   <React.Fragment key={`${dup}-${item}`}>
                     <span>{item}</span>
-                    <span className="text-[var(--accent-cyan)] text-sm">✦</span>
+                    <span className="marquee-editorial-dot" aria-hidden="true">✦</span>
                   </React.Fragment>
                 ))}
               </div>
@@ -172,20 +166,14 @@ export const SkillsSection: React.FC = () => {
           </div>
         </div>
 
-        <div
-          className="overflow-hidden"
-          style={{
-            WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-            maskImage: "linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-          }}
-        >
-          <div className="marquee-right-track gap-5 font-mono-code text-[0.78rem] tracking-[0.14em] text-[var(--text-muted)]">
+        <div className="w-full overflow-hidden">
+          <div className="marquee-right-track">
             {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center gap-5 pr-5" aria-hidden={dup === 1}>
+              <div key={dup} className="marquee-mono-group" aria-hidden={dup === 1}>
                 {TECH_STREAM_BOTTOM.map((item) => (
                   <React.Fragment key={`${dup}-${item}`}>
                     <span>{item}</span>
-                    <span className="text-[var(--accent-violet)]">/</span>
+                    <span className="marquee-editorial-dot" aria-hidden="true">/</span>
                   </React.Fragment>
                 ))}
               </div>

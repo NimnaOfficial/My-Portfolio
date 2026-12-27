@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { AppWindow, Search, FileText, Moon, Sun, Send, Menu, X } from "lucide-react";
+import { m, AnimatePresence } from "motion/react";
 import { useTheme } from "../../context/ThemeContext";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { usePerformance } from "../../context/PerformanceContext";
@@ -41,17 +42,138 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
   const isDraggingRef = useRef(false);
   const justDraggedRef = useRef(false);
   const startXRef = useRef(0);
-  const lastXRef = useRef(0);
   const targetIdRef = useRef<string>("about");
 
-  const snapPillToId = useCallback((id: string) => {
-    const pill = pillRef.current;
-    const link = linkRefs.current[id] || linkRefs.current.about;
-    if (!pill || !link || isDraggingRef.current) return;
-    pill.style.width = `${link.offsetWidth}px`;
-    pill.style.transform = `translate3d(${link.offsetLeft}px, -50%, 0) scaleX(1) scaleY(1)`;
-    pill.style.opacity = "1";
+  // Spring physics refs for buttery liquid 3D tilt + elastic crystal droplet
+  const tiltRef = useRef({
+    x: 50,
+    y: 50,
+    rx: 0,
+    ry: 0,
+    tx: 50,
+    ty: 50,
+    trx: 0,
+    try: 0,
+    rafId: 0,
+  });
+
+  const dropletRef = useRef({
+    x: 0,
+    vx: 0,
+    w: 0,
+    tx: 0,
+    tw: 0,
+    sx: 1,
+    sy: 1,
+    rafId: 0,
+    initialized: false,
+  });
+
+  const runTiltSpring = useCallback(() => {
+    const t = tiltRef.current;
+    t.rafId = 0;
+    const cap = capsuleRef.current;
+    if (!cap) return;
+
+    t.x += (t.tx - t.x) * 0.16;
+    t.y += (t.ty - t.y) * 0.16;
+    t.rx += (t.trx - t.rx) * 0.14;
+    t.ry += (t.try - t.ry) * 0.14;
+
+    cap.style.setProperty("--nav-x", `${t.x.toFixed(1)}%`);
+    cap.style.setProperty("--nav-y", `${t.y.toFixed(1)}%`);
+    cap.style.setProperty("--nav-rx", `${t.rx.toFixed(2)}deg`);
+    cap.style.setProperty("--nav-ry", `${t.ry.toFixed(2)}deg`);
+
+    const moving =
+      Math.abs(t.tx - t.x) > 0.1 ||
+      Math.abs(t.ty - t.y) > 0.1 ||
+      Math.abs(t.trx - t.rx) > 0.03 ||
+      Math.abs(t.try - t.ry) > 0.03;
+
+    if (moving) {
+      t.rafId = requestAnimationFrame(runTiltSpring);
+    }
   }, []);
+
+  const runDropletSpring = useCallback(() => {
+    const d = dropletRef.current;
+    d.rafId = 0;
+    const pill = pillRef.current;
+    if (!pill) return;
+
+    if (reducedMotion) {
+      d.x = d.tx;
+      d.w = d.tw;
+      d.vx = 0;
+      d.sx = 1;
+      d.sy = 1;
+      pill.style.width = `${d.w.toFixed(1)}px`;
+      pill.style.transform = `translate3d(${d.x.toFixed(1)}px, -50%, 0) scale3d(1, 1, 1)`;
+      pill.style.opacity = "1";
+      return;
+    }
+
+    // Damped spring (smooth elastic liquid surface tension without sloppy bounce)
+    const stiffness = isDraggingRef.current ? 0.28 : 0.18;
+    const damping = isDraggingRef.current ? 0.66 : 0.72;
+    d.vx = (d.vx + (d.tx - d.x) * stiffness) * damping;
+    d.x += d.vx;
+    d.w += (d.tw - d.w) * 0.2;
+
+    const speed = Math.abs(d.vx);
+    const targetSx = 1 + Math.min(0.32, speed * 0.022);
+    const targetSy = 1 - Math.min(0.16, speed * 0.011);
+    d.sx += (targetSx - d.sx) * 0.24;
+    d.sy += (targetSy - d.sy) * 0.24;
+
+    pill.style.width = `${d.w.toFixed(1)}px`;
+    pill.style.transform = `translate3d(${d.x.toFixed(2)}px, -50%, 0) scale3d(${d.sx.toFixed(3)}, ${d.sy.toFixed(3)}, 1)`;
+    pill.style.opacity = "1";
+
+    const settled =
+      !isDraggingRef.current &&
+      Math.abs(d.tx - d.x) < 0.08 &&
+      Math.abs(d.tw - d.w) < 0.08 &&
+      Math.abs(d.vx) < 0.06 &&
+      Math.abs(1 - d.sx) < 0.003;
+
+    if (!settled) {
+      d.rafId = requestAnimationFrame(runDropletSpring);
+    } else {
+      d.x = d.tx;
+      d.w = d.tw;
+      d.sx = 1;
+      d.sy = 1;
+      pill.style.width = `${d.w.toFixed(1)}px`;
+      pill.style.transform = `translate3d(${d.x.toFixed(1)}px, -50%, 0) scale3d(1, 1, 1)`;
+    }
+  }, [reducedMotion]);
+
+  const snapPillToId = useCallback(
+    (id: string, instant = false) => {
+      const pill = pillRef.current;
+      const link = linkRefs.current[id] || linkRefs.current.about;
+      if (!pill || !link || isDraggingRef.current) return;
+      const d = dropletRef.current;
+      d.tx = link.offsetLeft;
+      d.tw = link.offsetWidth;
+      if (instant || !d.initialized || reducedMotion) {
+        d.x = d.tx;
+        d.w = d.tw;
+        d.vx = 0;
+        d.sx = 1;
+        d.sy = 1;
+        d.initialized = true;
+        pill.style.width = `${d.w.toFixed(1)}px`;
+        pill.style.transform = `translate3d(${d.x.toFixed(1)}px, -50%, 0) scale3d(1, 1, 1)`;
+        pill.style.opacity = "1";
+        return;
+      }
+      if (!d.rafId) d.rafId = requestAnimationFrame(runDropletSpring);
+    },
+    [reducedMotion, runDropletSpring]
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 42);
@@ -82,14 +204,23 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
 
   useEffect(() => {
     snapPillToId(activeId);
-    const onResize = () => snapPillToId(activeId);
+    const onResize = () => snapPillToId(activeId, true);
     window.addEventListener("resize", onResize);
-    const t = window.setTimeout(() => snapPillToId(activeId), 150);
+    const t = window.setTimeout(() => snapPillToId(activeId, !dropletRef.current.initialized), 150);
     return () => {
       window.removeEventListener("resize", onResize);
       clearTimeout(t);
     };
   }, [activeId, snapPillToId]);
+
+  useEffect(() => {
+    const tilt = tiltRef.current;
+    const drop = dropletRef.current;
+    return () => {
+      if (tilt.rafId) cancelAnimationFrame(tilt.rafId);
+      if (drop.rafId) cancelAnimationFrame(drop.rafId);
+    };
+  }, []);
 
   const findNearestId = (localX: number) => {
     let best = NAV_ITEMS[0].id;
@@ -112,7 +243,6 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
     pointerDownRef.current = true;
     isDraggingRef.current = false;
     startXRef.current = e.clientX;
-    lastXRef.current = e.clientX;
     const rect = capsuleRef.current.getBoundingClientRect();
     targetIdRef.current = findNearestId(e.clientX - rect.left);
     try {
@@ -124,22 +254,24 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
 
   const onCapsulePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const cap = capsuleRef.current;
-    const pill = pillRef.current;
-    if (!cap || !pill) return;
+    if (!cap) return;
     const rect = cap.getBoundingClientRect();
 
-    // Always drive Apple iOS 26 3D Liquid Glass tilt & caustic specular glint on hover
+    // Spring-smoothed Apple iOS 26 3D Liquid Glass tilt & caustic specular glint
     if (e.pointerType !== "touch") {
       const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
       const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
-      cap.style.setProperty("--nav-x", `${(relX * 100).toFixed(1)}%`);
-      cap.style.setProperty("--nav-y", `${(relY * 100).toFixed(1)}%`);
+      const t = tiltRef.current;
+      t.tx = relX * 100;
+      t.ty = relY * 100;
       if (!reducedMotion && tier !== "eco") {
-        const rx = (0.5 - relY) * 7.5;
-        const ry = (relX - 0.5) * 6.5;
-        cap.style.setProperty("--nav-rx", `${rx.toFixed(2)}deg`);
-        cap.style.setProperty("--nav-ry", `${ry.toFixed(2)}deg`);
+        t.trx = (0.5 - relY) * 8.2;
+        t.try = (relX - 0.5) * 7.2;
+      } else {
+        t.trx = 0;
+        t.try = 0;
       }
+      if (!t.rafId) t.rafId = requestAnimationFrame(runTiltSpring);
     }
 
     if (!pointerDownRef.current) return;
@@ -150,23 +282,20 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
 
     if (isDraggingRef.current) {
       const localX = e.clientX - rect.left;
-      const velX = e.clientX - lastXRef.current;
-      lastXRef.current = e.clientX;
       const nearestId = findNearestId(localX);
       targetIdRef.current = nearestId;
       setDragHoverId(nearestId);
 
       const el = linkRefs.current[nearestId];
-      const w = el ? el.offsetWidth : 72;
+      const w = el ? el.offsetWidth : 74;
       const minX = 5;
       const maxX = Math.max(minX, rect.width - w - 5);
       const clampedX = Math.min(maxX, Math.max(minX, localX - w / 2));
-      const sx = reducedMotion ? 1 : 1 + Math.min(0.26, Math.abs(velX) * 0.015);
-      const sy = reducedMotion ? 1 : 1 - Math.min(0.13, Math.abs(velX) * 0.007);
 
-      pill.style.width = `${w}px`;
-      pill.style.transform = `translate3d(${clampedX.toFixed(1)}px, -50%, 0) scaleX(${sx.toFixed(3)}) scaleY(${sy.toFixed(3)})`;
-      pill.style.opacity = "1";
+      const d = dropletRef.current;
+      d.tx = clampedX;
+      d.tw = w;
+      if (!d.rafId) d.rafId = requestAnimationFrame(runDropletSpring);
     }
   };
 
@@ -197,19 +326,21 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
   };
 
   const onCapsulePointerLeave = () => {
-    const cap = capsuleRef.current;
-    if (!cap) return;
-    cap.style.setProperty("--nav-x", "50%");
-    cap.style.setProperty("--nav-y", "50%");
-    cap.style.setProperty("--nav-rx", "0deg");
-    cap.style.setProperty("--nav-ry", "0deg");
+    const t = tiltRef.current;
+    t.tx = 50;
+    t.ty = 50;
+    t.trx = 0;
+    t.try = 0;
+    if (!t.rafId) t.rafId = requestAnimationFrame(runTiltSpring);
   };
 
   return (
     <nav
       id="navbar"
       className={`fixed top-0 left-0 w-full z-[1000] pointer-events-none transition-[padding,background-color] duration-300 [perspective:1200px] ${
-        scrolled ? "pt-[calc(10px+env(safe-area-inset-top,0px))]" : "pt-[calc(14px+env(safe-area-inset-top,0px))]"
+        scrolled
+          ? "pt-[calc(10px+env(safe-area-inset-top,0px))]"
+          : "pt-[calc(14px+env(safe-area-inset-top,0px))]"
       } px-[clamp(16px,3.6vw,48px)] max-[900px]:pb-2.5`}
       style={
         scrolled
@@ -258,9 +389,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             id="nav-active-pill"
             aria-hidden="true"
             className={`liquid-nav-droplet absolute top-1/2 left-0 rounded-full pointer-events-none z-[1] ${
-              dragging
-                ? "is-dragging h-[37px] transition-[height,box-shadow] duration-150"
-                : "h-[33px] transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+              dragging ? "is-dragging h-[38px]" : "h-[33px]"
             }`}
             style={{ width: 0, opacity: 0 }}
           />
@@ -278,8 +407,10 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
                   setActiveId(item.id);
                   scrollToSection(item.href);
                 }}
-                className={`relative z-[2] px-3 py-1.5 text-[0.82rem] font-medium whitespace-nowrap transition-colors duration-200 ${
-                  isActive ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className={`relative z-[2] px-3 py-1.5 text-[0.82rem] font-medium whitespace-nowrap transition-colors duration-150 ${
+                  isActive
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {item.label}
@@ -338,10 +469,25 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
                   : "GRADING // OBSIDIAN AURORA DARK"
               );
             }}
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] min-[901px]:min-w-[36px] min-[901px]:min-h-[36px] rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-wash)] transition-colors"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] min-[901px]:min-w-[36px] min-[901px]:min-h-[36px] rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-wash)] transition-colors active:scale-[0.96]"
             aria-label="Toggle Dark and Light Theme"
           >
-            {theme === "dark" ? <Moon className="w-[18px] h-[18px]" /> : <Sun className="w-[18px] h-[18px]" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <m.span
+                key={theme}
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                className="inline-flex"
+              >
+                {theme === "dark" ? (
+                  <Moon className="w-[18px] h-[18px]" />
+                ) : (
+                  <Sun className="w-[18px] h-[18px]" />
+                )}
+              </m.span>
+            </AnimatePresence>
           </button>
 
           <LiquidButton
@@ -363,9 +509,20 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             onClick={onToggleMobileMenu}
             aria-label="Toggle Mobile Menu"
             aria-expanded={mobileMenuOpen}
-            className="min-[901px]:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-[var(--text-primary)]"
+            className="min-[901px]:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-[var(--text-primary)] active:scale-[0.96]"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            <AnimatePresence mode="wait" initial={false}>
+              <m.span
+                key={mobileMenuOpen ? "close" : "open"}
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                className="inline-flex"
+              >
+                {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </m.span>
+            </AnimatePresence>
           </button>
         </div>
       </div>

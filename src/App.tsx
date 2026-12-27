@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useState } from "react";
-import { LazyMotion, domAnimation } from "motion/react";
+import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import { ThemeProvider } from "./context/ThemeContext";
 import { PerformanceProvider } from "./context/PerformanceContext";
 import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
@@ -105,14 +105,16 @@ const PortfolioShell: React.FC = () => {
 };
 
 export const App: React.FC = () => (
-  <LazyMotion features={domAnimation} strict>
-    <ThemeProvider>
-      <PerformanceProvider>
-        <PortfolioProvider>
-          <PortfolioShell />
-        </PortfolioProvider>
-      </PerformanceProvider>
-    </ThemeProvider>
+  <LazyMotion features={domMax} strict>
+    <MotionConfig reducedMotion="user" transition={{ type: "spring", duration: 0.35, bounce: 0 }}>
+      <ThemeProvider>
+        <PerformanceProvider>
+          <PortfolioProvider>
+            <PortfolioShell />
+          </PortfolioProvider>
+        </PerformanceProvider>
+      </ThemeProvider>
+    </MotionConfig>
   </LazyMotion>
 );
 

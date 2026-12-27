@@ -1,8 +1,9 @@
 import React, { useRef, useState } from "react";
 import { MapPin, Mail, Phone, Clock, Globe, Copy, Check, Send } from "lucide-react";
-import { useInView } from "motion/react";
+import { m, AnimatePresence, useInView } from "motion/react";
 import { CONTACT_INFO } from "../../data/profile";
 import { usePortfolio } from "../../context/PortfolioContext";
+import { usePerformance } from "../../context/PerformanceContext";
 import { LiquidButton } from "../ui/LiquidButton";
 import { KineticHeading } from "../ui/KineticHeading";
 import {
@@ -14,6 +15,7 @@ import {
 
 export const ContactSection: React.FC = () => {
   const { showToast } = usePortfolio();
+  const { reducedMotion } = usePerformance();
   const sectionRef = useRef<HTMLElement | null>(null);
   const inView = useInView(sectionRef, { amount: 0.1 });
   const [copied, setCopied] = useState(false);
@@ -136,11 +138,22 @@ export const ContactSection: React.FC = () => {
                   className="px-3 py-1 text-[0.74rem] font-mono-code min-h-[34px]"
                   aria-label="Copy Email to Clipboard"
                 >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5 ic-lift" />
-                  )}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <m.span
+                      key={copied ? "copied" : "copy"}
+                      initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+                      transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                      className="inline-flex"
+                    >
+                      {copied ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5 ic-lift" />
+                      )}
+                    </m.span>
+                  </AnimatePresence>
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </LiquidButton>
               </div>
@@ -192,25 +205,19 @@ export const ContactSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Signature Map + Overlap Contact Form */}
-      <div className="max-w-[1360px] mx-auto px-[clamp(14px,4vw,56px)]">
-        <div className="w-full h-[300px] min-[901px]:h-[420px] rounded-3xl overflow-hidden border border-[var(--hairline)]">
+      {/* Signature Full-Bleed Dark-Inverted / Pearl-Light Map + Overlap Contact Form (Exact 0d3d49f) */}
+      <div className="relative w-full flex flex-col items-center mt-9">
+        <div className="contact-map-wrapper">
           <iframe
             src={CONTACT_INFO.mapEmbedUrl}
             title="Western Province Sri Lanka Location Map"
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
-            className="w-full h-full border-0 grayscale-[0.45] contrast-[1.08] opacity-85"
+            className="contact-map-iframe"
           />
         </div>
 
-        <div
-          className="relative z-10 w-[94%] min-[901px]:w-[78%] max-w-[820px] mx-auto -mt-20 min-[901px]:-mt-28 rounded-3xl p-7 min-[901px]:p-12 border border-[var(--hairline)] text-center"
-          style={{
-            backgroundColor: "var(--bg-overlay)",
-            boxShadow: "0 24px 64px -18px rgba(0, 0, 0, 0.45)",
-          }}
-        >
+        <div className="contact-form-overlap">
           <div className="sparkle-orbit text-xl text-[var(--accent-violet)] mb-2" aria-hidden="true">
             ✦
           </div>
