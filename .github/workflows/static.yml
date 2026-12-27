@@ -1,4 +1,4 @@
-# Reliable GitHub Pages Deployment Workflow with Pre-Deploy Validation
+# Vite + React 19 + Tailwind v4 GitHub Pages Build & Deploy Workflow
 name: Deploy static content to Pages
 
 on:
@@ -22,37 +22,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate static assets
-        run: |
-          node --check script.js
-          node -e '
-            const fs = require("fs");
-            const css = fs.readFileSync("style.css", "utf8");
-            let depth = 0, minDepth = 0;
-            for (const ch of css) {
-              if (ch === "{") depth++;
-              else if (ch === "}") { depth--; if (depth < minDepth) minDepth = depth; }
-            }
-            if (depth !== 0 || minDepth < 0) {
-              console.error("CSS brace imbalance:", { depth, minDepth });
-              process.exit(1);
-            }
-            console.log("Static validation passed.");
-          '
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
 
-      - name: Stage clean Pages artifact
-        run: |
-          mkdir -p _site
-          cp index.html style.css script.js image.png sitemap.xml google181759f416ee8721.html K_G_L_Sandanimne_ResumeFNL.pdf _site/
-          touch _site/.nojekyll
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & Production Build
+        run: npm run build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "_site"
+          path: "dist"
 
   deploy:
     needs: build

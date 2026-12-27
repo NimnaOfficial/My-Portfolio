@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   OBSIDIAN AURORA DARK & ALABASTER PEARL LIGHT DESIGN TOKENS
+   GPU-Composited Only (transform / opacity) — Built for 60fps Everywhere
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #05050a;
+  --bg-deep: #020206;
+  --bg-surface: rgba(13, 15, 29, 0.72);
+  --bg-wash: rgba(255, 255, 255, 0.04);
+  --bg-wash-strong: rgba(139, 92, 246, 0.11);
+  --bg-overlay: rgba(10, 12, 24, 0.86);
+  --text-primary: #f4f5fa;
+  --text-secondary: #a8b0c8;
+  --text-muted: #707994;
+  --accent-violet: #a78bfa;
+  --accent-cyan: #22d3ee;
+  --accent-rose: #f472b6;
+  --accent-emerald: #34d399;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --grad-spectral: linear-gradient(115deg, #a78bfa 0%, #22d3ee 46%, #f472b6 88%, #a78bfa 100%);
+  --grad-lava: linear-gradient(90deg, #f97316 0%, #ec4899 28%, #8b5cf6 58%, #22d3ee 86%, #f97316 100%);
+  --font-display: "Syne", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h: 76px;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f7f6f2;
+  --bg-deep: #eceae2;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-wash: rgba(15, 17, 28, 0.045);
+  --bg-wash-strong: rgba(109, 40, 217, 0.08);
+  --bg-overlay: rgba(255, 255, 255, 0.9);
+  --text-primary: #0f111c;
+  --text-secondary: #434960;
+  --text-muted: #666d86;
+  --accent-violet: #6d28d9;
+  --accent-cyan: #0891b2;
+  --accent-rose: #db2777;
+  --accent-emerald: #059669;
+  --hairline: rgba(15, 17, 28, 0.1);
+  --hairline-strong: rgba(15, 17, 28, 0.2);
+  --grad-spectral: linear-gradient(115deg, #6d28d9 0%, #0891b2 48%, #db2777 88%, #6d28d9 100%);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  scroll-padding-block-start: 92px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  background-color: transparent;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+a,
+button,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.tabular-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-spectral {
+  background: var(--grad-spectral);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.28);
+  border-radius: 999px;
+}
+
+/* Hidden Journey Scrollbar (cross-browser) */
+.journey-scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.journey-scroll-hidden::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Below-the-fold layout isolation for low-end devices */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 760px;
+}
+
+/* ==========================================================================
+   APPLE iOS 26 CRYSTAL LIQUID GLASS CAPSULE (1 of <=4 backdrop-filter nodes)
+   ========================================================================== */
+
+@layer components {
+  .liquid-nav-capsule {
+    position: relative;
+    background: rgba(255, 255, 255, 0.014);
+    -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
+    backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
+      inset 0 -1px 0.5px rgba(255, 255, 255, 0.06),
+      0 8px 26px -12px rgba(0, 0, 0, 0.26);
+    touch-action: none;
+    user-select: none;
+  }
+
+  .liquid-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition:
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms ease,
+      box-shadow 260ms ease;
+  }
+}
+
+[data-theme="light"] .liquid-nav-capsule {
+  background: rgba(255, 255, 255, 0.36);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0.5px rgba(15, 17, 28, 0.06),
+    0 8px 24px -12px rgba(15, 17, 28, 0.14);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-nav-capsule {
+    background: rgba(12, 14, 26, 0.86);
+  }
+  [data-theme="light"] .liquid-nav-capsule {
+    background: rgba(255, 255, 255, 0.92);
+  }
+}
+
+.liquid-nav-droplet {
+  background: radial-gradient(
+    ellipse 88% 92% at 32% 18%,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.05) 58%,
+    rgba(34, 211, 238, 0.09) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.52),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.1),
+    0 4px 16px -4px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="light"] .liquid-nav-droplet {
+  background: radial-gradient(
+    ellipse 88% 92% at 32% 18%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.44) 65%,
+    rgba(8, 145, 178, 0.1) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 4px 14px -4px rgba(15, 17, 28, 0.14);
+}
+
+/* ==========================================================================
+   GPU-COMPOSITED LIQUID INVERT BUTTONS (ZERO BORDER-RADIUS PAINT THRASHING!)
+   ========================================================================== */
+
+/* Liquid Button Variants (base .liquid-btn lives in @layer components so Tailwind utilities like hidden/fixed win) */
+
+.liquid-btn-primary {
+  color: #ffffff;
+  background: linear-gradient(125deg, #7c3aed 0%, #0ea5e9 52%, #ec4899 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    0 12px 28px -8px rgba(124, 58, 237, 0.46),
+    0 0 20px -6px rgba(34, 211, 238, 0.34);
+}
+
+.liquid-btn-ghost {
+  color: var(--text-primary);
+  background: var(--bg-wash);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    0 8px 20px -10px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .liquid-btn-ghost {
+  background: rgba(15, 17, 28, 0.055);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    0 6px 18px -10px rgba(15, 17, 28, 0.14);
+}
+
+.liquid-btn-invert-layer {
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+    #ffffff 0%,
+    #e0f7ff 55%,
+    #bae6fd 100%
+  );
+  transform: scale(0);
+  transform-origin: var(--btn-mx, 50%) var(--btn-my, 50%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 340ms cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 200ms ease;
+}
+
+[data-theme="light"] .liquid-btn-invert-layer {
+  background: radial-gradient(
+    circle at var(--btn-mx, 50%) var(--btn-my, 50%),
+    #070914 0%,
+    #1e1b4b 56%,
+    #0e7490 100%
+  );
+}
+
+.liquid-btn.is-inverted,
+.liquid-btn:hover {
+  color: #060711;
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
+    0 0 24px rgba(34, 211, 238, 0.45),
+    0 12px 30px -8px rgba(139, 92, 246, 0.36);
+}
+
+.liquid-btn.is-inverted .liquid-btn-invert-layer,
+.liquid-btn:hover .liquid-btn-invert-layer {
+  transform: scale(2.3);
+  opacity: 1;
+}
+
+[data-theme="light"] .liquid-btn.is-inverted,
+[data-theme="light"] .liquid-btn:hover {
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 1px rgba(34, 211, 238, 0.45),
+    0 12px 28px -8px rgba(15, 17, 28, 0.34);
+}
+
+.liquid-btn:not(:disabled):active {
+  transform: scale(0.96) !important;
+}
+
+/* ==========================================================================
+   GPU-COMPOSITED MOLTEN LAVA BARS (PURE translate3d — ZERO PAINT!)
+   ========================================================================== */
+
+@keyframes gpuLavaTranslate {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.lava-bar-shell {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.lava-bar-flow {
+  position: absolute;
+  inset: 0;
+  width: 200%;
+  background: linear-gradient(
+    90deg,
+    #f97316 0%,
+    #ec4899 15%,
+    #8b5cf6 32%,
+    #22d3ee 48%,
+    #f97316 50%,
+    #ec4899 65%,
+    #8b5cf6 82%,
+    #22d3ee 98%,
+    #f97316 100%
+  );
+  animation: gpuLavaTranslate 3.2s linear infinite;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   GPU AMBIENT LOOPING MOTIONS (PAUSED OFF-SCREEN & IN ECO MODE!)
+   ========================================================================== */
+
+@keyframes gpuMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes gpuMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gpuSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gpuSpinRev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gpuFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes gpuCaretBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes gpuSmokeDrift {
+  0% {
+    transform: translate3d(-3%, 1.5%, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.04);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(-2%, 1%, 0) scale(1.01);
+    opacity: 0.78;
+  }
+}
+
+.marquee-left-track {
+  display: flex;
+  width: max-content;
+  animation: gpuMarqueeLeft 34s linear infinite;
+}
+
+.marquee-right-track {
+  display: flex;
+  width: max-content;
+  animation: gpuMarqueeRight 40s linear infinite;
+}
+
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
+/* Signature Tactical HUD Crosshair */
+.hud-cursor-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  will-change: transform;
+}
+
+.hud-cursor-root.is-ready {
+  opacity: 1;
+}
+
+/* Footer Subtle Faded Wordmark (Never highlighted, always clearly viewable) */
+.footer-wordmark-faded {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 7.2vw, 6.8rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  background: linear-gradient(
+    180deg,
+    rgba(206, 214, 234, 0.26) 0%,
+    rgba(164, 174, 204, 0.14) 58%,
+    rgba(120, 130, 165, 0.04) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* Deeper Smoked Footer Veil */
+.mega-footer-surface {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(3, 3, 9, 0.74) 14%,
+    #020206 42%,
+    #010104 100%
+  );
+  color: #f4f5fa;
+}
+
+/* Static CSS Aurora Backdrop for Eco Mode (0% Canvas CPU!) */
+.eco-aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 45% at 18% 18%, rgba(139, 92, 246, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 72%, rgba(34, 211, 238, 0.11) 0%, transparent 70%);
+}
+
+[data-theme="light"] .eco-aurora-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 18% 18%, rgba(109, 40, 217, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 82% 72%, rgba(8, 145, 178, 0.08) 0%, transparent 70%);
+}
+
+/* Eco Mode & Reduced Motion Global Safety */
+[data-perf="eco"] .lava-bar-flow,
+[data-perf="eco"] .marquee-left-track,
+[data-perf="eco"] .marquee-right-track,
+[data-perf="eco"] .eco-pause {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile 16px input safeguard (prevents iOS Safari auto-zoom) */
+@media (max-width: 900px) {
+  input,
+  textarea {
+    font-size: 16px !important;
+  }
+}
