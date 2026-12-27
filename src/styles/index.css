@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    OBSIDIAN AURORA DARK & ALABASTER PEARL LIGHT DESIGN TOKENS
-   GPU-Composited Only (transform / opacity) — Built for 60fps Everywhere
+   Full Exact UI/UX Motion Parity + Smart Viewport & Eco Gating
    ========================================================================== */
 
 :root {
@@ -10,7 +10,7 @@
   --bg-deep: #020206;
   --bg-surface: rgba(13, 15, 29, 0.72);
   --bg-wash: rgba(255, 255, 255, 0.04);
-  --bg-wash-strong: rgba(139, 92, 246, 0.11);
+  --bg-wash-strong: rgba(139, 92, 246, 0.13);
   --bg-overlay: rgba(10, 12, 24, 0.86);
   --text-primary: #f4f5fa;
   --text-secondary: #a8b0c8;
@@ -22,7 +22,6 @@
   --hairline: rgba(255, 255, 255, 0.08);
   --hairline-strong: rgba(255, 255, 255, 0.16);
   --grad-spectral: linear-gradient(115deg, #a78bfa 0%, #22d3ee 46%, #f472b6 88%, #a78bfa 100%);
-  --grad-lava: linear-gradient(90deg, #f97316 0%, #ec4899 28%, #8b5cf6 58%, #22d3ee 86%, #f97316 100%);
   --font-display: "Syne", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -35,7 +34,7 @@
   --bg-deep: #eceae2;
   --bg-surface: rgba(255, 255, 255, 0.84);
   --bg-wash: rgba(15, 17, 28, 0.045);
-  --bg-wash-strong: rgba(109, 40, 217, 0.08);
+  --bg-wash-strong: rgba(109, 40, 217, 0.09);
   --bg-overlay: rgba(255, 255, 255, 0.9);
   --text-primary: #0f111c;
   --text-secondary: #434960;
@@ -95,21 +94,26 @@ button {
 .font-display {
   font-family: var(--font-display);
 }
-
 .font-mono-code {
   font-family: var(--font-mono);
 }
-
 .tabular-num {
   font-variant-numeric: tabular-nums;
 }
 
+@keyframes spectralFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .text-spectral {
   background: var(--grad-spectral);
-  background-size: 220% 100%;
+  background-size: 260% 260%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: spectralFlow 6.5s ease-in-out infinite;
 }
 
 /* Custom sleek scrollbar */
@@ -135,14 +139,159 @@ button {
   height: 0;
 }
 
-/* Below-the-fold layout isolation for low-end devices */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 1px 760px;
 }
 
 /* ==========================================================================
-   APPLE iOS 26 CRYSTAL LIQUID GLASS CAPSULE (1 of <=4 backdrop-filter nodes)
+   1. RESTORED SIGNATURE TACTICAL RGB CROSSHAIR HUD CURSOR (EXACT 0d3d49f)
+   ========================================================================== */
+
+.hud-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100050;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: difference;
+  color: #ffffff;
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hud-cursor.is-ready {
+  opacity: 1;
+}
+
+.hud-crosshair {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  transform: translate3d(var(--vx, 0px), var(--vy, 0px), 0) rotate(var(--rot, 0deg));
+  will-change: transform;
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.hud-crosshair::before,
+.hud-crosshair::after {
+  content: "";
+  position: absolute;
+  background: #ffffff;
+  animation: rgbDrift 3s ease-in-out infinite alternate;
+}
+
+.hud-crosshair::before {
+  top: 0;
+  left: 11px;
+  width: 2px;
+  height: 24px;
+}
+
+.hud-crosshair::after {
+  top: 11px;
+  left: 0;
+  width: 24px;
+  height: 2px;
+}
+
+@keyframes rgbDrift {
+  0% { box-shadow: -2px 0 4px rgba(255, 0, 80, 0.9), 2px 0 4px rgba(0, 255, 255, 0.9); }
+  50% { box-shadow: 2px -2px 4px rgba(255, 0, 255, 0.9), -2px 2px 4px rgba(0, 255, 100, 0.9); }
+  100% { box-shadow: 2px 2px 4px rgba(255, 0, 80, 0.9), -2px -2px 4px rgba(0, 255, 255, 0.9); }
+}
+
+.hud-pulse {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  animation: chromaticPulseScan 2.5s infinite cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chromaticPulseScan {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+    box-shadow: inset 0 0 0 rgba(255, 0, 80, 0), 0 0 0 rgba(0, 255, 255, 0);
+  }
+  50% {
+    opacity: 0.82;
+    border-color: rgba(255, 255, 255, 0.62);
+    box-shadow: inset -2px 0 8px rgba(255, 0, 80, 0.6), 2px 0 8px rgba(0, 255, 255, 0.6);
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+    box-shadow: inset -10px 0 20px rgba(255, 0, 80, 0), 10px 0 20px rgba(0, 255, 255, 0);
+  }
+}
+
+.hud-cursor.is-idle .hud-crosshair {
+  opacity: 0.32;
+  animation: standbyBreathe 3s infinite alternate ease-in-out;
+}
+
+.hud-cursor.is-idle .hud-data {
+  opacity: 0;
+  transform: translate3d(calc(var(--vx, 0px) * 0.5), calc(var(--vy, 0px) * 0.5), 0) scale(0.9);
+}
+
+.hud-cursor.is-idle .hud-pulse {
+  animation-duration: 4s;
+  opacity: 0.2;
+}
+
+@keyframes standbyBreathe {
+  0% { filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.2)); }
+  100% { filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8)); opacity: 0.7; }
+}
+
+.hud-cursor.active-target .hud-crosshair {
+  transform: translate3d(var(--vx, 0px), var(--vy, 0px), 0) rotate(45deg) scale(1.6);
+  opacity: 1;
+  animation: none;
+}
+
+.hud-data {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-family: var(--font-display), monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  border-left: 2px solid #cbd5e1;
+  padding-left: 10px;
+  opacity: 0.85;
+  color: #e2e8f0;
+  transform: translate3d(calc(var(--vx, 0px) * 0.5), calc(var(--vy, 0px) * 0.5), 0);
+  transition: opacity 0.3s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  animation: silverGlowVibrate 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes silverGlowVibrate {
+  0% { text-shadow: 0 0 6px rgba(226, 232, 240, 0.28); }
+  100% { text-shadow: 0 0 14px rgba(255, 255, 255, 0.72); }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .hud-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   2. APPLE iOS 26 3D TILT CRYSTAL LIQUID GLASS CAPSULE & DRAGGABLE BUBBLE
    ========================================================================== */
 
 @layer components {
@@ -153,10 +302,15 @@ button {
     backdrop-filter: blur(8px) saturate(165%) brightness(1.04);
     box-shadow:
       inset 0 1px 0.5px rgba(255, 255, 255, 0.24),
-      inset 0 -1px 0.5px rgba(255, 255, 255, 0.06),
-      0 8px 26px -12px rgba(0, 0, 0, 0.26);
+      inset 0 -1px 0.5px rgba(255, 255, 255, 0.05),
+      0 8px 26px -12px rgba(0, 0, 0, 0.24);
+    transform: rotateX(var(--nav-rx, 0deg)) rotateY(var(--nav-ry, 0deg)) translateZ(0);
+    transform-style: preserve-3d;
+    will-change: transform;
+    overflow: hidden;
     touch-action: none;
     user-select: none;
+    transition: transform 280ms var(--ease-expo), background-color 280ms ease, box-shadow 300ms ease;
   }
 
   .liquid-btn {
@@ -167,31 +321,51 @@ button {
     gap: 8px;
     overflow: hidden;
     isolation: isolate;
-    border-radius: 999px;
+    border-radius: 28px 18px 26px 20px / 22px 26px 18px 24px;
     font-weight: 600;
     white-space: nowrap;
     border: 1px solid transparent;
+    will-change: transform;
     transition:
-      transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-      color 220ms ease,
-      box-shadow 260ms ease;
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 240ms ease,
+      box-shadow 280ms ease,
+      background-color 260ms ease,
+      filter 240ms ease;
   }
 }
 
+.liquid-nav-capsule::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    170px circle at var(--nav-x, 50%) var(--nav-y, 50%),
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(34, 211, 238, 0.06) 44%,
+    transparent 74%
+  );
+}
+
 [data-theme="light"] .liquid-nav-capsule {
-  background: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.02);
+  backdrop-filter: blur(8px) saturate(165%) brightness(1.02);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.92),
-    inset 0 -1px 0.5px rgba(15, 17, 28, 0.06),
-    0 8px 24px -12px rgba(15, 17, 28, 0.14);
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0.5px rgba(15, 17, 28, 0.04),
+    0 8px 24px -12px rgba(15, 17, 28, 0.12);
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .liquid-nav-capsule {
-    background: rgba(12, 14, 26, 0.86);
+    background: rgba(12, 14, 26, 0.82);
   }
   [data-theme="light"] .liquid-nav-capsule {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.9);
   }
 }
 
@@ -208,11 +382,24 @@ button {
     0 4px 16px -4px rgba(0, 0, 0, 0.24);
 }
 
+.liquid-nav-droplet.is-dragging {
+  background: radial-gradient(
+    ellipse 90% 95% at 32% 16%,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(34, 211, 238, 0.16) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.74),
+    inset 0 -1.5px 2px rgba(34, 211, 238, 0.28),
+    0 8px 24px -4px rgba(34, 211, 238, 0.3);
+}
+
 [data-theme="light"] .liquid-nav-droplet {
   background: radial-gradient(
     ellipse 88% 92% at 32% 18%,
-    rgba(255, 255, 255, 0.92) 0%,
-    rgba(255, 255, 255, 0.44) 65%,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(255, 255, 255, 0.42) 65%,
     rgba(8, 145, 178, 0.1) 100%
   );
   box-shadow:
@@ -221,26 +408,46 @@ button {
 }
 
 /* ==========================================================================
-   GPU-COMPOSITED LIQUID INVERT BUTTONS (ZERO BORDER-RADIUS PAINT THRASHING!)
+   3. FLEXIBLE ORGANIC LIQUID-MOTION BUTTONS + CURSOR-APPROACH INVERSION
    ========================================================================== */
 
-/* Liquid Button Variants (base .liquid-btn lives in @layer components so Tailwind utilities like hidden/fixed win) */
+@keyframes liquidBlobMorph {
+  0%, 100% { border-radius: 28px 18px 26px 20px / 22px 26px 18px 24px; }
+  33% { border-radius: 20px 30px 18px 28px / 26px 18px 26px 20px; }
+  66% { border-radius: 26px 20px 30px 18px / 18px 26px 22px 28px; }
+}
+
+[data-perf="ultra"] .liquid-btn {
+  animation: liquidBlobMorph 9.5s ease-in-out infinite;
+}
 
 .liquid-btn-primary {
   color: #ffffff;
-  background: linear-gradient(125deg, #7c3aed 0%, #0ea5e9 52%, #ec4899 100%);
+  background: linear-gradient(
+    130deg,
+    rgba(124, 58, 237, 0.9) 0%,
+    rgba(14, 165, 233, 0.88) 52%,
+    rgba(236, 72, 153, 0.88) 100%
+  );
+  background-size: 240% 240%;
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.42),
-    0 12px 28px -8px rgba(124, 58, 237, 0.46),
-    0 0 20px -6px rgba(34, 211, 238, 0.34);
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
+    inset 0 -2px 6px rgba(10, 12, 28, 0.24),
+    0 12px 32px -8px rgba(124, 58, 237, 0.48),
+    0 0 22px -6px rgba(34, 211, 238, 0.36);
+}
+
+[data-perf="ultra"] .liquid-btn-primary {
+  animation: liquidBlobMorph 9s ease-in-out infinite, spectralFlow 7s ease-in-out infinite;
 }
 
 .liquid-btn-ghost {
   color: var(--text-primary);
-  background: var(--bg-wash);
+  background: rgba(255, 255, 255, 0.048);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.2),
-    0 8px 20px -10px rgba(0, 0, 0, 0.3);
+    inset 0 1px 1px rgba(255, 255, 255, 0.26),
+    inset 0 -1px 2px rgba(34, 211, 238, 0.14),
+    0 8px 22px -10px rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="light"] .liquid-btn-ghost {
@@ -250,6 +457,7 @@ button {
     0 6px 18px -10px rgba(15, 17, 28, 0.14);
 }
 
+/* Liquid Radial Inversion Flood expanding from Exact Cursor Approach Edge */
 .liquid-btn-invert-layer {
   position: absolute;
   inset: -4px;
@@ -258,16 +466,13 @@ button {
   background: radial-gradient(
     circle at var(--btn-mx, 50%) var(--btn-my, 50%),
     #ffffff 0%,
-    #e0f7ff 55%,
+    #e0f7ff 48%,
     #bae6fd 100%
   );
-  transform: scale(0);
-  transform-origin: var(--btn-mx, 50%) var(--btn-my, 50%);
+  clip-path: circle(0% at var(--btn-mx, 50%) var(--btn-my, 50%));
   opacity: 0;
   pointer-events: none;
-  transition:
-    transform 340ms cubic-bezier(0.2, 0.9, 0.25, 1),
-    opacity 200ms ease;
+  transition: clip-path 380ms cubic-bezier(0.2, 0.9, 0.25, 1), opacity 220ms ease;
 }
 
 [data-theme="light"] .liquid-btn-invert-layer {
@@ -279,27 +484,32 @@ button {
   );
 }
 
+.liquid-btn.is-approaching .liquid-btn-invert-layer {
+  opacity: 0.34;
+  clip-path: circle(calc(var(--btn-prox, 0) * 65%) at var(--btn-mx, 50%) var(--btn-my, 50%));
+}
+
 .liquid-btn.is-inverted,
 .liquid-btn:hover {
-  color: #060711;
+  color: #060711 !important;
   box-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
-    0 0 24px rgba(34, 211, 238, 0.45),
-    0 12px 30px -8px rgba(139, 92, 246, 0.36);
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    0 0 28px rgba(34, 211, 238, 0.52),
+    0 14px 36px -8px rgba(139, 92, 246, 0.44);
 }
 
 .liquid-btn.is-inverted .liquid-btn-invert-layer,
 .liquid-btn:hover .liquid-btn-invert-layer {
-  transform: scale(2.3);
   opacity: 1;
+  clip-path: circle(150% at var(--btn-mx, 50%) var(--btn-my, 50%));
 }
 
 [data-theme="light"] .liquid-btn.is-inverted,
 [data-theme="light"] .liquid-btn:hover {
-  color: #ffffff;
+  color: #ffffff !important;
   box-shadow:
-    inset 0 1px 1px rgba(34, 211, 238, 0.45),
-    0 12px 28px -8px rgba(15, 17, 28, 0.34);
+    inset 0 1px 1.5px rgba(34, 211, 238, 0.5),
+    0 14px 32px -8px rgba(15, 17, 28, 0.36);
 }
 
 .liquid-btn:not(:disabled):active {
@@ -307,16 +517,17 @@ button {
 }
 
 /* ==========================================================================
-   GPU-COMPOSITED MOLTEN LAVA BARS (PURE translate3d — ZERO PAINT!)
+   4. MOLTEN LAVA-LEVEL BARS + ELECTRIC PULSES + SECTION MOTIONS
    ========================================================================== */
 
 @keyframes gpuLavaTranslate {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0%, 0, 0); }
+}
+
+@keyframes gpuLavaVertical {
+  0% { transform: translate3d(0, -50%, 0); }
+  100% { transform: translate3d(0, 0%, 0); }
 }
 
 .lava-bar-shell {
@@ -341,81 +552,108 @@ button {
     #22d3ee 98%,
     #f97316 100%
   );
-  animation: gpuLavaTranslate 3.2s linear infinite;
+  animation: gpuLavaTranslate 3s linear infinite;
   will-change: transform;
 }
 
-/* ==========================================================================
-   GPU AMBIENT LOOPING MOTIONS (PAUSED OFF-SCREEN & IN ECO MODE!)
-   ========================================================================== */
-
-@keyframes gpuMarqueeLeft {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+.lava-spine-flow {
+  position: absolute;
+  inset: 0;
+  height: 200%;
+  background: linear-gradient(
+    180deg,
+    #f97316 0%,
+    #ec4899 16%,
+    #8b5cf6 33%,
+    #22d3ee 48%,
+    #f97316 50%,
+    #ec4899 66%,
+    #8b5cf6 83%,
+    #22d3ee 98%,
+    #f97316 100%
+  );
+  animation: gpuLavaVertical 4.4s linear infinite;
+  will-change: transform;
 }
 
-@keyframes gpuMarqueeRight {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes ledPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55), 0 0 10px #34d399; }
+  50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0), 0 0 14px #34d399; }
 }
 
-@keyframes gpuSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.status-led-pulse {
+  animation: ledPulse 2.4s ease-in-out infinite;
 }
 
-@keyframes gpuSpinRev {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
+@keyframes scrollBeam {
+  0% { transform: translate3d(0, -100%, 0); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate3d(0, 220%, 0); opacity: 0; }
+}
+
+.scroll-cue-beam {
+  animation: scrollBeam 2.2s var(--ease-expo) infinite;
 }
 
 @keyframes gpuFloatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+.float-slow {
+  animation: gpuFloatSlow 7.5s ease-in-out infinite;
+}
+
+@keyframes electricCoronaFlash {
+  0%, 78%, 100% { opacity: 0.76; transform: scale(1); }
+  82% { opacity: 1; transform: scale(1.16); }
+  86% { opacity: 0.65; transform: scale(0.98); }
+  90% { opacity: 1; transform: scale(1.1); }
+}
+
+.electric-flash {
+  animation: electricCoronaFlash 4.6s ease-in-out infinite;
+}
+
+@keyframes sparkleOrbit {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.18); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.sparkle-orbit {
+  display: inline-block;
+  animation: sparkleOrbit 11s ease-in-out infinite;
+}
+
+@keyframes gpuSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes gpuSpinRev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes portalHaloBreathe {
+  0% { transform: scale(0.95) rotate(0deg); opacity: 0.78; }
+  100% { transform: scale(1.08) rotate(22deg); opacity: 1; }
 }
 
 @keyframes gpuCaretBlink {
-  0%, 49% {
-    opacity: 1;
-  }
-  50%, 100% {
-    opacity: 0.15;
-  }
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.15; }
 }
 
-@keyframes gpuSmokeDrift {
-  0% {
-    transform: translate3d(-3%, 1.5%, 0) scale(1);
-    opacity: 0.72;
-  }
-  50% {
-    transform: translate3d(3%, -2%, 0) scale(1.04);
-    opacity: 0.94;
-  }
-  100% {
-    transform: translate3d(-2%, 1%, 0) scale(1.01);
-    opacity: 0.78;
-  }
+/* Marquee Dual Tech Streams */
+@keyframes gpuMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes gpuMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
 }
 
 .marquee-left-track {
@@ -423,35 +661,150 @@ button {
   width: max-content;
   animation: gpuMarqueeLeft 34s linear infinite;
 }
-
 .marquee-right-track {
   display: flex;
   width: max-content;
   animation: gpuMarqueeRight 40s linear infinite;
 }
 
-.anim-paused,
-.anim-paused * {
-  animation-play-state: paused !important;
+/* Projects Drifting Smoke Edges + 3D Isometric Deck */
+@keyframes smokeDriftTop {
+  0% { transform: translate3d(-4%, 0, 0) scale(1); }
+  100% { transform: translate3d(4%, 6px, 0) scale(1.06); }
+}
+@keyframes smokeDriftBottom {
+  0% { transform: translate3d(4%, 0, 0) scale(1.04); }
+  100% { transform: translate3d(-4%, -6px, 0) scale(1); }
 }
 
-/* Signature Tactical HUD Crosshair */
-.hud-cursor-root {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
+.smoke-veil-top {
+  background:
+    radial-gradient(ellipse 46% 65% at 22% 18%, rgba(139, 92, 246, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 65% at 78% 15%, rgba(34, 211, 238, 0.18) 0%, transparent 70%),
+    linear-gradient(180deg, var(--bg-canvas) 0%, rgba(5, 5, 10, 0.56) 44%, transparent 100%);
+  animation: smokeDriftTop 18s ease-in-out infinite alternate;
+}
+
+.smoke-veil-bottom {
+  background:
+    radial-gradient(ellipse 46% 65% at 26% 85%, rgba(244, 114, 182, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 44% 65% at 76% 82%, rgba(139, 92, 246, 0.22) 0%, transparent 70%),
+    linear-gradient(0deg, var(--bg-canvas) 0%, rgba(5, 5, 10, 0.56) 44%, transparent 100%);
+  animation: smokeDriftBottom 20s ease-in-out infinite alternate;
+}
+
+@media (min-width: 901px) {
+  .iso-deck-stage {
+    perspective: 1200px;
+  }
+  .iso-deck-track {
+    transform-style: preserve-3d;
+    transform: rotateY(-16deg) rotateX(5deg);
+    padding: 18px 24px 18px 34px;
+  }
+  .iso-card {
+    transform-style: preserve-3d;
+    transition: transform 320ms var(--ease-expo), border-color 240ms ease, box-shadow 280ms ease, opacity 240ms ease;
+    opacity: 0.76;
+  }
+  .iso-card:hover {
+    opacity: 1;
+    transform: translateZ(20px);
+  }
+  .iso-card.is-active {
+    opacity: 1;
+    transform: translateZ(52px) scale(1.04);
+    box-shadow: -18px 18px 36px rgba(0, 0, 0, 0.62), 0 0 28px rgba(139, 92, 246, 0.38);
+  }
+}
+
+/* Journey Entry Cursor-Following Aurora Wash */
+.timeline-aurora-entry {
+  position: relative;
+  transition: transform 280ms var(--ease-expo), background-color 260ms ease;
+}
+.timeline-aurora-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(480px circle at var(--spot-x, 20%) var(--spot-y, 50%), var(--bg-wash-strong) 0%, transparent 65%);
   opacity: 0;
-  transition: opacity 240ms ease;
-  will-change: transform;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+@media (hover: hover) {
+  .timeline-aurora-entry:hover::before {
+    opacity: 1;
+  }
+  .timeline-aurora-entry:hover {
+    transform: translateX(6px);
+  }
 }
 
-.hud-cursor-root.is-ready {
-  opacity: 1;
+/* Contact Molten Focus Input Beam */
+.input-beam-wrap {
+  position: relative;
+}
+.input-beam-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 320ms var(--ease-expo);
+  pointer-events: none;
+}
+.input-beam-wrap:focus-within .input-beam-line {
+  transform: scaleX(1);
 }
 
-/* Footer Subtle Faded Wordmark (Never highlighted, always clearly viewable) */
+/* Dynamic Icon Hover Micro-Motions */
+@keyframes iconPhoneRing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-14deg); }
+  40% { transform: rotate(12deg); }
+  60% { transform: rotate(-8deg); }
+  80% { transform: rotate(5deg); }
+}
+
+.icon-spin-slow {
+  animation: gpuSpin 16s linear infinite;
+}
+
+.ic-gh,
+.ic-send,
+.ic-lift {
+  transition: transform 220ms var(--ease-expo);
+}
+
+@media (hover: hover) {
+  a:hover .ic-gh, button:hover .ic-gh { transform: rotate(-10deg) scale(1.16); }
+  a:hover .ic-send, button:hover .ic-send { transform: translate3d(3px, -3px, 0) scale(1.12); }
+  a:hover .ic-phone { animation: iconPhoneRing 480ms ease-in-out; }
+  a:hover .ic-lift, button:hover .ic-lift { transform: translateY(-2px) scale(1.12); }
+}
+
+/* Deeper Smoked Footer Dual Billowing Smoke + Subtle Faded Wordmark */
+.mega-footer-surface {
+  background: linear-gradient(180deg, transparent 0%, rgba(3, 3, 9, 0.74) 14%, #020206 42%, #010104 100%);
+  color: #f4f5fa;
+}
+
+@keyframes footerSmokeBillowA {
+  0% { transform: translate3d(-4%, 2%, 0) scale(1); opacity: 0.76; }
+  50% { transform: translate3d(3%, -3%, 0) scale(1.06); opacity: 0.96; }
+  100% { transform: translate3d(-2%, 1%, 0) scale(1.02); opacity: 0.84; }
+}
+@keyframes footerSmokeBillowB {
+  0% { transform: translate3d(4%, 4%, 0) scale(1.03); opacity: 0.64; }
+  50% { transform: translate3d(-4%, -4%, 0) scale(1.1); opacity: 0.92; }
+  100% { transform: translate3d(2%, -1%, 0) scale(1); opacity: 0.72; }
+}
+
 .footer-wordmark-faded {
   font-family: var(--font-display);
   font-size: clamp(1.38rem, 7.2vw, 6.8rem);
@@ -470,19 +823,7 @@ button {
   user-select: none;
 }
 
-/* Deeper Smoked Footer Veil */
-.mega-footer-surface {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(3, 3, 9, 0.74) 14%,
-    #020206 42%,
-    #010104 100%
-  );
-  color: #f4f5fa;
-}
-
-/* Static CSS Aurora Backdrop for Eco Mode (0% Canvas CPU!) */
+/* Static CSS Aurora Backdrop for Eco Mode */
 .eco-aurora-bg {
   position: fixed;
   inset: 0;
@@ -492,35 +833,42 @@ button {
     radial-gradient(ellipse 60% 45% at 18% 18%, rgba(139, 92, 246, 0.14) 0%, transparent 70%),
     radial-gradient(ellipse 55% 45% at 82% 72%, rgba(34, 211, 238, 0.11) 0%, transparent 70%);
 }
-
 [data-theme="light"] .eco-aurora-bg {
   background:
     radial-gradient(ellipse 60% 45% at 18% 18%, rgba(109, 40, 217, 0.08) 0%, transparent 70%),
     radial-gradient(ellipse 55% 45% at 82% 72%, rgba(8, 145, 178, 0.08) 0%, transparent 70%);
 }
 
-/* Eco Mode & Reduced Motion Global Safety */
+/* Viewport Pause & Eco / Reduced Motion Safety */
+.anim-paused,
+.anim-paused * {
+  animation-play-state: paused !important;
+}
+
 [data-perf="eco"] .lava-bar-flow,
+[data-perf="eco"] .lava-spine-flow,
 [data-perf="eco"] .marquee-left-track,
 [data-perf="eco"] .marquee-right-track,
+[data-perf="eco"] .smoke-veil-top,
+[data-perf="eco"] .smoke-veil-bottom,
+[data-perf="eco"] .float-slow,
+[data-perf="eco"] .electric-flash,
+[data-perf="eco"] .sparkle-orbit,
+[data-perf="eco"] .icon-spin-slow,
 [data-perf="eco"] .eco-pause {
   animation: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* Mobile 16px input safeguard (prevents iOS Safari auto-zoom) */
 @media (max-width: 900px) {
-  input,
-  textarea {
+  input, textarea {
     font-size: 16px !important;
   }
 }

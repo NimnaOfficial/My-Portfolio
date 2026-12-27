@@ -57,24 +57,16 @@ export const ProjectsSection: React.FC = () => {
       id="projects"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative overflow-hidden py-[clamp(90px,12vh,150px)] cv-auto"
+      className={`relative overflow-hidden py-[clamp(90px,12vh,150px)] cv-auto ${!inView ? "anim-paused" : ""}`}
     >
-      {/* Top & Bottom Seamless Smoked Edge Transitions (No Hard Border Lines) */}
+      {/* Top & Bottom Seamless Drifting Smoked Motion Veils (No Hard Border Lines) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-28 z-[3]"
-        style={{
-          background:
-            "linear-gradient(180deg, var(--bg-canvas) 0%, rgba(5,5,10,0.45) 55%, transparent 100%)",
-        }}
+        className="smoke-veil-top pointer-events-none absolute -top-4 -inset-x-[10%] h-36 z-[3]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 inset-x-0 h-28 z-[3]"
-        style={{
-          background:
-            "linear-gradient(0deg, var(--bg-canvas) 0%, rgba(5,5,10,0.45) 55%, transparent 100%)",
-        }}
+        className="smoke-veil-bottom pointer-events-none absolute -bottom-4 -inset-x-[10%] h-36 z-[3]"
       />
 
       {/* Lazy Single Active Cinema Backdrop (90% less image RAM on low-end devices!) */}
@@ -152,7 +144,7 @@ export const ProjectsSection: React.FC = () => {
               onClick={() => setAutoplay((v) => !v)}
               className="px-4 py-1.5 font-mono-code text-[0.72rem] tracking-[0.14em] text-white min-h-[40px]"
             >
-              <span className={`w-2 h-2 rounded-full ${autoplay ? "bg-emerald-400" : "bg-slate-400"}`} />
+              <span className={`w-2 h-2 rounded-full ${autoplay ? "bg-emerald-400 status-led-pulse" : "bg-slate-400"}`} />
               <span>{autoplay ? "AUTO" : "PAUSED"}</span>
             </LiquidButton>
           </div>
@@ -194,7 +186,7 @@ export const ProjectsSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 text-[0.9rem] min-h-[48px]"
                 >
-                  <GitHubIcon className="w-4 h-4" />
+                  <GitHubIcon className="w-4 h-4 ic-gh" />
                   <span>Explore Repository ↗</span>
                 </LiquidButton>
 
@@ -217,11 +209,11 @@ export const ProjectsSection: React.FC = () => {
                     className="px-6 py-3.5 text-[0.9rem] text-white min-h-[48px]"
                   >
                     {isTelegram ? (
-                      <TelegramIcon className="w-4 h-4" />
+                      <TelegramIcon className="w-4 h-4 ic-send" />
                     ) : currentProject.externalOnly ? (
-                      <Globe className="w-4 h-4" />
+                      <Globe className="w-4 h-4 ic-lift" />
                     ) : (
-                      <AppWindow className="w-4 h-4" />
+                      <AppWindow className="w-4 h-4 ic-lift" />
                     )}
                     <span>{currentProject.liveLabel || "Preview Live Demo"}</span>
                   </LiquidButton>
@@ -241,8 +233,8 @@ export const ProjectsSection: React.FC = () => {
               <ChevronUp className="w-4 h-4" />
             </button>
 
-            <div className="w-full min-[901px]:max-h-[440px] min-[901px]:overflow-y-auto max-[900px]:overflow-x-auto max-[900px]:snap-x max-[900px]:snap-mandatory journey-scroll-hidden py-2">
-              <div className="flex min-[901px]:flex-col max-[900px]:flex-row gap-3 px-1">
+            <div className="iso-deck-stage w-full min-[901px]:max-h-[470px] min-[901px]:overflow-y-auto max-[900px]:overflow-x-auto max-[900px]:snap-x max-[900px]:snap-mandatory journey-scroll-hidden py-2">
+              <div className="iso-deck-track flex min-[901px]:flex-col max-[900px]:flex-row gap-3.5 px-1">
                 {filtered.map((proj, idx) => {
                   const active = proj.index === currentProject.index;
                   return (
@@ -250,12 +242,18 @@ export const ProjectsSection: React.FC = () => {
                       key={proj.id}
                       type="button"
                       onClick={() => setActiveProjectIndex(proj.index)}
-                      className={`group relative flex items-center gap-3.5 p-3 rounded-2xl text-left transition-[transform,background-color,border-color] duration-200 max-[900px]:w-[240px] max-[900px]:shrink-0 max-[900px]:snap-center border ${
+                      className={`iso-card group relative flex items-center gap-3.5 p-3 rounded-2xl text-left max-[900px]:w-[240px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden ${
                         active
-                          ? "bg-white/[0.1] border-cyan-400/50 shadow-[0_0_24px_-6px_rgba(34,211,238,0.45)] min-[901px]:-translate-x-1"
-                          : "bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.06]"
+                          ? "is-active bg-white/[0.11] border-cyan-400/55"
+                          : "bg-white/[0.03] border-white/[0.07] hover:bg-white/[0.07]"
                       }`}
                     >
+                      {active && (
+                        <span
+                          aria-hidden="true"
+                          className="electric-flash absolute left-0 inset-y-2 w-[3px] rounded-full bg-gradient-to-b from-violet-400 via-cyan-400 to-pink-400 shadow-[0_0_12px_#22d3ee]"
+                        />
+                      )}
                       <img
                         src={proj.thumbImage}
                         alt=""

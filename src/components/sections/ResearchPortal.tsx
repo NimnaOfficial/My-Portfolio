@@ -5,6 +5,7 @@ import { CSX_PILLARS, type CsxPillarKey } from "../../data/research";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { usePerformance } from "../../context/PerformanceContext";
 import { LiquidButton } from "../ui/LiquidButton";
+import { KineticHeading } from "../ui/KineticHeading";
 import { GitHubIcon } from "../icons/BrandIcons";
 
 export const ResearchPortal: React.FC = () => {
@@ -52,7 +53,13 @@ export const ResearchPortal: React.FC = () => {
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -inset-12 rounded-full transition-[background] duration-500"
-              style={{ background: haloGrad }}
+              style={{
+                background: haloGrad,
+                animation:
+                  reducedMotion || tier === "eco"
+                    ? "none"
+                    : "portalHaloBreathe 9s ease-in-out infinite alternate",
+              }}
             />
             <svg viewBox="0 0 360 360" className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
               <defs>
@@ -88,6 +95,7 @@ export const ResearchPortal: React.FC = () => {
                 stroke="url(#portal-gb)"
                 strokeWidth="1.8"
                 strokeDasharray="16 12"
+                className="electric-flash"
                 style={{
                   transformOrigin: "180px 180px",
                   animation: reducedMotion || tier === "eco" ? "none" : "gpuSpinRev 22s linear infinite",
@@ -110,7 +118,7 @@ export const ResearchPortal: React.FC = () => {
 
             <span className="relative z-10 w-[56%] h-[56%] rounded-full flex flex-col items-center justify-center gap-1.5 text-center px-3 bg-[var(--bg-surface)] border border-white/10">
               <span className="inline-flex items-center gap-1.5 font-mono-code text-[0.66rem] tracking-[0.16em] text-[var(--accent-cyan)]">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 status-led-pulse" />
                 LIVE NODE
               </span>
               <span className="font-display font-extrabold text-[1.15rem] text-spectral">
@@ -131,11 +139,10 @@ export const ResearchPortal: React.FC = () => {
           <span className="inline-block font-mono-code text-[0.74rem] font-semibold tracking-[0.18em] uppercase text-spectral mb-3">
             05 // RESEARCH GATEWAY
           </span>
-          <h2 className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] mb-4 [text-wrap:balance]">
-            CSx-PEDIA
-            <br />
-            Research Portal.
-          </h2>
+          <KineticHeading
+            lines={["CSx-PEDIA", "Research Portal."]}
+            className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] mb-4 [text-wrap:balance]"
+          />
           <p className="text-[0.98rem] leading-[1.72] text-[var(--text-secondary)] max-w-[60ch] mb-7 [text-wrap:pretty]">
             {activePillar.summary}
           </p>
@@ -181,7 +188,7 @@ export const ResearchPortal: React.FC = () => {
               onClick={() => openDemoWindow({ key: "csxpedia" })}
               className="px-6 py-3.5 text-[0.9rem] min-h-[48px]"
             >
-              <AppWindow className="w-4 h-4" />
+              <AppWindow className="w-4 h-4 ic-lift" />
               <span>Open Portal Window</span>
             </LiquidButton>
 
@@ -191,7 +198,7 @@ export const ResearchPortal: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-[0.9rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px]"
             >
-              <Globe className="w-4 h-4" />
+              <Globe className="w-4 h-4 ic-lift" />
               <span>Visit Full Site ↗</span>
             </a>
 
@@ -201,7 +208,7 @@ export const ResearchPortal: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-[0.9rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px]"
             >
-              <GitHubIcon className="w-4 h-4" />
+              <GitHubIcon className="w-4 h-4 ic-gh" />
               <span>Source ↗</span>
             </a>
           </div>

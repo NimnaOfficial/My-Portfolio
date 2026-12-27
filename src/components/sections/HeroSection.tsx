@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FlaskConical, Send, ShieldCheck, Orbit, Layers, FileText, Terminal } from "lucide-react";
-import { m, AnimatePresence } from "motion/react";
+import { m, AnimatePresence, useInView } from "motion/react";
 import { LENS_PROFILES, ROLE_SLIDES, type VisitorLensKey } from "../../data/profile";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { usePerformance } from "../../context/PerformanceContext";
@@ -13,6 +13,8 @@ const FULL_LEN = LINE1.length + LINE2.length;
 export const HeroSection: React.FC = () => {
   const { activeLens, setActiveLens, openResumeModal, openCmd, scrollToSection } = usePortfolio();
   const { reducedMotion, tier } = usePerformance();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(sectionRef, { amount: 0.1 });
 
   const [typedCount, setTypedCount] = useState(reducedMotion ? FULL_LEN : 0);
   const [roleIndex, setRoleIndex] = useState(0);
@@ -79,25 +81,28 @@ export const HeroSection: React.FC = () => {
   const renderCtaIcon = () => {
     switch (profile.ctaIcon) {
       case "send":
-        return <Send className="w-4 h-4 shrink-0" />;
+        return <Send className="w-4 h-4 shrink-0 ic-send" />;
       case "shield":
-        return <ShieldCheck className="w-4 h-4 shrink-0" />;
+        return <ShieldCheck className="w-4 h-4 shrink-0 ic-lift" />;
       case "orbit":
-        return <Orbit className="w-4 h-4 shrink-0" />;
+        return <Orbit className="w-4 h-4 shrink-0 icon-spin-slow" />;
       default:
-        return <FlaskConical className="w-4 h-4 shrink-0" />;
+        return <FlaskConical className="w-4 h-4 shrink-0 ic-lift" />;
     }
   };
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative min-h-[100dvh] flex flex-col justify-center max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] pt-[calc(var(--nav-h)+36px+env(safe-area-inset-top,0px))] pb-20"
+      className={`relative min-h-[100dvh] flex flex-col justify-center max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] pt-[calc(var(--nav-h)+36px+env(safe-area-inset-top,0px))] pb-20 max-[900px]:pb-28 ${
+        !inView ? "anim-paused" : ""
+      }`}
     >
       <div className="flex flex-col items-start max-[900px]:items-center max-[900px]:text-center">
         {/* Live Eyebrow */}
         <div className="inline-flex flex-wrap items-center justify-center gap-2.5 mb-5">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-emerald-400 status-led-pulse shrink-0" aria-hidden="true" />
           <span className="font-mono-code text-[0.72rem] tracking-[0.16em] uppercase text-[var(--text-muted)]">
             K.G.L. SANDANIMNE // NIBM COLOMBO // OPEN FOR SYSTEMS &amp; ENGINEERING ROLES
           </span>
@@ -240,7 +245,7 @@ export const HeroSection: React.FC = () => {
             }}
             className="inline-flex items-center gap-2 text-[0.9rem] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px]"
           >
-            <Layers className="w-4 h-4 shrink-0" />
+            <Layers className="w-4 h-4 shrink-0 ic-lift" />
             <span>Explore 13 systems ↗</span>
           </a>
 
@@ -250,7 +255,7 @@ export const HeroSection: React.FC = () => {
             onClick={openResumeModal}
             className="inline-flex items-center gap-2 text-[0.9rem] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px]"
           >
-            <FileText className="w-4 h-4 shrink-0" />
+            <FileText className="w-4 h-4 shrink-0 ic-lift" />
             <span>Open official CV ↗</span>
           </button>
 
@@ -260,7 +265,7 @@ export const HeroSection: React.FC = () => {
             onClick={openCmd}
             className="inline-flex items-center gap-2 text-[0.9rem] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors min-h-[44px]"
           >
-            <Terminal className="w-4 h-4 shrink-0" />
+            <Terminal className="w-4 h-4 shrink-0 ic-lift" />
             <span>Command</span>
             <kbd className="font-mono-code text-[0.7rem] px-1.5 py-0.5 rounded bg-[var(--bg-wash)] text-[var(--accent-cyan)]">
               ⌘K
@@ -268,6 +273,22 @@ export const HeroSection: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Restored Signature Animated Vertical Scroll Light-Beam Cue */}
+      <a
+        href="#about"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToSection("#about");
+        }}
+        aria-label="Scroll to philosophy section"
+        className="hidden min-[901px]:flex items-center gap-3 absolute right-[clamp(18px,4.5vw,56px)] bottom-9 text-[var(--text-muted)] hover:text-[var(--accent-cyan)] transition-colors"
+      >
+        <span className="relative w-[2px] h-11 rounded-full bg-[var(--hairline-strong)] overflow-hidden" aria-hidden="true">
+          <span className="scroll-cue-beam absolute inset-x-0 top-0 h-5 rounded-full bg-gradient-to-b from-transparent via-cyan-400 to-violet-400" />
+        </span>
+        <span className="font-mono-code text-[0.66rem] tracking-[0.22em] uppercase">SCROLL</span>
+      </a>
     </section>
   );
 };

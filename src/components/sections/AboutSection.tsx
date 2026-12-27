@@ -2,10 +2,13 @@ import React, { useEffect, useRef, useState } from "react";
 import { m, useInView } from "motion/react";
 import { ABOUT_METRICS } from "../../data/profile";
 import { usePerformance } from "../../context/PerformanceContext";
+import { KineticHeading } from "../ui/KineticHeading";
 
 export const AboutSection: React.FC = () => {
   const { reducedMotion } = usePerformance();
+  const sectionRef = useRef<HTMLElement | null>(null);
   const metricsRef = useRef<HTMLDivElement | null>(null);
+  const sectionInView = useInView(sectionRef, { amount: 0.1 });
   const inView = useInView(metricsRef, { once: true, amount: 0.25 });
   const [progress, setProgress] = useState(reducedMotion ? 1 : 0);
 
@@ -29,8 +32,11 @@ export const AboutSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="relative max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] py-[clamp(70px,10vh,128px)] cv-auto"
+      className={`relative max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] py-[clamp(70px,10vh,128px)] cv-auto ${
+        !sectionInView ? "anim-paused" : ""
+      }`}
     >
       <m.div
         initial={reducedMotion ? false : { opacity: 0, y: 20 }}
@@ -43,13 +49,10 @@ export const AboutSection: React.FC = () => {
           <span className="inline-block font-mono-code text-[0.74rem] font-semibold tracking-[0.18em] uppercase text-spectral mb-3.5">
             01 // PHILOSOPHY
           </span>
-          <h2 className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]">
-            Build clean.
-            <br />
-            Think scalable.
-            <br />
-            Design intentionally.
-          </h2>
+          <KineticHeading
+            lines={["Build clean.", "Think scalable.", "Design intentionally."]}
+            className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]"
+          />
         </div>
 
         <div className="min-w-0 space-y-5 text-[clamp(0.98rem,1.25vw,1.08rem)] leading-[1.78] text-[var(--text-secondary)] max-w-[65ch] max-[900px]:mx-auto [text-wrap:pretty]">
@@ -75,7 +78,7 @@ export const AboutSection: React.FC = () => {
         id="open-metrics"
         className="mt-14 pt-10 border-t border-[var(--hairline)] grid grid-cols-1 sm:grid-cols-2 min-[901px]:grid-cols-4 gap-8 max-[900px]:text-center"
       >
-        {ABOUT_METRICS.map((mItem) => {
+        {ABOUT_METRICS.map((mItem, idx) => {
           let display = mItem.staticDisplay || "";
           if (typeof mItem.countTo === "number") {
             const val = mItem.countTo * progress;
@@ -88,7 +91,11 @@ export const AboutSection: React.FC = () => {
                 : Math.round(val).toLocaleString("en-US")) + (mItem.suffix || "");
           }
           return (
-            <div key={mItem.label} className="flex flex-col max-[900px]:items-center gap-1.5 min-w-0">
+            <div
+              key={mItem.label}
+              className="float-slow flex flex-col max-[900px]:items-center gap-1.5 min-w-0"
+              style={{ animationDelay: `${(-1.8 * idx).toFixed(1)}s` }}
+            >
               <span className="font-display font-extrabold text-[clamp(1.75rem,3vw,2.5rem)] leading-tight tracking-[-0.02em] text-spectral tabular-num">
                 {display}
               </span>

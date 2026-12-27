@@ -13,15 +13,15 @@ export const SmokedFooter: React.FC = () => {
   const renderPlatformIcon = (icon: (typeof FOOTER_PLATFORMS)[number]["icon"]) => {
     switch (icon) {
       case "github":
-        return <GitHubIcon className="w-4 h-4" />;
+        return <GitHubIcon className="w-4 h-4 ic-gh" />;
       case "gitlab":
-        return <GitLabIcon className="w-4 h-4" />;
+        return <GitLabIcon className="w-4 h-4 ic-gh" />;
       case "shield":
-        return <ShieldCheck className="w-4 h-4" />;
+        return <ShieldCheck className="w-4 h-4 ic-lift" />;
       case "orbit":
-        return <Orbit className="w-4 h-4" />;
+        return <Orbit className="w-4 h-4 icon-spin-slow" />;
       default:
-        return <LockKeyhole className="w-4 h-4" />;
+        return <LockKeyhole className="w-4 h-4 ic-lift" />;
     }
   };
 
@@ -32,14 +32,23 @@ export const SmokedFooter: React.FC = () => {
         !inView ? "anim-paused" : ""
       }`}
     >
-      {/* Billowing Volumetric Smoked Mist (GPU translate3d only, paused off-screen & Eco) */}
+      {/* Dual Billowing Volumetric Smoked Mist Plumes (GPU translate3d only, paused off-screen & Eco) */}
       <div
         aria-hidden="true"
         className="eco-pause pointer-events-none absolute -inset-x-[18%] top-0 bottom-0 z-0"
         style={{
           background:
-            "radial-gradient(ellipse 38% 44% at 22% 45%, rgba(88,28,135,0.32) 0%, rgba(4,4,12,0.58) 48%, transparent 74%), radial-gradient(ellipse 40% 48% at 78% 58%, rgba(8,145,178,0.24) 0%, rgba(4,4,12,0.6) 48%, transparent 74%)",
-          animation: reducedMotion || tier === "eco" ? "none" : "gpuSmokeDrift 22s ease-in-out infinite alternate",
+            "radial-gradient(ellipse 40% 46% at 20% 44%, rgba(88,28,135,0.34) 0%, rgba(4,4,12,0.58) 48%, transparent 74%), radial-gradient(ellipse 42% 50% at 80% 56%, rgba(8,145,178,0.26) 0%, rgba(4,4,12,0.6) 48%, transparent 74%)",
+          animation: reducedMotion || tier === "eco" ? "none" : "footerSmokeBillowA 19s ease-in-out infinite alternate",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="eco-pause pointer-events-none absolute -inset-x-[22%] top-6 bottom-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 36% 42% at 50% 68%, rgba(139,92,246,0.22) 0%, rgba(15,23,42,0.44) 50%, transparent 76%), radial-gradient(ellipse 32% 40% at 34% 32%, rgba(244,114,182,0.14) 0%, transparent 70%)",
+          animation: reducedMotion || tier === "eco" ? "none" : "footerSmokeBillowB 24s ease-in-out infinite alternate",
         }}
       />
 
@@ -66,11 +75,11 @@ export const SmokedFooter: React.FC = () => {
                 <span>{CONTACT_INFO.shortLocation}</span>
               </p>
               <a href={CONTACT_INFO.phoneHref} className="inline-flex items-center gap-2 text-white hover:text-cyan-300 transition-colors">
-                <Phone className="w-4 h-4 shrink-0" />
+                <Phone className="w-4 h-4 shrink-0 ic-phone" />
                 <span>{CONTACT_INFO.phone}</span>
               </a>
               <a href={`mailto:${CONTACT_INFO.email}`} className="inline-flex items-center gap-2 text-white hover:text-cyan-300 transition-colors">
-                <Mail className="w-4 h-4 shrink-0" />
+                <Mail className="w-4 h-4 shrink-0 ic-lift" />
                 <span>{CONTACT_INFO.email}</span>
               </a>
             </div>

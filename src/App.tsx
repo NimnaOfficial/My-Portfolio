@@ -4,6 +4,7 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { PerformanceProvider } from "./context/PerformanceContext";
 import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
 import { useSmoothWheel } from "./hooks/useSmoothWheel";
+import { useLiquidProximity } from "./hooks/useLiquidProximity";
 
 import { PagePreloader } from "./components/chrome/PagePreloader";
 import { AmbientFieldCanvas } from "./components/chrome/AmbientFieldCanvas";
@@ -51,6 +52,7 @@ const PortfolioShell: React.FC = () => {
   const { demoModalOpen, resumeModalOpen, cmdOpen } = usePortfolio();
 
   useSmoothWheel(mobileMenuOpen || demoModalOpen || resumeModalOpen || cmdOpen);
+  useLiquidProximity();
 
   return (
     <>

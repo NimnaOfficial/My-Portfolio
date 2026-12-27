@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { MapPin, Mail, Phone, Clock, Globe, Copy, Check, Send } from "lucide-react";
+import { useInView } from "motion/react";
 import { CONTACT_INFO } from "../../data/profile";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { LiquidButton } from "../ui/LiquidButton";
+import { KineticHeading } from "../ui/KineticHeading";
 import {
   GitHubIcon,
   GitLabIcon,
@@ -12,6 +14,8 @@ import {
 
 export const ContactSection: React.FC = () => {
   const { showToast } = usePortfolio();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const inView = useInView(sectionRef, { amount: 0.1 });
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; ok: boolean } | null>(null);
@@ -71,29 +75,32 @@ export const ContactSection: React.FC = () => {
   const renderBrandIcon = (icon: (typeof CONTACT_INFO.socials)[number]["icon"]) => {
     switch (icon) {
       case "github":
-        return <GitHubIcon className="w-4 h-4" />;
+        return <GitHubIcon className="w-4 h-4 ic-gh" />;
       case "gitlab":
-        return <GitLabIcon className="w-4 h-4" />;
+        return <GitLabIcon className="w-4 h-4 ic-gh" />;
       case "linkedin":
-        return <LinkedInIcon className="w-4 h-4" />;
+        return <LinkedInIcon className="w-4 h-4 ic-lift" />;
       default:
-        return <StackOverflowIcon className="w-4 h-4" />;
+        return <StackOverflowIcon className="w-4 h-4 ic-lift" />;
     }
   };
 
   return (
-    <section id="contact" className="relative py-[clamp(70px,10vh,128px)] cv-auto">
+    <section
+      ref={sectionRef}
+      id="contact"
+      className={`relative py-[clamp(70px,10vh,128px)] cv-auto ${!inView ? "anim-paused" : ""}`}
+    >
       <div className="max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)]">
         <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 items-start mb-16 max-[900px]:text-center">
           <div className="min-w-0 max-[900px]:flex max-[900px]:flex-col max-[900px]:items-center">
-            <span className="inline-block text-2xl text-[var(--accent-violet)] mb-3" aria-hidden="true">
+            <span className="sparkle-orbit text-2xl text-[var(--accent-violet)] mb-3" aria-hidden="true">
               ✦
             </span>
-            <h2 className="font-display font-extrabold text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]">
-              Let's Start Work
-              <br />
-              Together.
-            </h2>
+            <KineticHeading
+              lines={["Let's Start Work", "Together."]}
+              className="font-display font-extrabold text-[clamp(2.1rem,4.5vw,3.6rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]"
+            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 min-w-0">
@@ -119,7 +126,7 @@ export const ContactSection: React.FC = () => {
                   href={`mailto:${CONTACT_INFO.email}`}
                   className="inline-flex items-center gap-1.5 text-[0.92rem] text-[var(--accent-cyan)] hover:underline break-all"
                 >
-                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <Mail className="w-3.5 h-3.5 shrink-0 ic-lift" />
                   <span>{CONTACT_INFO.email} ↗</span>
                 </a>
                 <LiquidButton
@@ -132,14 +139,14 @@ export const ContactSection: React.FC = () => {
                   {copied ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5" />
+                    <Copy className="w-3.5 h-3.5 ic-lift" />
                   )}
                   <span>{copied ? "Copied" : "Copy"}</span>
                 </LiquidButton>
               </div>
               <p className="text-[0.82rem] text-[var(--text-muted)] flex flex-wrap items-center max-[900px]:justify-center gap-1.5">
                 <a href={CONTACT_INFO.phoneHref} className="inline-flex items-center gap-1 hover:text-[var(--text-primary)]">
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-3.5 h-3.5 ic-phone" />
                   <span>{CONTACT_INFO.phone}</span>
                 </a>
                 <span>•</span>
@@ -204,14 +211,14 @@ export const ContactSection: React.FC = () => {
             boxShadow: "0 24px 64px -18px rgba(0, 0, 0, 0.45)",
           }}
         >
-          <div className="text-xl text-[var(--accent-violet)] mb-2" aria-hidden="true">
+          <div className="sparkle-orbit text-xl text-[var(--accent-violet)] mb-2" aria-hidden="true">
             ✦
           </div>
-          <h3 className="font-display font-extrabold text-[clamp(1.5rem,3vw,2.2rem)] leading-tight mb-2 [text-wrap:balance]">
-            Let's Bring Your Vision
-            <br />
-            Into Reality
-          </h3>
+          <KineticHeading
+            as="h3"
+            lines={["Let's Bring Your Vision", "Into Reality"]}
+            className="font-display font-extrabold text-[clamp(1.5rem,3vw,2.2rem)] leading-tight mb-2 [text-wrap:balance]"
+          />
           <p className="text-[0.86rem] text-[var(--text-muted)] mb-8">
             Your email address will not be published. Required fields are marked *
           </p>
@@ -220,7 +227,7 @@ export const ContactSection: React.FC = () => {
             <input type="hidden" name="access_key" value={CONTACT_INFO.web3FormsKey} />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
+              <div className="input-beam-wrap">
                 <label htmlFor="contact-name" className="sr-only">Your Name</label>
                 <input
                   id="contact-name"
@@ -229,10 +236,13 @@ export const ContactSection: React.FC = () => {
                   autoComplete="name"
                   required
                   placeholder="Your Name *"
-                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] focus:border-[var(--accent-cyan)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
                 />
+                <span className="input-beam-line" aria-hidden="true">
+                  <span className="lava-bar-flow" />
+                </span>
               </div>
-              <div>
+              <div className="input-beam-wrap">
                 <label htmlFor="contact-email" className="sr-only">Your Email</label>
                 <input
                   id="contact-email"
@@ -241,12 +251,15 @@ export const ContactSection: React.FC = () => {
                   autoComplete="email"
                   required
                   placeholder="Your Email *"
-                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] focus:border-[var(--accent-cyan)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
                 />
+                <span className="input-beam-line" aria-hidden="true">
+                  <span className="lava-bar-flow" />
+                </span>
               </div>
             </div>
 
-            <div>
+            <div className="input-beam-wrap">
               <label htmlFor="contact-website" className="sr-only">Website or Portfolio Link</label>
               <input
                 id="contact-website"
@@ -254,11 +267,14 @@ export const ContactSection: React.FC = () => {
                 type="url"
                 autoComplete="url"
                 placeholder="Website / Portfolio Link (Optional)"
-                className="w-full bg-transparent border-b border-[var(--hairline-strong)] focus:border-[var(--accent-cyan)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+                className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
               />
+              <span className="input-beam-line" aria-hidden="true">
+                <span className="lava-bar-flow" />
+              </span>
             </div>
 
-            <div>
+            <div className="input-beam-wrap">
               <label htmlFor="contact-message" className="sr-only">Your Message</label>
               <textarea
                 id="contact-message"
@@ -266,8 +282,11 @@ export const ContactSection: React.FC = () => {
                 rows={4}
                 required
                 placeholder="Tell me about your project or role *"
-                className="w-full bg-transparent border-b border-[var(--hairline-strong)] focus:border-[var(--accent-cyan)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors resize-y"
+                className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors resize-y"
               />
+              <span className="input-beam-line" aria-hidden="true">
+                <span className="lava-bar-flow" />
+              </span>
             </div>
 
             {feedback && (
@@ -290,7 +309,7 @@ export const ContactSection: React.FC = () => {
                 disabled={submitting}
                 className="px-8 py-3.5 text-[0.94rem] min-h-[48px]"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4 ic-send" />
                 <span>{submitting ? "Sending..." : "Get In Touch"}</span>
               </LiquidButton>
             </div>

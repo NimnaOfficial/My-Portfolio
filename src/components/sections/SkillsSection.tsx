@@ -14,6 +14,7 @@ import { useInView } from "motion/react";
 import { CORE_FOCUS_PILLARS, TECH_STREAM_TOP, TECH_STREAM_BOTTOM } from "../../data/skills";
 import { usePerformance } from "../../context/PerformanceContext";
 import { LiquidButton } from "../ui/LiquidButton";
+import { KineticHeading } from "../ui/KineticHeading";
 
 export const SkillsSection: React.FC = () => {
   const { reducedMotion, tier } = usePerformance();
@@ -35,8 +36,10 @@ export const SkillsSection: React.FC = () => {
     return () => clearInterval(id);
   }, [autoEnabled, inView, hovered, reducedMotion]);
 
-  const renderIcon = (icon: (typeof CORE_FOCUS_PILLARS)[number]["icon"]) => {
-    const cls = "w-[18px] h-[18px] shrink-0 text-[var(--accent-cyan)]";
+  const renderIcon = (icon: (typeof CORE_FOCUS_PILLARS)[number]["icon"], isOpen: boolean) => {
+    const cls = `w-[18px] h-[18px] shrink-0 text-[var(--accent-cyan)] transition-transform duration-300 ${
+      isOpen ? "scale-115 drop-shadow-[0_0_8px_rgba(34,211,238,0.7)]" : ""
+    }`;
     switch (icon) {
       case "shield":
         return <ShieldCheck className={cls} />;
@@ -66,9 +69,10 @@ export const SkillsSection: React.FC = () => {
           <span className="font-mono-code text-[0.74rem] font-semibold tracking-[0.18em] uppercase text-spectral">
             [ TECHNICAL CAPABILITIES // FULL-STACK ARSENAL ]
           </span>
-          <h2 className="font-display font-extrabold text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] tracking-[-0.03em]">
-            CORE FOCUS
-          </h2>
+          <KineticHeading
+            lines={["CORE FOCUS"]}
+            className="font-display font-extrabold text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.04] tracking-[-0.03em]"
+          />
           <LiquidButton
             variant="ghost"
             id="skills-cycle-toggle"
@@ -78,7 +82,7 @@ export const SkillsSection: React.FC = () => {
           >
             <span
               className={`w-2 h-2 rounded-full shrink-0 ${
-                autoEnabled ? "bg-emerald-400" : "bg-slate-400"
+                autoEnabled ? "bg-emerald-400 status-led-pulse" : "bg-slate-400"
               }`}
               aria-hidden="true"
             />
@@ -110,7 +114,7 @@ export const SkillsSection: React.FC = () => {
                     {pillar.num}
                   </span>
                   <span className="flex items-center gap-3 min-w-0 font-display font-bold text-[clamp(1.05rem,1.9vw,1.45rem)] leading-snug">
-                    {renderIcon(pillar.icon)}
+                    {renderIcon(pillar.icon, isOpen)}
                     <span className="min-w-0 [text-wrap:balance]">{pillar.title}</span>
                   </span>
                   <span className="flex items-center justify-center text-[var(--accent-cyan)]">

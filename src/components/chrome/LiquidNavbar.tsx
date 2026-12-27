@@ -26,7 +26,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
 }) => {
   const { theme, toggleTheme } = useTheme();
   const { openDemoWindow, openResumeModal, openCmd, scrollToSection, showToast } = usePortfolio();
-  const { reducedMotion } = usePerformance();
+  const { reducedMotion, tier } = usePerformance();
 
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("about");
@@ -128,6 +128,20 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
     if (!cap || !pill) return;
     const rect = cap.getBoundingClientRect();
 
+    // Always drive Apple iOS 26 3D Liquid Glass tilt & caustic specular glint on hover
+    if (e.pointerType !== "touch") {
+      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
+      const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
+      cap.style.setProperty("--nav-x", `${(relX * 100).toFixed(1)}%`);
+      cap.style.setProperty("--nav-y", `${(relY * 100).toFixed(1)}%`);
+      if (!reducedMotion && tier !== "eco") {
+        const rx = (0.5 - relY) * 7.5;
+        const ry = (relX - 0.5) * 6.5;
+        cap.style.setProperty("--nav-rx", `${rx.toFixed(2)}deg`);
+        cap.style.setProperty("--nav-ry", `${ry.toFixed(2)}deg`);
+      }
+    }
+
     if (!pointerDownRef.current) return;
     if (!isDraggingRef.current && Math.abs(e.clientX - startXRef.current) > 5) {
       isDraggingRef.current = true;
@@ -182,10 +196,19 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
     }
   };
 
+  const onCapsulePointerLeave = () => {
+    const cap = capsuleRef.current;
+    if (!cap) return;
+    cap.style.setProperty("--nav-x", "50%");
+    cap.style.setProperty("--nav-y", "50%");
+    cap.style.setProperty("--nav-rx", "0deg");
+    cap.style.setProperty("--nav-ry", "0deg");
+  };
+
   return (
     <nav
       id="navbar"
-      className={`fixed top-0 left-0 w-full z-[1000] pointer-events-none transition-[padding,background-color] duration-300 ${
+      className={`fixed top-0 left-0 w-full z-[1000] pointer-events-none transition-[padding,background-color] duration-300 [perspective:1200px] ${
         scrolled ? "pt-[calc(10px+env(safe-area-inset-top,0px))]" : "pt-[calc(14px+env(safe-area-inset-top,0px))]"
       } px-[clamp(16px,3.6vw,48px)] max-[900px]:pb-2.5`}
       style={
@@ -217,6 +240,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
           id="nav-links"
           onPointerDown={onCapsulePointerDown}
           onPointerMove={onCapsulePointerMove}
+          onPointerLeave={onCapsulePointerLeave}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
           onClickCapture={(e) => {
@@ -235,7 +259,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             aria-hidden="true"
             className={`liquid-nav-droplet absolute top-1/2 left-0 rounded-full pointer-events-none z-[1] ${
               dragging
-                ? "h-[37px] transition-[height,box-shadow] duration-150"
+                ? "is-dragging h-[37px] transition-[height,box-shadow] duration-150"
                 : "h-[33px] transition-[transform,width,height,opacity] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
             }`}
             style={{ width: 0, opacity: 0 }}
@@ -273,8 +297,8 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             className="hidden min-[901px]:inline-flex px-3 py-1.5 text-[0.8rem]"
             aria-label="Open Live Demos Window"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
-            <AppWindow className="w-3.5 h-3.5 shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400 status-led-pulse shrink-0" aria-hidden="true" />
+            <AppWindow className="w-3.5 h-3.5 shrink-0 ic-lift" />
             <span>Demos</span>
           </LiquidButton>
 
@@ -299,7 +323,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             className="hidden min-[901px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.8rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="Open Curriculum Vitae"
           >
-            <FileText className="w-3.5 h-3.5 shrink-0" />
+            <FileText className="w-3.5 h-3.5 shrink-0 ic-lift" />
             <span>CV</span>
           </button>
 
@@ -329,7 +353,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             }}
             className="hidden min-[901px]:inline-flex px-4 py-2 text-[0.82rem]"
           >
-            <Send className="w-3.5 h-3.5 shrink-0" />
+            <Send className="w-3.5 h-3.5 shrink-0 ic-send" />
             <span>Let's Talk</span>
           </LiquidButton>
 

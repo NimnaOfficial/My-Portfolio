@@ -23,7 +23,7 @@ function detectHardwareTier(reducedMotion: boolean): PerfTier {
   if (saveData || cores <= 2 || (typeof mem === "number" && mem <= 2)) {
     return "eco";
   }
-  if (isTouchOnly || cores <= 4 || (typeof mem === "number" && mem <= 4)) {
+  if (isTouchOnly && (cores <= 4 || (typeof mem === "number" && mem <= 4))) {
     return "balanced";
   }
   return "ultra";
@@ -54,7 +54,7 @@ export const PerformanceProvider: React.FC<{ children: React.ReactNode }> = ({ c
   });
 
   const [autoTier, setAutoTier] = useState<PerfTier>(() =>
-    typeof window !== "undefined" ? detectHardwareTier(reducedMotion) : "balanced"
+    typeof window !== "undefined" ? detectHardwareTier(reducedMotion) : "ultra"
   );
 
   useEffect(() => {
@@ -74,7 +74,7 @@ export const PerformanceProvider: React.FC<{ children: React.ReactNode }> = ({ c
     };
   }, []);
 
-  // Lightweight runtime FPS watchdog (only during first 4 seconds when on Auto + Ultra)
+  // Only downgrade on genuinely struggling devices (< 26fps sustained)
   useEffect(() => {
     if (preference !== "auto" || autoTier !== "ultra" || reducedMotion) return;
     let frames = 0;
@@ -84,14 +84,14 @@ export const PerformanceProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     const sample = (now: number) => {
       frames += 1;
-      if (now - start >= 1200) {
+      if (now - start >= 1500) {
         const fps = (frames * 1000) / (now - start);
         checks += 1;
-        if (fps < 36) {
+        if (fps < 24) {
           setAutoTier("eco");
           return;
         }
-        if (fps < 50) {
+        if (fps < 36) {
           setAutoTier("balanced");
           return;
         }
@@ -105,7 +105,7 @@ export const PerformanceProvider: React.FC<{ children: React.ReactNode }> = ({ c
     const timer = window.setTimeout(() => {
       start = performance.now();
       rafId = requestAnimationFrame(sample);
-    }, 1200);
+    }, 1800);
 
     return () => {
       clearTimeout(timer);

@@ -68,7 +68,7 @@ export const FloatingControls: React.FC = () => {
           border: "1px solid var(--hairline)",
         }}
       >
-        <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+        <span className="w-2 h-2 rounded-full bg-emerald-400 status-led-pulse shrink-0" aria-hidden="true" />
         <span>{toastMessage}</span>
       </div>
 
@@ -82,13 +82,13 @@ export const FloatingControls: React.FC = () => {
             className="min-h-[44px] px-3.5 py-2 font-mono-code text-[11px] tracking-[0.11em]"
             aria-label="Switch interactive background pattern"
           >
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shrink-0" aria-hidden="true" />
+            <span className="w-2 h-2 rounded-full bg-cyan-400 status-led-pulse shrink-0" aria-hidden="true" />
             {fieldMode === "vortex" ? (
-              <Orbit className="w-3.5 h-3.5 shrink-0" />
+              <Orbit className="w-3.5 h-3.5 shrink-0 icon-spin-slow" />
             ) : fieldMode === "mesh" ? (
-              <Grid3x3 className="w-3.5 h-3.5 shrink-0" />
+              <Grid3x3 className="w-3.5 h-3.5 shrink-0 ic-lift" />
             ) : (
-              <Waves className="w-3.5 h-3.5 shrink-0" />
+              <Waves className="w-3.5 h-3.5 shrink-0 ic-lift" />
             )}
             <span className="hidden sm:inline">{fieldLabel}</span>
           </LiquidButton>
@@ -111,7 +111,7 @@ export const FloatingControls: React.FC = () => {
           aria-label="Toggle Graphics Performance Mode (Auto, Eco Lite, Ultra)"
           title="Switch Performance Mode (Auto / Eco Lite / Ultra)"
         >
-          <Gauge className="w-3.5 h-3.5 shrink-0 text-[var(--accent-cyan)]" />
+          <Gauge className="w-3.5 h-3.5 shrink-0 text-[var(--accent-cyan)] ic-lift" />
           <span>{perfLabel}</span>
         </LiquidButton>
       </div>
@@ -126,7 +126,7 @@ export const FloatingControls: React.FC = () => {
           showTop ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
         }`}
       >
-        <ArrowUp className="w-[18px] h-[18px]" />
+        <ArrowUp className="w-[18px] h-[18px] ic-lift" />
       </LiquidButton>
     </>
   );

@@ -11,6 +11,7 @@ import { usePortfolio } from "../../context/PortfolioContext";
 import { usePerformance } from "../../context/PerformanceContext";
 import { LiquidButton } from "../ui/LiquidButton";
 import { LavaBar } from "../ui/LavaBar";
+import { KineticHeading } from "../ui/KineticHeading";
 import { GitHubIcon } from "../icons/BrandIcons";
 
 export const ProofLabSection: React.FC = () => {
@@ -19,6 +20,7 @@ export const ProofLabSection: React.FC = () => {
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const isVisible = useInView(sectionRef, { amount: 0.1 });
 
   const [hyperiiStage, setHyperiiStage] = useState(0);
   const [agentMode, setAgentMode] = useState<"allow" | "block">("allow");
@@ -56,18 +58,19 @@ export const ProofLabSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="proof"
-      className="relative max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] py-[clamp(70px,10vh,128px)] cv-auto"
+      className={`relative max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] py-[clamp(70px,10vh,128px)] cv-auto ${
+        !isVisible ? "anim-paused" : ""
+      }`}
     >
       <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] gap-6 items-end mb-10 max-[900px]:text-center">
         <div>
           <span className="inline-block font-mono-code text-[0.74rem] font-semibold tracking-[0.18em] uppercase text-spectral mb-3">
             01B // LIVE PROOF LAB
           </span>
-          <h2 className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]">
-            Inspect Real Results,
-            <br />
-            Not Just Promises.
-          </h2>
+          <KineticHeading
+            lines={["Inspect Real Results,", "Not Just Promises."]}
+            className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] [text-wrap:balance]"
+          />
         </div>
         <p className="text-[clamp(0.96rem,1.2vw,1.06rem)] leading-[1.7] text-[var(--text-secondary)] max-w-[54ch] max-[900px]:mx-auto [text-wrap:pretty]">
           Test interactive walkthroughs and measured results from shipped work—showing how private data stays protected, how offline voice AI runs without cloud fees, and how unsafe AI actions are stopped automatically.
@@ -138,7 +141,7 @@ export const ProofLabSection: React.FC = () => {
                 className="inline-flex items-center gap-1.5 text-[0.88rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
                 <span>Open protocol docs</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 ic-lift" />
               </a>
             </div>
           </figcaption>
@@ -160,6 +163,7 @@ export const ProofLabSection: React.FC = () => {
               </defs>
               <line x1="86" y1="96" x2="874" y2="96" stroke="var(--hairline-strong)" strokeWidth="2" />
               <line
+                id="hyperii-wire-fill"
                 x1="86"
                 y1="96"
                 x2="874"
@@ -168,6 +172,7 @@ export const ProofLabSection: React.FC = () => {
                 strokeWidth="3"
                 strokeDasharray="788"
                 strokeDashoffset={activeStageObj.offset}
+                className="electric-flash"
                 style={{ transition: "stroke-dashoffset 360ms cubic-bezier(0.16, 1, 0.3, 1)" }}
               />
               <circle
@@ -175,6 +180,7 @@ export const ProofLabSection: React.FC = () => {
                 cy="96"
                 r="7"
                 fill="#22d3ee"
+                className="electric-flash"
                 style={{ transition: "cx 360ms cubic-bezier(0.16, 1, 0.3, 1)" }}
               />
               {HYPERII_STAGES.map((st, idx) => {
@@ -239,7 +245,7 @@ export const ProofLabSection: React.FC = () => {
               rel="noopener noreferrer"
               className="px-5 py-3 text-[0.88rem] min-h-[46px]"
             >
-              <GitHubIcon className="w-4 h-4" />
+              <GitHubIcon className="w-4 h-4 ic-gh" />
               <span>Inspect project repo ↗</span>
             </LiquidButton>
           </figcaption>
@@ -347,7 +353,10 @@ export const ProofLabSection: React.FC = () => {
               return (
                 <div
                   key={st.idx}
-                  className={`rounded-2xl border p-4 flex flex-col max-[900px]:items-center max-[900px]:text-center gap-1.5 transition-colors ${accent}`}
+                  className={`rounded-2xl border p-4 flex flex-col max-[900px]:items-center max-[900px]:text-center gap-1.5 transition-colors ${accent} ${
+                    status === "passed" ? "float-slow" : ""
+                  }`}
+                  style={status === "passed" ? { animationDelay: `${(-1.2 * idx).toFixed(1)}s` } : undefined}
                 >
                   <span className="font-mono-code text-[0.7rem] text-[var(--accent-cyan)] tabular-num">
                     {st.idx}
