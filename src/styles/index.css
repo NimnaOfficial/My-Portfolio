@@ -324,16 +324,18 @@ button {
     gap: 8px;
     overflow: hidden;
     isolation: isolate;
-    border-radius: 30px 18px 28px 20px / 22px 28px 18px 26px;
+    border-radius: var(--btn-r, 32px 20px 30px 22px / 24px 30px 20px 28px);
     font-weight: 600;
     white-space: nowrap;
     border: 1px solid transparent;
-    will-change: transform;
+    -webkit-backdrop-filter: blur(10px) saturate(185%) brightness(1.06);
+    backdrop-filter: blur(10px) saturate(185%) brightness(1.06);
+    will-change: transform, border-radius;
     transition:
       color 220ms ease-out,
       box-shadow 260ms ease-out,
       background-color 240ms ease-out,
-      border-radius 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 
@@ -423,109 +425,149 @@ button {
 }
 
 /* ==========================================================================
-   3. FLEXIBLE ORGANIC LIQUID-MOTION BUTTONS + CURSOR-APPROACH INVERSION
+   3. CLEAR LIQUID MERCURY BUTTONS + ELASTIC PROXIMITY INVERSION
    ========================================================================== */
 
 @keyframes liquidBlobMorph {
-  0%, 100% { border-radius: 30px 18px 28px 20px / 22px 28px 18px 26px; }
-  25% { border-radius: 22px 32px 20px 30px / 28px 20px 28px 20px; }
-  50% { border-radius: 28px 20px 32px 18px / 20px 28px 22px 30px; }
-  75% { border-radius: 20px 28px 22px 30px / 26px 18px 30px 22px; }
+  0%, 100% { border-radius: 32px 19px 30px 21px / 23px 30px 19px 27px; }
+  25% { border-radius: 21px 34px 19px 32px / 30px 19px 30px 21px; }
+  50% { border-radius: 30px 21px 34px 19px / 21px 30px 23px 32px; }
+  75% { border-radius: 19px 30px 23px 32px / 28px 19px 32px 23px; }
 }
 
-[data-perf="ultra"] .liquid-btn {
-  animation: liquidBlobMorph 8.5s ease-in-out infinite;
+[data-perf="ultra"] .liquid-btn:not([data-prox-active="1"]) {
+  animation: liquidBlobMorph 7.8s ease-in-out infinite;
+}
+
+/* Pointer-tracking wet mercury specular caustic highlight */
+.liquid-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      110px circle at var(--btn-mx, 34%) var(--btn-my, 22%),
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(186, 230, 253, 0.14) 38%,
+      transparent 72%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 36%, transparent 56%);
+  opacity: 0.85;
+  transition: opacity 220ms ease;
+}
+
+.liquid-btn > * {
+  position: relative;
+  z-index: 2;
 }
 
 .liquid-btn-primary {
   color: #ffffff;
   background: linear-gradient(
-    130deg,
-    rgba(124, 58, 237, 0.9) 0%,
-    rgba(14, 165, 233, 0.88) 52%,
-    rgba(236, 72, 153, 0.88) 100%
+    128deg,
+    rgba(139, 92, 246, 0.72) 0%,
+    rgba(34, 211, 238, 0.62) 52%,
+    rgba(244, 114, 182, 0.68) 100%
   );
   background-size: 240% 240%;
   box-shadow:
-    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.44),
-    inset 0 -2px 6px rgba(10, 12, 28, 0.24),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.68),
+    inset 0 -2px 6px rgba(34, 211, 238, 0.34),
+    inset 0 0 12px rgba(255, 255, 255, 0.14),
     0 12px 32px -8px rgba(124, 58, 237, 0.48),
-    0 0 22px -6px rgba(34, 211, 238, 0.36);
+    0 0 24px -6px rgba(34, 211, 238, 0.38);
 }
 
-[data-perf="ultra"] .liquid-btn-primary {
-  animation: liquidBlobMorph 9s ease-in-out infinite, spectralFlow 7s ease-in-out infinite;
+[data-perf="ultra"] .liquid-btn-primary:not([data-prox-active="1"]) {
+  animation: liquidBlobMorph 7.6s ease-in-out infinite, spectralFlow 6.5s ease-in-out infinite;
 }
 
 .liquid-btn-ghost {
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.048);
+  background: radial-gradient(
+    ellipse 95% 90% at 30% 18%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.035) 56%,
+    rgba(34, 211, 238, 0.08) 100%
+  );
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.26),
-    inset 0 -1px 2px rgba(34, 211, 238, 0.14),
-    0 8px 22px -10px rgba(0, 0, 0, 0.35);
+    inset 0 1.5px 1.25px rgba(255, 255, 255, 0.48),
+    inset 0 -1.5px 4px rgba(34, 211, 238, 0.2),
+    inset 0 0 10px rgba(255, 255, 255, 0.06),
+    0 10px 24px -10px rgba(0, 0, 0, 0.36);
 }
 
 [data-theme="light"] .liquid-btn-ghost {
-  background: rgba(15, 17, 28, 0.055);
+  background: radial-gradient(
+    ellipse 95% 90% at 30% 18%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.28) 60%,
+    rgba(8, 145, 178, 0.1) 100%
+  );
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    0 6px 18px -10px rgba(15, 17, 28, 0.14);
+    inset 0 1.5px 1.25px #ffffff,
+    inset 0 -1.5px 3px rgba(15, 17, 28, 0.08),
+    0 8px 20px -10px rgba(15, 17, 28, 0.16);
 }
 
-/* Liquid Radial Inversion Flood expanding from Exact Cursor Approach Edge */
+/* Liquid Mercury Radial Inversion Flood expanding from Exact Cursor Approach Edge */
 .liquid-btn-invert-layer {
   position: absolute;
   inset: -4px;
-  z-index: -1;
+  z-index: 0 !important;
   border-radius: inherit;
   background: radial-gradient(
     circle at var(--btn-mx, 50%) var(--btn-my, 50%),
-    #ffffff 0%,
-    #e0f7ff 48%,
-    #bae6fd 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(224, 247, 255, 0.92) 44%,
+    rgba(186, 230, 253, 0.88) 78%,
+    rgba(196, 181, 253, 0.86) 100%
   );
   clip-path: circle(0% at var(--btn-mx, 50%) var(--btn-my, 50%));
   opacity: 0;
   pointer-events: none;
-  transition: clip-path 380ms cubic-bezier(0.2, 0.9, 0.25, 1), opacity 220ms ease;
+  transition: clip-path 360ms cubic-bezier(0.2, 0.9, 0.25, 1), opacity 200ms ease;
 }
 
 [data-theme="light"] .liquid-btn-invert-layer {
   background: radial-gradient(
     circle at var(--btn-mx, 50%) var(--btn-my, 50%),
-    #070914 0%,
-    #1e1b4b 56%,
-    #0e7490 100%
+    rgba(9, 11, 24, 0.94) 0%,
+    rgba(30, 27, 75, 0.92) 54%,
+    rgba(14, 116, 144, 0.9) 100%
   );
 }
 
 .liquid-btn.is-approaching .liquid-btn-invert-layer {
-  opacity: 0.34;
-  clip-path: circle(calc(var(--btn-prox, 0) * 65%) at var(--btn-mx, 50%) var(--btn-my, 50%));
+  opacity: 0.42;
+  clip-path: circle(calc(var(--btn-prox, 0) * 72%) at var(--btn-mx, 50%) var(--btn-my, 50%));
 }
 
 .liquid-btn.is-inverted,
 .liquid-btn:hover {
   color: #060711 !important;
   box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.9),
-    0 0 28px rgba(34, 211, 238, 0.52),
-    0 14px 36px -8px rgba(139, 92, 246, 0.44);
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 6px rgba(34, 211, 238, 0.44),
+    0 0 32px rgba(34, 211, 238, 0.56),
+    0 16px 38px -8px rgba(139, 92, 246, 0.48);
 }
 
 .liquid-btn.is-inverted .liquid-btn-invert-layer,
 .liquid-btn:hover .liquid-btn-invert-layer {
   opacity: 1;
-  clip-path: circle(150% at var(--btn-mx, 50%) var(--btn-my, 50%));
+  clip-path: circle(155% at var(--btn-mx, 50%) var(--btn-my, 50%));
 }
 
 [data-theme="light"] .liquid-btn.is-inverted,
 [data-theme="light"] .liquid-btn:hover {
   color: #ffffff !important;
   box-shadow:
-    inset 0 1px 1.5px rgba(34, 211, 238, 0.5),
-    0 14px 32px -8px rgba(15, 17, 28, 0.36);
+    inset 0 1.5px 2px rgba(34, 211, 238, 0.55),
+    0 14px 34px -8px rgba(15, 17, 28, 0.4);
 }
 
 .liquid-btn:not(:disabled):active {
@@ -793,12 +835,12 @@ button {
 
 @media (min-width: 901px) {
   .proj-curved-scroller {
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
   }
   .proj-curved-track {
     transform-style: preserve-3d;
-    padding: 58px 34px 66px 26px;
+    padding: 150px 58px 160px 64px;
   }
   .iso-card {
     transform-style: preserve-3d;
@@ -806,7 +848,7 @@ button {
     transition: border-color 240ms ease, box-shadow 280ms ease, background-color 220ms ease;
   }
   .iso-card.is-active {
-    box-shadow: -18px 18px 38px rgba(0, 0, 0, 0.62), 0 0 30px rgba(139, 92, 246, 0.42);
+    box-shadow: -22px 22px 44px rgba(0, 0, 0, 0.68), 0 0 36px rgba(34, 211, 238, 0.34), 0 0 28px rgba(139, 92, 246, 0.45);
   }
 }
 

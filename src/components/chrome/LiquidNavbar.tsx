@@ -245,11 +245,6 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
     startXRef.current = e.clientX;
     const rect = capsuleRef.current.getBoundingClientRect();
     targetIdRef.current = findNearestId(e.clientX - rect.left);
-    try {
-      capsuleRef.current.setPointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
   };
 
   const onCapsulePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -275,9 +270,14 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
     }
 
     if (!pointerDownRef.current) return;
-    if (!isDraggingRef.current && Math.abs(e.clientX - startXRef.current) > 5) {
+    if (!isDraggingRef.current && Math.abs(e.clientX - startXRef.current) > 6) {
       isDraggingRef.current = true;
       setDragging(true);
+      try {
+        cap.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
     }
 
     if (isDraggingRef.current) {

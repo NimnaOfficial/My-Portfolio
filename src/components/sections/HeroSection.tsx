@@ -101,12 +101,17 @@ export const HeroSection: React.FC = () => {
     >
       <div className="flex flex-col items-start max-[900px]:items-center max-[900px]:text-center">
         {/* Live Eyebrow */}
-        <div className="inline-flex flex-wrap items-center justify-center gap-2.5 mb-5">
+        <m.div
+          initial={reducedMotion ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.34, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="inline-flex flex-wrap items-center justify-center gap-2.5 mb-5"
+        >
           <span className="w-2 h-2 rounded-full bg-emerald-400 status-led-pulse shrink-0" aria-hidden="true" />
           <span className="font-mono-code text-[0.72rem] tracking-[0.16em] uppercase text-[var(--text-muted)]">
             K.G.L. SANDANIMNE // NIBM COLOMBO // OPEN FOR SYSTEMS &amp; ENGINEERING ROLES
           </span>
-        </div>
+        </m.div>
 
         {/* Hero Looping Typewriter Headline (zero layout shift via min-h) */}
         <h1
@@ -151,15 +156,23 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Executive Plain-English Subtitle */}
-        <p
+        <m.p
           id="hero-subtitle"
+          initial={reducedMotion ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.36, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
           className="text-[clamp(0.98rem,1.3vw,1.14rem)] leading-[1.7] max-w-[62ch] text-[var(--text-secondary)] mb-7 [text-wrap:pretty]"
         >
           {profile.subtitle}
-        </p>
+        </m.p>
 
         {/* Adaptive Visitor Lens Switcher */}
-        <div className="w-full max-w-[780px] mb-8 flex flex-col items-start max-[900px]:items-center gap-3">
+        <m.div
+          initial={reducedMotion ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.36, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full max-w-[780px] mb-8 flex flex-col items-start max-[900px]:items-center gap-3"
+        >
           <div className="flex flex-wrap items-center max-[900px]:justify-center gap-3 w-full">
             <span className="font-mono-code text-[0.7rem] font-semibold tracking-[0.16em] text-[var(--text-muted)] shrink-0">
               TAILOR VIEW
@@ -219,10 +232,15 @@ export const HeroSection: React.FC = () => {
               </React.Fragment>
             ))}
           </div>
-        </div>
+        </m.div>
 
         {/* Hero Action Bar */}
-        <div className="flex flex-wrap items-center max-[900px]:justify-center gap-x-6 gap-y-4">
+        <m.div
+          initial={reducedMotion ? false : { opacity: 0, y: 12, filter: "blur(4px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.38, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-wrap items-center max-[900px]:justify-center gap-x-6 gap-y-4"
+        >
           <LiquidButton
             variant="primary"
             id="hero-primary-cta"
@@ -271,7 +289,7 @@ export const HeroSection: React.FC = () => {
               ⌘K
             </kbd>
           </button>
-        </div>
+        </m.div>
       </div>
 
       {/* Restored Signature Animated Vertical Scroll Light-Beam Cue */}

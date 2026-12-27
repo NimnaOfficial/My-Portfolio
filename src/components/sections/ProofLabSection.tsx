@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { ShieldCheck, AudioWaveform, LockKeyhole, ExternalLink } from "lucide-react";
-import { m, useInView } from "motion/react";
+import { m, AnimatePresence, useInView } from "motion/react";
 import {
   HYPERII_STAGES,
   ASR_METERS,
@@ -115,9 +115,18 @@ export const ProofLabSection: React.FC = () => {
         </div>
       </div>
 
+      {/* PANEL SWAP WITH SMOOTH MOTION CROSS-FADE */}
+      <AnimatePresence mode="wait" initial={false}>
       {/* PANEL 1: HYPERII SECURITY PIPELINE */}
       {activeProofTab === "hyperii" && (
-        <figure className="space-y-8">
+        <m.figure
+          key="panel-hyperii"
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-8"
+        >
           <figcaption className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-[var(--hairline)] max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
             <div className="max-w-[62ch] min-w-0">
               <span className="block font-mono-code text-[0.7rem] tracking-[0.14em] uppercase text-[var(--accent-cyan)] mb-2">
@@ -220,12 +229,19 @@ export const ProofLabSection: React.FC = () => {
               <span className="tabular-num"><strong className="text-[var(--text-primary)]">Zero-Copy</strong> Speed</span>
             </div>
           </div>
-        </figure>
+        </m.figure>
       )}
 
       {/* PANEL 2: OFFLINE VOICE AI BENCHMARK & MOLTEN LAVA METERS */}
       {activeProofTab === "asr" && (
-        <figure className="space-y-8">
+        <m.figure
+          key="panel-asr"
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-8"
+        >
           <figcaption className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-[var(--hairline)] max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
             <div className="max-w-[62ch] min-w-0">
               <span className="block font-mono-code text-[0.7rem] tracking-[0.14em] uppercase text-[var(--accent-cyan)] mb-2">
@@ -300,12 +316,19 @@ export const ProofLabSection: React.FC = () => {
               ))}
             </div>
           </div>
-        </figure>
+        </m.figure>
       )}
 
       {/* PANEL 3: AGENTGATE SAFETY SIMULATOR */}
       {activeProofTab === "agentgate" && (
-        <figure className="space-y-8">
+        <m.figure
+          key="panel-agentgate"
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-8"
+        >
           <figcaption className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-[var(--hairline)] max-[900px]:flex-col max-[900px]:items-center max-[900px]:text-center">
             <div className="max-w-[62ch] min-w-0">
               <span className="block font-mono-code text-[0.7rem] tracking-[0.14em] uppercase text-[var(--accent-cyan)] mb-2">
@@ -403,8 +426,9 @@ export const ProofLabSection: React.FC = () => {
               </a>
             </div>
           </div>
-        </figure>
+        </m.figure>
       )}
+      </AnimatePresence>
     </section>
   );
 };

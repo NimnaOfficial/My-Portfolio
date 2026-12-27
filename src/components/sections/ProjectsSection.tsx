@@ -18,11 +18,12 @@ export const ProjectsSection: React.FC = () => {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<Record<number, HTMLButtonElement | null>>({});
 
-  // Drag-to-scroll with smooth inertial coasting
+  // Smooth drag-to-scroll with momentum inertia (never captures pointer until actual drag > 6px!)
   const dragRef = useRef({
     down: false,
     dragging: false,
     justDragged: false,
+    pointerId: -1,
     startPos: 0,
     startScroll: 0,
     lastPos: 0,
@@ -50,13 +51,12 @@ export const ProjectsSection: React.FC = () => {
     filtered.findIndex((p) => p.index === currentProject.index)
   );
 
-  // Live 3D Cylindrical Arc Curve calculation on desktop scroll/drag
+  // Sculptural 3D Orbital Curved Arc Trajectory (Desktop Vertical Helix + Mobile Horizontal Arch)
   const applyCurvedArc = useCallback(() => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    const isDesktop = window.innerWidth >= 901;
 
-    if (!isDesktop || reducedMotion) {
+    if (reducedMotion) {
       filtered.forEach((proj) => {
         const el = cardRefs.current[proj.index];
         if (!el) return;
@@ -66,30 +66,56 @@ export const ProjectsSection: React.FC = () => {
       return;
     }
 
+    const isDesktop = window.innerWidth >= 901;
     const sRect = scroller.getBoundingClientRect();
+
+    if (!isDesktop) {
+      // Mobile Horizontal Curved Orbital Arch
+      const centerX = sRect.left + sRect.width * 0.5;
+      const halfW = Math.max(140, sRect.width * 0.55);
+      filtered.forEach((proj) => {
+        const el = cardRefs.current[proj.index];
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const norm = Math.max(-1.3, Math.min(1.3, (r.left + r.width * 0.5 - centerX) / halfW));
+        const absN = Math.abs(norm);
+        const isActive = proj.index === currentProject.index;
+        const archY = Math.pow(absN, 1.4) * 18;
+        const rotZ = norm * 5.2;
+        const sc = isActive ? 1.03 : Math.max(0.88, 1 - absN * 0.09);
+        const op = isActive ? 1 : Math.max(0.58, 0.94 - absN * 0.28);
+        el.style.transform = `translate3d(0, ${archY.toFixed(1)}px, 0) rotateZ(${rotZ.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        el.style.opacity = op.toFixed(3);
+      });
+      return;
+    }
+
+    // Desktop Sweeping 3D Cylindrical Helix Arc
     const centerY = sRect.top + sRect.height * 0.5;
-    const halfH = Math.max(180, sRect.height * 0.52);
+    const halfH = Math.max(190, sRect.height * 0.48);
 
     filtered.forEach((proj) => {
       const el = cardRefs.current[proj.index];
       if (!el) return;
       const r = el.getBoundingClientRect();
       const cardCenterY = r.top + r.height * 0.5;
-      const norm = Math.max(-1.35, Math.min(1.35, (cardCenterY - centerY) / halfH));
+      const norm = Math.max(-1.45, Math.min(1.45, (cardCenterY - centerY) / halfH));
       const absN = Math.abs(norm);
       const isActive = proj.index === currentProject.index;
 
-      // Cylindrical curved arc: bows gracefully forward at center and curves back along top/bottom
-      const arcX = (1 - Math.cos(Math.min(1.2, absN) * 1.05)) * 56;
-      const rotX = -norm * 16.5;
-      const rotY = -15.5 + absN * 4.5;
-      const rotZ = norm * 4.2;
-      const tz = isActive ? 54 : Math.max(-30, 22 - absN * 42);
-      const scale = isActive ? 1.04 : Math.max(0.86, 1 - absN * 0.11);
-      const opacity = isActive ? 1 : Math.max(0.42, 0.9 - absN * 0.42);
+      // Sweeping orbital arc: focal center bows forward-left, upper/lower cards sweep deeply right & back.
+      // IMPORTANT: Keep translateZ strictly > 0 so Chromium hit-testing NEVER places cards behind the z=0 scroll plane!
+      const arcX = -38 + Math.pow(Math.min(1.3, absN), 1.55) * 138;
+      const rotX = -norm * 23.5;
+      const rotY = -12 - absN * 13.5;
+      const rotZ = norm * 9.2;
+      const tz = isActive ? 78 : Math.max(8, 46 - absN * 34);
+      const scale = isActive ? 1.05 : Math.max(0.8, 1.01 - absN * 0.16);
+      const opacity = isActive ? 1 : Math.max(0.4, 0.92 - absN * 0.44);
 
       el.style.transform = `translate3d(${arcX.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(isActive ? 60 : Math.max(10, Math.round(48 - absN * 24)));
     });
   }, [filtered, currentProject.index, reducedMotion]);
 
@@ -137,18 +163,26 @@ export const ProjectsSection: React.FC = () => {
     [posInFiltered, filtered, selectProject]
   );
 
-  // Sync curved geometry on mount, active change, filter change & resize
+  // Center initial project at the apex of the curved arc & sync geometry on resize/filter
   useEffect(() => {
-    scheduleCurve();
-    const t = window.setTimeout(applyCurvedArc, 80);
+    const t0 = window.setTimeout(() => {
+      scrollCardToCenter(currentProject.index, true);
+      applyCurvedArc();
+    }, 60);
     window.addEventListener("resize", scheduleCurve, { passive: true });
     return () => {
-      clearTimeout(t);
+      clearTimeout(t0);
       window.removeEventListener("resize", scheduleCurve);
     };
-  }, [applyCurvedArc, scheduleCurve, filtered.length, currentProject.index]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtered.length]);
 
-  // Cancel RAFs on unmount
+  useEffect(() => {
+    scheduleCurve();
+    const t = window.setTimeout(applyCurvedArc, 120);
+    return () => clearTimeout(t);
+  }, [currentProject.index, applyCurvedArc, scheduleCurve]);
+
   useEffect(() => {
     const d = dragRef.current;
     return () => {
@@ -183,7 +217,7 @@ export const ProjectsSection: React.FC = () => {
     return () => window.removeEventListener("keydown", onKey);
   }, [inView, stepProject]);
 
-  // Pointer drag-to-scroll with smooth momentum inertia
+  // Pointer drag-to-scroll with smooth momentum inertia — NEVER captures until dragged > 6px so clicks ALWAYS work!
   const onDeckPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || e.pointerType === "touch") return;
     const scroller = scrollerRef.current;
@@ -196,16 +230,12 @@ export const ProjectsSection: React.FC = () => {
     const isDesktop = window.innerWidth >= 901;
     d.down = true;
     d.dragging = false;
+    d.pointerId = e.pointerId;
     d.startPos = isDesktop ? e.clientY : e.clientX;
     d.lastPos = d.startPos;
     d.lastTs = performance.now();
     d.startScroll = isDesktop ? scroller.scrollTop : scroller.scrollLeft;
     d.velocity = 0;
-    try {
-      scroller.setPointerCapture(e.pointerId);
-    } catch {
-      // ignore
-    }
   };
 
   const onDeckPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -220,17 +250,22 @@ export const ProjectsSection: React.FC = () => {
     if (!d.dragging && Math.abs(deltaTotal) > 6) {
       d.dragging = true;
       setIsDraggingDeck(true);
+      try {
+        scroller.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
     }
 
     if (d.dragging) {
       const now = performance.now();
       const dt = Math.max(8, now - d.lastTs);
       const stepDelta = curPos - d.lastPos;
-      d.velocity = (stepDelta / dt) * 16; // px per frame
+      d.velocity = (stepDelta / dt) * 16;
       d.lastPos = curPos;
       d.lastTs = now;
 
-      const target = d.startScroll - deltaTotal * 1.18;
+      const target = d.startScroll - deltaTotal * 1.2;
       if (isDesktop) {
         scroller.scrollTop = target;
       } else {
@@ -262,12 +297,11 @@ export const ProjectsSection: React.FC = () => {
         d.justDragged = false;
       }, 140);
 
-      // Inertial momentum coasting along the curved arc
       const isDesktop = window.innerWidth >= 901;
-      let vel = -d.velocity * 1.15;
+      let vel = -d.velocity * 1.18;
       const coast = () => {
         d.momentumRaf = 0;
-        if (!scroller || Math.abs(vel) < 0.35) return;
+        if (!scroller || Math.abs(vel) < 0.3) return;
         if (isDesktop) scroller.scrollTop += vel;
         else scroller.scrollLeft += vel;
         vel *= 0.92;
@@ -303,7 +337,7 @@ export const ProjectsSection: React.FC = () => {
         className="smoke-veil-bottom pointer-events-none absolute -bottom-4 -inset-x-[12%] h-36 z-[3]"
       />
 
-      {/* Luminous Cinema Banner Backdrop (High Visibility + Volumetric Vignette + Slow Ken Burns) */}
+      {/* Luminous Cinema Banner Backdrop (High Visibility + Single Directional Vignette + Slow Ken Burns) */}
       <div className="absolute inset-0 z-0 pointer-events-none bg-[#06070d]" aria-hidden="true">
         <AnimatePresence mode="wait" initial={false}>
           <m.img
@@ -326,7 +360,6 @@ export const ProjectsSection: React.FC = () => {
             className="w-full h-full object-cover brightness-[1.08] saturate-[1.12]"
           />
         </AnimatePresence>
-        {/* Single directional cinema vignette: crisp left text readability while banner artwork shines vibrantly */}
         <div
           className="absolute inset-0"
           style={{
@@ -345,7 +378,7 @@ export const ProjectsSection: React.FC = () => {
               <span className="font-mono-code text-[0.74rem] font-semibold tracking-[0.18em] uppercase text-spectral">
                 04 // FLAGSHIP SYSTEMS
               </span>
-              <span className="font-mono-code text-[0.82rem] text-slate-200 tabular-num">
+              <span id="proj-counter" className="font-mono-code text-[0.82rem] text-slate-200 tabular-num">
                 {String(posInFiltered + 1).padStart(2, "0")} / {String(filtered.length).padStart(2, "0")}
               </span>
             </div>
@@ -357,6 +390,7 @@ export const ProjectsSection: React.FC = () => {
                   <button
                     key={f.key}
                     type="button"
+                    data-proj-filter={f.key}
                     onClick={() => {
                       setFilter(f.key);
                       const first = f.key === "all" ? PROJECTS[0] : PROJECTS.find((p) => p.category === f.key);
@@ -395,7 +429,7 @@ export const ProjectsSection: React.FC = () => {
         </div>
 
         {/* 2-Column Cinema Layout */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1.22fr)_minmax(370px,490px)] gap-10 min-[901px]:gap-14 items-center">
+        <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1.16fr)_minmax(420px,540px)] gap-10 min-[901px]:gap-14 items-center">
           {/* Left: Active Architecture Story */}
           <AnimatePresence mode="wait" initial={false}>
             <m.div
@@ -415,7 +449,10 @@ export const ProjectsSection: React.FC = () => {
                 ))}
               </div>
 
-              <h2 className="font-display font-extrabold text-[clamp(1.7rem,3.8vw,3.4rem)] leading-[1.06] tracking-[-0.03em] text-white mb-5 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] [text-wrap:balance]">
+              <h2
+                id="proj-title"
+                className="font-display font-extrabold text-[clamp(1.7rem,3.8vw,3.4rem)] leading-[1.06] tracking-[-0.03em] text-white mb-5 drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] [text-wrap:balance]"
+              >
                 {currentProject.title}
               </h2>
 
@@ -467,11 +504,11 @@ export const ProjectsSection: React.FC = () => {
             </m.div>
           </AnimatePresence>
 
-          {/* Right: Curved 3D Arc Draggable Carousel Deck (Desktop) / Draggable Snap Strip (Mobile) */}
-          <div className="flex flex-col items-center gap-3 min-w-0 w-full">
+          {/* Right: Sculptural Sweeping 3D Orbital Arc Carousel (Desktop) / Curved Arch Strip (Mobile) */}
+          <div className="relative flex flex-col items-center gap-3 min-w-0 w-full">
             <div className="hidden min-[901px]:flex items-center justify-between w-full px-6">
-              <span className="font-mono-code text-[0.66rem] tracking-[0.16em] uppercase text-slate-300/70">
-                DRAG OR SCROLL ARC
+              <span className="font-mono-code text-[0.66rem] tracking-[0.16em] uppercase text-cyan-300/80">
+                DRAG · SCROLL · CLICK ARC
               </span>
               <button
                 type="button"
@@ -483,69 +520,98 @@ export const ProjectsSection: React.FC = () => {
               </button>
             </div>
 
-            <div
-              ref={scrollerRef}
-              id="proj-thumbnails"
-              onScroll={scheduleCurve}
-              onPointerDown={onDeckPointerDown}
-              onPointerMove={onDeckPointerMove}
-              onPointerUp={endDeckDrag}
-              onPointerCancel={endDeckDrag}
-              onClickCapture={(e) => {
-                if (dragRef.current.justDragged) {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }
-              }}
-              className={`proj-curved-scroller w-full min-[901px]:h-[540px] min-[901px]:overflow-y-auto max-[900px]:overflow-x-auto max-[900px]:snap-x max-[900px]:snap-mandatory journey-scroll-hidden ${
-                isDraggingDeck ? "cursor-grabbing" : "cursor-grab"
-              }`}
-            >
-              <div className="proj-curved-track flex min-[901px]:flex-col max-[900px]:flex-row gap-4 px-1">
-                {filtered.map((proj, idx) => {
-                  const active = proj.index === currentProject.index;
-                  return (
-                    <button
-                      key={proj.id}
-                      ref={(el) => {
-                        cardRefs.current[proj.index] = el;
-                      }}
-                      type="button"
-                      onClick={() => selectProject(proj.index)}
-                      className={`iso-card group relative flex items-center gap-4 p-3.5 rounded-[18px] text-left max-[900px]:w-[260px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden backdrop-blur-md ${
-                        active
-                          ? "is-active bg-[#12152a]/85 border-violet-400/80"
-                          : "bg-[#0c0e1a]/65 border-white/10 hover:bg-[#14172d]/75 hover:border-white/25"
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute left-0 top-[18%] bottom-[18%] w-[3px] rounded-full bg-gradient-to-b from-violet-400 via-cyan-400 to-pink-400 shadow-[0_0_14px_rgba(34,211,238,0.85)] transition-transform duration-300 ${
-                          active ? "scale-y-100 electric-flash" : "scale-y-0"
+            <div className="relative w-full">
+              {/* Subtle Glowing Curved Orbital Guide Spine behind Desktop Arc */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 180 560"
+                className="hidden min-[901px]:block pointer-events-none absolute -left-4 top-0 h-[560px] w-[140px] z-0 opacity-65"
+                fill="none"
+              >
+                <defs>
+                  <linearGradient id="proj-orbital-arc-g" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0" />
+                    <stop offset="28%" stopColor="#8b5cf6" stopOpacity="0.65" />
+                    <stop offset="50%" stopColor="#22d3ee" stopOpacity="0.95" />
+                    <stop offset="72%" stopColor="#f472b6" stopOpacity="0.65" />
+                    <stop offset="100%" stopColor="#f472b6" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M 148 16 Q -14 280 148 544"
+                  stroke="url(#proj-orbital-arc-g)"
+                  strokeWidth="1.75"
+                  strokeDasharray="6 8"
+                />
+                <circle cx="67" cy="280" r="5" fill="#22d3ee" className="electric-flash" />
+                <circle cx="67" cy="280" r="13" stroke="#22d3ee" strokeOpacity="0.35" strokeWidth="1" />
+              </svg>
+
+              <div
+                ref={scrollerRef}
+                id="proj-thumbnails"
+                onScroll={scheduleCurve}
+                onPointerDown={onDeckPointerDown}
+                onPointerMove={onDeckPointerMove}
+                onPointerUp={endDeckDrag}
+                onPointerCancel={endDeckDrag}
+                onClickCapture={(e) => {
+                  if (dragRef.current.justDragged) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                  }
+                }}
+                className={`proj-curved-scroller relative z-[2] w-full min-[901px]:h-[560px] min-[901px]:overflow-y-auto max-[900px]:overflow-x-auto max-[900px]:snap-x max-[900px]:snap-mandatory journey-scroll-hidden max-[900px]:py-5 ${
+                  isDraggingDeck ? "cursor-grabbing" : "cursor-grab"
+                }`}
+              >
+                <div className="proj-curved-track flex min-[901px]:flex-col max-[900px]:flex-row gap-4 px-2">
+                  {filtered.map((proj, idx) => {
+                    const active = proj.index === currentProject.index;
+                    return (
+                      <button
+                        key={proj.id}
+                        ref={(el) => {
+                          cardRefs.current[proj.index] = el;
+                        }}
+                        type="button"
+                        data-proj-index={proj.index}
+                        onClick={() => selectProject(proj.index)}
+                        className={`iso-card group relative flex items-center gap-4 p-3.5 rounded-[20px] text-left max-[900px]:w-[260px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden backdrop-blur-md cursor-pointer ${
+                          active
+                            ? "is-active bg-[#12152a]/88 border-cyan-400/75"
+                            : "bg-[#0c0e1a]/68 border-white/12 hover:bg-[#151830]/80 hover:border-white/30"
                         }`}
-                      />
-                      <img
-                        src={proj.thumbImage}
-                        alt=""
-                        loading={idx < 4 ? "eager" : "lazy"}
-                        decoding="async"
-                        draggable={false}
-                        className="w-[74px] h-[74px] min-[901px]:w-[82px] min-[901px]:h-[82px] rounded-[13px] object-cover shrink-0 bg-slate-900 outline outline-1 -outline-offset-1 outline-white/10 transition-transform duration-300 group-hover:scale-[1.06]"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <span className="block font-mono-code text-[0.68rem] text-cyan-300 tracking-[0.1em] tabular-num mb-0.5">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <h4 className="font-display font-bold text-[0.98rem] text-white truncate">
-                          {proj.shortTitle}
-                        </h4>
-                        <p className="text-[0.78rem] text-slate-300/75 truncate">
-                          {proj.shortSubtitle}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`absolute left-0 top-[16%] bottom-[16%] w-[3px] rounded-full bg-gradient-to-b from-violet-400 via-cyan-400 to-pink-400 shadow-[0_0_14px_rgba(34,211,238,0.85)] transition-transform duration-300 ${
+                            active ? "scale-y-100 electric-flash" : "scale-y-0"
+                          }`}
+                        />
+                        <img
+                          src={proj.thumbImage}
+                          alt=""
+                          loading={idx < 4 ? "eager" : "lazy"}
+                          decoding="async"
+                          draggable={false}
+                          className="w-[74px] h-[74px] min-[901px]:w-[82px] min-[901px]:h-[82px] rounded-[13px] object-cover shrink-0 bg-slate-900 outline outline-1 -outline-offset-1 outline-white/10 transition-transform duration-300 group-hover:scale-[1.06]"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <span className="block font-mono-code text-[0.68rem] text-cyan-300 tracking-[0.1em] tabular-num mb-0.5">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <h4 className="font-display font-bold text-[0.98rem] text-white truncate">
+                            {proj.shortTitle}
+                          </h4>
+                          <p className="text-[0.78rem] text-slate-300/75 truncate">
+                            {proj.shortSubtitle}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 

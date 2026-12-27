@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { ShieldCheck, BarChart3, Server, AppWindow, Globe } from "lucide-react";
-import { useInView } from "motion/react";
+import { m, AnimatePresence, useInView } from "motion/react";
 import { CSX_PILLARS, type CsxPillarKey } from "../../data/research";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { usePerformance } from "../../context/PerformanceContext";
@@ -143,9 +143,18 @@ export const ResearchPortal: React.FC = () => {
             lines={["CSx-PEDIA", "Research Portal."]}
             className="font-display font-extrabold text-[clamp(2rem,4.2vw,3.45rem)] leading-[1.04] tracking-[-0.03em] mb-4 [text-wrap:balance]"
           />
-          <p className="text-[0.98rem] leading-[1.72] text-[var(--text-secondary)] max-w-[60ch] mb-7 [text-wrap:pretty]">
-            {activePillar.summary}
-          </p>
+          <AnimatePresence mode="wait" initial={false}>
+            <m.p
+              key={activePillar.key}
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="text-[0.98rem] leading-[1.72] text-[var(--text-secondary)] max-w-[60ch] mb-7 [text-wrap:pretty]"
+            >
+              {activePillar.summary}
+            </m.p>
+          </AnimatePresence>
 
           <div className="w-full max-w-[560px] flex flex-col gap-2.5 mb-8" role="tablist" aria-label="CSx-PEDIA Research Pillars">
             {CSX_PILLARS.map((p) => {

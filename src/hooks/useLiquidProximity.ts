@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { usePerformance } from "../context/PerformanceContext";
 
-const PROXIMITY_RADIUS = 124;
+const PROXIMITY_RADIUS = 136;
 
-interface SpringState {
+interface MercurySpringState {
   x: number;
   y: number;
   vx: number;
@@ -11,14 +11,22 @@ interface SpringState {
   sx: number;
   sy: number;
   skew: number;
+  rx3d: number;
+  ry3d: number;
   prox: number;
   mx: number;
   my: number;
   tx: number;
   ty: number;
+  tRx3d: number;
+  tRy3d: number;
   tProx: number;
   tMx: number;
   tMy: number;
+  bulgeL: number;
+  bulgeR: number;
+  tBulgeL: number;
+  tBulgeR: number;
   active: boolean;
 }
 
@@ -27,16 +35,19 @@ export function useLiquidProximity(): void {
 
   useEffect(() => {
     const enabled = isFinePointer && !reducedMotion && tier !== "eco";
-    const states = new WeakMap<HTMLElement, SpringState>();
+    const states = new WeakMap<HTMLElement, MercurySpringState>();
     const activeSet = new Set<HTMLElement>();
 
+    const clearBtn = (btn: HTMLElement) => {
+      btn.dataset.proxActive = "0";
+      btn.classList.remove("is-approaching", "is-inverted");
+      btn.style.removeProperty("--btn-prox");
+      btn.style.removeProperty("--btn-r");
+      btn.style.transform = "";
+    };
+
     const clearAll = () => {
-      document.querySelectorAll<HTMLElement>(".liquid-btn[data-prox-active='1']").forEach((btn) => {
-        btn.dataset.proxActive = "0";
-        btn.classList.remove("is-approaching", "is-inverted");
-        btn.style.removeProperty("--btn-prox");
-        btn.style.transform = "";
-      });
+      document.querySelectorAll<HTMLElement>(".liquid-btn[data-prox-active='1']").forEach(clearBtn);
       activeSet.clear();
     };
 
@@ -69,7 +80,7 @@ export function useLiquidProximity(): void {
       rectsDirty = false;
     };
 
-    const ensureState = (el: HTMLElement): SpringState => {
+    const ensureState = (el: HTMLElement): MercurySpringState => {
       let st = states.get(el);
       if (!st) {
         st = {
@@ -80,14 +91,22 @@ export function useLiquidProximity(): void {
           sx: 1,
           sy: 1,
           skew: 0,
+          rx3d: 0,
+          ry3d: 0,
           prox: 0,
           mx: 50,
           my: 50,
           tx: 0,
           ty: 0,
+          tRx3d: 0,
+          tRy3d: 0,
           tProx: 0,
           tMx: 50,
           tMy: 50,
+          bulgeL: 0,
+          bulgeR: 0,
+          tBulgeL: 0,
+          tBulgeR: 0,
           active: false,
         };
         states.set(el, st);
@@ -99,7 +118,6 @@ export function useLiquidProximity(): void {
       rafId = 0;
       if (rectsDirty) refreshRects();
 
-      // Update spring targets from current pointer coordinates
       for (let i = 0; i < cachedBtns.length; i++) {
         const { el, rect } = cachedBtns[i];
         if (!el.isConnected) continue;
@@ -111,33 +129,42 @@ export function useLiquidProximity(): void {
         if (dist < PROXIMITY_RADIUS) {
           const st = ensureState(el);
           const prox = Math.max(0, Math.min(1, 1 - dist / PROXIMITY_RADIUS));
-          const rx = Math.max(0, Math.min(100, ((pointerX - rect.left) / Math.max(rect.width, 1)) * 100));
-          const ry = Math.max(0, Math.min(100, ((pointerY - rect.top) / Math.max(rect.height, 1)) * 100));
+          const relX = Math.max(0, Math.min(1, (pointerX - rect.left) / Math.max(rect.width, 1)));
+          const relY = Math.max(0, Math.min(1, (pointerY - rect.top) / Math.max(rect.height, 1)));
 
           const cx = rect.left + rect.width * 0.5;
           const cy = rect.top + rect.height * 0.5;
-          const pull = prox * 0.19;
+          const pull = prox * 0.21;
 
-          st.tx = Math.max(-16, Math.min(16, (pointerX - cx) * pull));
-          st.ty = Math.max(-11, Math.min(11, (pointerY - cy) * pull));
+          st.tx = Math.max(-18, Math.min(18, (pointerX - cx) * pull));
+          st.ty = Math.max(-12, Math.min(12, (pointerY - cy) * pull));
+          // Subtle 3D liquid droplet tilt following the cursor
+          st.tRx3d = (0.5 - relY) * 11 * prox;
+          st.tRy3d = (relX - 0.5) * 12 * prox;
           st.tProx = prox;
-          st.tMx = rx;
-          st.tMy = ry;
+          st.tMx = relX * 100;
+          st.tMy = relY * 100;
+          // Asymmetric mercury surface-tension bulge toward whichever side the cursor approaches
+          st.tBulgeL = (1 - relX) * prox;
+          st.tBulgeR = relX * prox;
           st.active = true;
           activeSet.add(el);
         } else if (activeSet.has(el)) {
           const st = ensureState(el);
           st.tx = 0;
           st.ty = 0;
+          st.tRx3d = 0;
+          st.tRy3d = 0;
           st.tProx = 0;
+          st.tBulgeL = 0;
+          st.tBulgeR = 0;
           st.active = false;
         }
       }
 
-      // Advance damped harmonic spring for all active liquid buttons (auto-sleeps when settled!)
       let needsAnotherFrame = false;
-      const stiffness = 0.16;
-      const damping = 0.72;
+      const stiffness = 0.14;
+      const damping = 0.7;
 
       activeSet.forEach((el) => {
         if (!el.isConnected) {
@@ -150,29 +177,46 @@ export function useLiquidProximity(): void {
         st.x += st.vx;
         st.y += st.vy;
 
-        st.prox += (st.tProx - st.prox) * 0.22;
-        st.mx += (st.tMx - st.mx) * 0.24;
-        st.my += (st.tMy - st.my) * 0.24;
+        st.rx3d += (st.tRx3d - st.rx3d) * 0.18;
+        st.ry3d += (st.tRy3d - st.ry3d) * 0.18;
+        st.prox += (st.tProx - st.prox) * 0.2;
+        st.mx += (st.tMx - st.mx) * 0.22;
+        st.my += (st.tMy - st.my) * 0.22;
+        st.bulgeL += (st.tBulgeL - st.bulgeL) * 0.18;
+        st.bulgeR += (st.tBulgeR - st.bulgeR) * 0.18;
 
-        // Elastic surface-tension stretch & soft liquid skew from velocity + pull
-        const targetSx = 1 + Math.min(0.075, Math.abs(st.x) * 0.0042 + Math.abs(st.vx) * 0.012);
+        // Fluid mercury squash/stretch + velocity shear
+        const speed = Math.hypot(st.vx, st.vy);
+        const targetSx = 1 + Math.min(0.095, Math.abs(st.x) * 0.0046 + Math.abs(st.vx) * 0.015);
         const targetSy =
           1 -
-          Math.min(0.04, Math.abs(st.x) * 0.002) +
-          Math.min(0.055, Math.abs(st.y) * 0.004 + Math.abs(st.vy) * 0.01);
-        const targetSkew = Math.max(-1.6, Math.min(1.6, st.vx * 0.32));
+          Math.min(0.052, Math.abs(st.x) * 0.0024) +
+          Math.min(0.068, Math.abs(st.y) * 0.0048 + Math.abs(st.vy) * 0.014);
+        const targetSkew = Math.max(-2.2, Math.min(2.2, st.vx * 0.38));
 
         st.sx += (targetSx - st.sx) * 0.22;
         st.sy += (targetSy - st.sy) * 0.22;
         st.skew += (targetSkew - st.skew) * 0.22;
 
+        // Asymmetric liquid mercury contour deformation toward the pointer
+        const tl = (28 + st.bulgeL * 14 - st.bulgeR * 6).toFixed(1);
+        const tr = (28 + st.bulgeR * 14 - st.bulgeL * 6).toFixed(1);
+        const br = (24 + st.bulgeR * 12 + speed * 0.8).toFixed(1);
+        const bl = (24 + st.bulgeL * 12 + speed * 0.8).toFixed(1);
+        const vtl = (24 + st.bulgeL * 9).toFixed(1);
+        const vtr = (24 + st.bulgeR * 9).toFixed(1);
+
         el.dataset.proxActive = "1";
         el.style.setProperty("--btn-mx", `${st.mx.toFixed(1)}%`);
         el.style.setProperty("--btn-my", `${st.my.toFixed(1)}%`);
         el.style.setProperty("--btn-prox", st.prox.toFixed(3));
+        el.style.setProperty(
+          "--btn-r",
+          `${tl}px ${tr}px ${br}px ${bl}px / ${vtl}px ${vtr}px ${vtl}px ${vtr}px`
+        );
         el.classList.toggle("is-approaching", st.prox > 0.1);
-        el.classList.toggle("is-inverted", st.prox >= 0.54);
-        el.style.transform = `translate3d(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px, 0) scale(${st.sx.toFixed(3)}, ${st.sy.toFixed(3)}) skewX(${st.skew.toFixed(2)}deg)`;
+        el.classList.toggle("is-inverted", st.prox >= 0.52);
+        el.style.transform = `perspective(700px) translate3d(${st.x.toFixed(2)}px, ${st.y.toFixed(2)}px, 0) rotateX(${st.rx3d.toFixed(2)}deg) rotateY(${st.ry3d.toFixed(2)}deg) scale(${st.sx.toFixed(3)}, ${st.sy.toFixed(3)}) skewX(${st.skew.toFixed(2)}deg)`;
 
         const settled =
           !st.active &&
@@ -180,13 +224,12 @@ export function useLiquidProximity(): void {
           Math.abs(st.y) < 0.06 &&
           Math.abs(st.vx) < 0.04 &&
           Math.abs(st.vy) < 0.04 &&
+          Math.abs(st.rx3d) < 0.05 &&
+          Math.abs(st.ry3d) < 0.05 &&
           st.prox < 0.01;
 
         if (settled) {
-          el.dataset.proxActive = "0";
-          el.classList.remove("is-approaching", "is-inverted");
-          el.style.setProperty("--btn-prox", "0");
-          el.style.transform = "";
+          clearBtn(el);
           activeSet.delete(el);
         } else {
           needsAnotherFrame = true;

@@ -10,7 +10,7 @@ import {
   Plus,
   Minus,
 } from "lucide-react";
-import { useInView } from "motion/react";
+import { m, useInView } from "motion/react";
 import { CORE_FOCUS_PILLARS, TECH_STREAM_TOP, TECH_STREAM_BOTTOM } from "../../data/skills";
 import { usePerformance } from "../../context/PerformanceContext";
 import { LiquidButton } from "../ui/LiquidButton";
@@ -117,9 +117,13 @@ export const SkillsSection: React.FC = () => {
                     {renderIcon(pillar.icon, isOpen)}
                     <span className="min-w-0 [text-wrap:balance]">{pillar.title}</span>
                   </span>
-                  <span className="flex items-center justify-center text-[var(--accent-cyan)]">
+                  <m.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ type: "spring", duration: 0.3, bounce: 0 }}
+                    className="flex items-center justify-center text-[var(--accent-cyan)]"
+                  >
                     {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
-                  </span>
+                  </m.span>
                 </button>
 
                 <div
