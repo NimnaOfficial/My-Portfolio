@@ -122,7 +122,7 @@ export const JourneySection: React.FC = () => {
                   if (containerRef.current) containerRef.current.scrollTop = 0;
                   showToast(`CHRONOLOGY // ${f.label.toUpperCase()}`);
                 }}
-                className={`relative px-3.5 py-2 text-[0.8rem] font-mono-code whitespace-nowrap transition-colors min-h-[40px] ${
+                className={`relative px-3.5 py-2 text-[0.8rem] font-mono-code whitespace-nowrap transition-colors min-h-[44px] ${
                   active
                     ? "text-[var(--text-primary)] font-semibold"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -146,10 +146,11 @@ export const JourneySection: React.FC = () => {
       <div
         ref={containerRef}
         id="timeline-container"
+        role="region"
         tabIndex={0}
         aria-label="Engineering Journey — Latest to Oldest"
         onScroll={updateScrollState}
-        className="relative overflow-y-auto overflow-x-hidden journey-scroll-hidden"
+        className="relative overflow-y-auto overflow-x-hidden overscroll-contain journey-scroll-hidden"
         style={{
           maxHeight: capHeight ? `${capHeight}px` : undefined,
           WebkitMaskImage: maskStyle,

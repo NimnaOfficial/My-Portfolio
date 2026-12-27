@@ -21,6 +21,7 @@ export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ text: string; ok: boolean } | null>(null);
+  const [invalidField, setInvalidField] = useState<string | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -49,10 +50,15 @@ export const ContactSection: React.FC = () => {
     const message = String(data.get("message") || "").trim();
 
     if (!name || !email || !message) {
+      const firstBad = !name ? "name" : !email ? "email" : "message";
+      setInvalidField(firstBad);
       setFeedback({ text: "Enter your name, email address, and message before sending.", ok: false });
+      const badEl = form.querySelector<HTMLElement>(`[name="${firstBad}"]`);
+      badEl?.focus();
       return;
     }
 
+    setInvalidField(null);
     setSubmitting(true);
     setFeedback(null);
     try {
@@ -242,8 +248,10 @@ export const ContactSection: React.FC = () => {
                   type="text"
                   autoComplete="name"
                   required
+                  aria-invalid={invalidField === "name" ? "true" : undefined}
+                  aria-describedby={feedback ? "contact-form-status" : undefined}
                   placeholder="Your Name *"
-                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[16px] min-[901px]:text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
                 />
                 <span className="input-beam-line" aria-hidden="true">
                   <span className="lava-bar-flow" />
@@ -255,10 +263,13 @@ export const ContactSection: React.FC = () => {
                   id="contact-email"
                   name="email"
                   type="email"
+                  inputMode="email"
                   autoComplete="email"
                   required
+                  aria-invalid={invalidField === "email" ? "true" : undefined}
+                  aria-describedby={feedback ? "contact-form-status" : undefined}
                   placeholder="Your Email *"
-                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+                  className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[16px] min-[901px]:text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
                 />
                 <span className="input-beam-line" aria-hidden="true">
                   <span className="lava-bar-flow" />
@@ -272,9 +283,10 @@ export const ContactSection: React.FC = () => {
                 id="contact-website"
                 name="website"
                 type="url"
+                inputMode="url"
                 autoComplete="url"
                 placeholder="Website / Portfolio Link (Optional)"
-                className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
+                className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[16px] min-[901px]:text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors"
               />
               <span className="input-beam-line" aria-hidden="true">
                 <span className="lava-bar-flow" />
@@ -288,25 +300,26 @@ export const ContactSection: React.FC = () => {
                 name="message"
                 rows={4}
                 required
+                aria-invalid={invalidField === "message" ? "true" : undefined}
+                aria-describedby={feedback ? "contact-form-status" : undefined}
                 placeholder="Tell me about your project or role *"
-                className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors resize-y"
+                className="w-full bg-transparent border-b border-[var(--hairline-strong)] py-3 text-[16px] min-[901px]:text-[0.95rem] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors resize-y"
               />
               <span className="input-beam-line" aria-hidden="true">
                 <span className="lava-bar-flow" />
               </span>
             </div>
 
-            {feedback && (
-              <p
-                role="status"
-                aria-live="polite"
-                className={`text-center font-mono-code text-[0.8rem] ${
-                  feedback.ok ? "text-emerald-400" : "text-pink-400"
-                }`}
-              >
-                {feedback.text}
-              </p>
-            )}
+            <p
+              id="contact-form-status"
+              role="status"
+              aria-live="polite"
+              className={`min-h-[1.25rem] text-center font-mono-code text-[0.8rem] ${
+                feedback ? (feedback.ok ? "text-emerald-400" : "text-pink-400") : "sr-only"
+              }`}
+            >
+              {feedback?.text || ""}
+            </p>
 
             <div className="flex justify-center pt-2">
               <LiquidButton

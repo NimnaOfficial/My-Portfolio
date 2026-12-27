@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { m, AnimatePresence } from "motion/react";
 import { usePortfolio } from "../../context/PortfolioContext";
 import { useTheme } from "../../context/ThemeContext";
 import { usePerformance } from "../../context/PerformanceContext";
@@ -24,7 +25,7 @@ export const CommandPalette: React.FC = () => {
     showToast,
   } = usePortfolio();
   const { toggleTheme } = useTheme();
-  const { cyclePreference } = usePerformance();
+  const { cyclePreference, reducedMotion } = usePerformance();
 
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
@@ -45,11 +46,16 @@ export const CommandPalette: React.FC = () => {
   }, [cmdOpen, openCmd, closeCmd]);
 
   useEffect(() => {
-    if (cmdOpen) {
-      setQuery("");
-      setSelected(0);
-      window.setTimeout(() => inputRef.current?.focus(), 40);
-    }
+    if (!cmdOpen) return;
+    setQuery("");
+    setSelected(0);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const t = window.setTimeout(() => inputRef.current?.focus(), 40);
+    return () => {
+      document.body.style.overflow = prev;
+      clearTimeout(t);
+    };
   }, [cmdOpen]);
 
   const commands = useMemo<CmdItem[]>(
@@ -95,84 +101,100 @@ export const CommandPalette: React.FC = () => {
     );
   }, [commands, query]);
 
-  if (!cmdOpen) return null;
-
   return (
-    <div
-      id="cmd-palette"
-      role="dialog"
-      aria-modal="true"
-      aria-label="System Command Palette"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeCmd();
-      }}
-      className="fixed inset-0 z-[2300] flex items-start justify-center pt-[12vh] px-4 bg-black/70 backdrop-blur-md"
-    >
-      <div
-        className="w-full max-w-[580px] rounded-2xl overflow-hidden border border-[var(--hairline-strong)] shadow-2xl"
-        style={{ backgroundColor: "var(--bg-canvas)" }}
-      >
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--hairline)]">
-          <span className="font-mono-code text-sm text-[var(--accent-cyan)]">&gt;_</span>
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setSelected(0);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "ArrowDown") {
-                e.preventDefault();
-                setSelected((s) => (s + 1) % Math.max(filtered.length, 1));
-              } else if (e.key === "ArrowUp") {
-                e.preventDefault();
-                setSelected((s) => (s - 1 + Math.max(filtered.length, 1)) % Math.max(filtered.length, 1));
-              } else if (e.key === "Enter" && filtered[selected]) {
-                e.preventDefault();
-                closeCmd();
-                filtered[selected].run();
-              }
-            }}
-            placeholder="Jump to project, section, CV, or performance mode..."
-            className="flex-1 bg-transparent text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
-          />
-          <kbd className="font-mono-code text-[11px] px-1.5 py-0.5 rounded bg-[var(--bg-wash)] text-[var(--text-muted)]">
-            ESC
-          </kbd>
-        </div>
-
-        <div className="max-h-[340px] overflow-y-auto overscroll-contain p-2 space-y-1">
-          {filtered.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[var(--text-muted)]">
-              No matching command for "{query}".
-            </p>
-          ) : (
-            filtered.map((item, idx) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  closeCmd();
-                  item.run();
+    <AnimatePresence>
+      {cmdOpen && (
+        <m.div
+          key="cmd-backdrop"
+          id="cmd-palette"
+          role="dialog"
+          aria-modal="true"
+          aria-label="System Command Palette"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.16, ease: "easeOut" }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeCmd();
+          }}
+          className="fixed inset-0 z-[2300] flex items-start justify-center pt-[10vh] px-3 sm:px-4 bg-black/70 backdrop-blur-md overscroll-contain"
+        >
+          <m.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: -8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, y: -6 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-[580px] rounded-2xl overflow-hidden border border-[var(--hairline-strong)] shadow-2xl"
+            style={{ backgroundColor: "var(--bg-canvas)" }}
+          >
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--hairline)]">
+              <span className="font-mono-code text-sm text-[var(--accent-cyan)]">&gt;_</span>
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelected(0);
                 }}
-                onMouseEnter={() => setSelected(idx)}
-                className={`w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm transition-colors ${
-                  idx === selected
-                    ? "bg-[var(--bg-wash-strong)] text-[var(--text-primary)]"
-                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-wash)]"
-                }`}
+                onKeyDown={(e) => {
+                  if (e.key === "ArrowDown") {
+                    e.preventDefault();
+                    setSelected((s) => (s + 1) % Math.max(filtered.length, 1));
+                  } else if (e.key === "ArrowUp") {
+                    e.preventDefault();
+                    setSelected((s) => (s - 1 + Math.max(filtered.length, 1)) % Math.max(filtered.length, 1));
+                  } else if (e.key === "Enter" && filtered[selected]) {
+                    e.preventDefault();
+                    closeCmd();
+                    filtered[selected].run();
+                  }
+                }}
+                placeholder="Jump to project, section, CV, or performance mode..."
+                className="flex-1 min-w-0 bg-transparent text-[16px] sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+              />
+              <button
+                type="button"
+                onClick={closeCmd}
+                aria-label="Close Command Palette"
+                className="font-mono-code text-[11px] px-2 py-1 rounded bg-[var(--bg-wash)] text-[var(--text-muted)] hover:text-[var(--text-primary)] shrink-0"
               >
-                <span className="truncate">{item.label}</span>
-                <span className="font-mono-code text-[11px] text-[var(--accent-cyan)] shrink-0">
-                  {item.category}
-                </span>
+                ESC
               </button>
-            ))
-          )}
-        </div>
-      </div>
-    </div>
+            </div>
+
+            <div className="max-h-[340px] overflow-y-auto overscroll-contain p-2 space-y-1">
+              {filtered.length === 0 ? (
+                <p className="py-8 text-center text-sm text-[var(--text-muted)]">
+                  No matching command for "{query}".
+                </p>
+              ) : (
+                filtered.map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      closeCmd();
+                      item.run();
+                    }}
+                    onMouseEnter={() => setSelected(idx)}
+                    className={`w-full min-h-[44px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-left text-sm transition-colors ${
+                      idx === selected
+                        ? "bg-[var(--bg-wash-strong)] text-[var(--text-primary)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-wash)]"
+                    }`}
+                  >
+                    <span className="truncate min-w-0">{item.label}</span>
+                    <span className="font-mono-code text-[11px] text-[var(--accent-cyan)] shrink-0">
+                      {item.category}
+                    </span>
+                  </button>
+                ))
+              )}
+            </div>
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 };

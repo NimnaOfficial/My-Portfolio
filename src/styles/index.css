@@ -55,8 +55,12 @@ html {
   color: var(--text-primary);
   font-family: var(--font-sans);
   scroll-padding-block-start: 92px;
+  scroll-padding-block-end: 96px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
   overflow-x: clip;
 }
 
@@ -65,8 +69,15 @@ body {
   background-color: transparent;
   color: var(--text-primary);
   line-height: 1.6;
+  overflow-x: hidden;
   overflow-x: clip;
+  min-height: 100vh;
   min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: var(--text-primary);
 }
 
 .theme-switching *,
@@ -366,10 +377,27 @@ button {
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .liquid-nav-capsule {
-    background: rgba(12, 14, 26, 0.82);
+    background: rgba(12, 14, 26, 0.86);
   }
   [data-theme="light"] .liquid-nav-capsule {
-    background: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.92);
+  }
+  .liquid-btn-ghost {
+    background: rgba(16, 18, 34, 0.88);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  [data-theme="light"] .liquid-btn-ghost {
+    background: rgba(255, 255, 255, 0.94);
+    border-color: rgba(15, 17, 28, 0.16);
+  }
+}
+
+@media (forced-colors: active) {
+  .liquid-nav-capsule,
+  .liquid-btn,
+  .iso-card {
+    border: 1px solid ButtonBorder !important;
+    forced-color-adjust: auto;
   }
 }
 
@@ -1074,7 +1102,13 @@ button {
 }
 
 @media (max-width: 900px) {
-  input, textarea {
+  input, textarea, select {
     font-size: 16px !important;
   }
+}
+
+/* Safe viewport height utility with 100vh fallback for Safari <15.4 & WebViews */
+.min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
 }

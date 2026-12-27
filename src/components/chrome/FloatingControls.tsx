@@ -44,6 +44,13 @@ export const FloatingControls: React.FC = () => {
       ? "FX: ECO LITE"
       : "FX: ULTRA";
 
+  const perfShortLabel =
+    preference === "auto"
+      ? tier.toUpperCase()
+      : preference === "eco"
+      ? "ECO"
+      : "ULTRA";
+
   return (
     <>
       {/* Top Molten Lava Scroll Progress Hairline */}
@@ -73,14 +80,14 @@ export const FloatingControls: React.FC = () => {
       </div>
 
       {/* Bottom-Left Controls: Interactive Field Switcher + Eco/Ultra Performance Toggle */}
-      <div className="fixed z-[950] left-[calc(16px+env(safe-area-inset-left,0px))] bottom-[calc(18px+env(safe-area-inset-bottom,0px))] flex items-center gap-2">
+      <div className="fixed z-[950] left-[calc(12px+env(safe-area-inset-left,0px))] sm:left-[calc(16px+env(safe-area-inset-left,0px))] bottom-[calc(14px+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(18px+env(safe-area-inset-bottom,0px))] flex items-center gap-2 max-w-[calc(100vw-82px)]">
         {tier !== "eco" && (
           <LiquidButton
             variant="ghost"
             id="bg-pattern-btn"
             onClick={cycleFieldMode}
-            className="min-h-[44px] px-3.5 py-2 font-mono-code text-[11px] tracking-[0.11em]"
-            aria-label="Switch interactive background pattern"
+            className="min-h-[44px] min-w-[44px] px-3 sm:px-3.5 py-2 font-mono-code text-[11px] tracking-[0.11em]"
+            aria-label={`Switch interactive background pattern (${fieldLabel})`}
           >
             <span className="w-2 h-2 rounded-full bg-cyan-400 status-led-pulse shrink-0" aria-hidden="true" />
             {fieldMode === "vortex" ? (
@@ -107,12 +114,13 @@ export const FloatingControls: React.FC = () => {
                 : "PERFORMANCE // AUTO HARDWARE SCALING"
             );
           }}
-          className="min-h-[44px] px-3.5 py-2 font-mono-code text-[11px] tracking-[0.1em]"
-          aria-label="Toggle Graphics Performance Mode (Auto, Eco Lite, Ultra)"
+          className="min-h-[44px] px-3 sm:px-3.5 py-2 font-mono-code text-[11px] tracking-[0.1em]"
+          aria-label={`Toggle Graphics Performance Mode (${perfLabel})`}
           title="Switch Performance Mode (Auto / Eco Lite / Ultra)"
         >
           <Gauge className="w-3.5 h-3.5 shrink-0 text-[var(--accent-cyan)] ic-lift" />
-          <span>{perfLabel}</span>
+          <span className="hidden sm:inline">{perfLabel}</span>
+          <span className="sm:hidden">{perfShortLabel}</span>
         </LiquidButton>
       </div>
 
@@ -122,7 +130,7 @@ export const FloatingControls: React.FC = () => {
         id="back-to-top"
         onClick={() => scrollToSection("#")}
         aria-label="Return to top"
-        className={`fixed z-[950] right-[calc(16px+env(safe-area-inset-right,0px))] bottom-[calc(18px+env(safe-area-inset-bottom,0px))] w-11 h-11 p-0 transition-[opacity,transform] duration-300 ${
+        className={`fixed z-[950] right-[calc(12px+env(safe-area-inset-right,0px))] sm:right-[calc(16px+env(safe-area-inset-right,0px))] bottom-[calc(14px+env(safe-area-inset-bottom,0px))] sm:bottom-[calc(18px+env(safe-area-inset-bottom,0px))] w-11 h-11 p-0 transition-[opacity,transform] duration-300 ${
           showTop ? "opacity-100 translate-y-0 pointer-events-auto" : "opacity-0 translate-y-3 pointer-events-none"
         }`}
       >

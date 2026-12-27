@@ -95,7 +95,7 @@ export const HeroSection: React.FC = () => {
     <section
       ref={sectionRef}
       id="home"
-      className={`relative min-h-[100dvh] flex flex-col justify-center max-w-[1360px] mx-auto px-[clamp(18px,4.5vw,56px)] pt-[calc(var(--nav-h)+36px+env(safe-area-inset-top,0px))] pb-20 max-[900px]:pb-28 ${
+      className={`relative min-h-screen-safe flex flex-col justify-center max-w-[1360px] mx-auto px-[clamp(16px,4.5vw,56px)] pt-[calc(var(--nav-h)+32px+env(safe-area-inset-top,0px))] pb-20 max-[900px]:pb-28 ${
         !inView ? "anim-paused" : ""
       }`}
     >
@@ -193,7 +193,7 @@ export const HeroSection: React.FC = () => {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveLens(key)}
-                    className={`relative px-3 py-1.5 text-[0.8rem] font-medium whitespace-nowrap transition-colors min-h-[38px] ${
+                    className={`relative px-3 py-2 text-[0.8rem] font-medium whitespace-nowrap transition-colors min-h-[44px] ${
                       active
                         ? "text-[var(--text-primary)]"
                         : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

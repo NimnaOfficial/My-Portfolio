@@ -54,7 +54,7 @@ export const LiveDemoModal: React.FC = () => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, y: -8 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full max-w-[1220px] h-[88dvh] rounded-2xl overflow-hidden flex flex-col border border-white/15"
+            className="w-full max-w-[1220px] h-[88vh] h-[88dvh] rounded-2xl overflow-hidden flex flex-col border border-white/15"
             style={{ backgroundColor: "var(--bg-canvas)" }}
           >
         {/* Window Header */}
@@ -93,7 +93,7 @@ export const LiveDemoModal: React.FC = () => {
               type="button"
               onClick={() => setReloadNonce((n) => n + 1)}
               aria-label="Reload live preview"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[var(--bg-wash)]"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] min-[901px]:min-w-[38px] min-[901px]:min-h-[38px] rounded-full hover:bg-[var(--bg-wash)] active:scale-[0.96]"
             >
               <RotateCw className="w-4 h-4" />
             </button>
@@ -102,7 +102,7 @@ export const LiveDemoModal: React.FC = () => {
               href={activeDemo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-wash)] font-mono-code text-[11px] text-[var(--accent-cyan)] hover:underline"
+              className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-full bg-[var(--bg-wash)] font-mono-code text-[11px] text-[var(--accent-cyan)] hover:underline"
             >
               <span>Full Tab</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -113,7 +113,7 @@ export const LiveDemoModal: React.FC = () => {
               type="button"
               onClick={closeDemoWindow}
               aria-label="Close Live Demo Window"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-[var(--bg-wash)]"
+              className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] min-[901px]:min-w-[38px] min-[901px]:min-h-[38px] rounded-full hover:bg-[var(--bg-wash)] active:scale-[0.96]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -130,7 +130,7 @@ export const LiveDemoModal: React.FC = () => {
                 key={d.key}
                 type="button"
                 onClick={() => openDemoWindow({ key: d.key })}
-                className={`px-3 py-1.5 rounded-full font-mono-code text-[11px] whitespace-nowrap transition-colors ${
+                className={`px-3 py-2 min-h-[40px] rounded-full font-mono-code text-[11px] whitespace-nowrap transition-colors ${
                   active
                     ? "bg-cyan-400/20 text-[var(--accent-cyan)] font-semibold"
                     : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"

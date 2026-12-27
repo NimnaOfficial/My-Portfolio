@@ -341,7 +341,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
         scrolled
           ? "pt-[calc(10px+env(safe-area-inset-top,0px))]"
           : "pt-[calc(14px+env(safe-area-inset-top,0px))]"
-      } px-[clamp(16px,3.6vw,48px)] max-[900px]:pb-2.5`}
+      } px-[clamp(14px,2.2vw,48px)] max-[1023px]:pb-2.5`}
       style={
         scrolled
           ? {
@@ -360,7 +360,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             e.preventDefault();
             scrollToSection("#");
           }}
-          className="font-display font-extrabold text-[1.06rem] tracking-[0.04em] whitespace-nowrap shrink-0"
+          className="font-display font-extrabold text-[0.98rem] min-[1180px]:text-[1.06rem] tracking-[0.04em] whitespace-nowrap shrink-0"
         >
           SANDANIMNE<span className="text-spectral">.</span>
         </a>
@@ -380,7 +380,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
               e.stopPropagation();
             }
           }}
-          className={`hidden min-[901px]:flex items-center gap-0.5 px-1.5 py-1.5 rounded-full liquid-nav-capsule ${
+          className={`hidden min-[1024px]:flex shrink-0 items-center gap-0.5 px-1.5 py-1.5 rounded-full liquid-nav-capsule ${
             dragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
@@ -407,7 +407,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
                   setActiveId(item.id);
                   scrollToSection(item.href);
                 }}
-                className={`relative z-[2] px-3 py-1.5 text-[0.82rem] font-medium whitespace-nowrap transition-colors duration-150 ${
+                className={`relative z-[2] px-2 min-[1180px]:px-3 py-1.5 text-[0.78rem] min-[1180px]:text-[0.82rem] font-medium whitespace-nowrap transition-colors duration-150 ${
                   isActive
                     ? "text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -420,12 +420,12 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
         </div>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           <LiquidButton
             variant="ghost"
             id="demo-launcher-btn"
             onClick={() => openDemoWindow({ key: "hyperii" })}
-            className="hidden min-[901px]:inline-flex px-3 py-1.5 text-[0.8rem]"
+            className="hidden min-[1024px]:inline-flex px-3 py-1.5 text-[0.8rem]"
             aria-label="Open Live Demos Window"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 status-led-pulse shrink-0" aria-hidden="true" />
@@ -437,11 +437,11 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             id="cmd-palette-trigger"
             type="button"
             onClick={openCmd}
-            className="hidden min-[901px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.8rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="hidden min-[1180px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.8rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="Open Command Palette (Ctrl+K)"
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden lg:inline">Search</span>
+            <span className="hidden xl:inline">Search</span>
             <kbd className="font-mono-code text-[0.68rem] px-1.5 py-0.5 rounded bg-[var(--bg-wash)] text-[var(--accent-cyan)]">
               ⌘K
             </kbd>
@@ -451,7 +451,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             id="resume-btn"
             type="button"
             onClick={openResumeModal}
-            className="hidden min-[901px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.8rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            className="hidden min-[1180px]:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[0.8rem] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             aria-label="Open Curriculum Vitae"
           >
             <FileText className="w-3.5 h-3.5 shrink-0 ic-lift" />
@@ -469,7 +469,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
                   : "GRADING // OBSIDIAN AURORA DARK"
               );
             }}
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] min-[901px]:min-w-[36px] min-[901px]:min-h-[36px] rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-wash)] transition-colors active:scale-[0.96]"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] min-[1024px]:min-w-[36px] min-[1024px]:min-h-[36px] rounded-full text-[var(--text-primary)] hover:bg-[var(--bg-wash)] transition-colors active:scale-[0.96]"
             aria-label="Toggle Dark and Light Theme"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -497,7 +497,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
               e.preventDefault();
               scrollToSection("#contact");
             }}
-            className="hidden min-[901px]:inline-flex px-4 py-2 text-[0.82rem]"
+            className="hidden min-[1024px]:inline-flex px-4 py-2 text-[0.82rem]"
           >
             <Send className="w-3.5 h-3.5 shrink-0 ic-send" />
             <span>Let's Talk</span>
@@ -509,7 +509,7 @@ export const LiquidNavbar: React.FC<LiquidNavbarProps> = ({
             onClick={onToggleMobileMenu}
             aria-label="Toggle Mobile Menu"
             aria-expanded={mobileMenuOpen}
-            className="min-[901px]:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-[var(--text-primary)] active:scale-[0.96]"
+            className="min-[1024px]:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full text-[var(--text-primary)] active:scale-[0.96]"
           >
             <AnimatePresence mode="wait" initial={false}>
               <m.span

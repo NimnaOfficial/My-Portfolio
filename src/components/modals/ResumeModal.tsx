@@ -1,12 +1,15 @@
 import React, { useEffect } from "react";
 import { X, Download, Copy } from "lucide-react";
+import { m, AnimatePresence } from "motion/react";
 import { usePortfolio } from "../../context/PortfolioContext";
+import { usePerformance } from "../../context/PerformanceContext";
 import { CONTACT_INFO } from "../../data/profile";
 import { LiquidButton } from "../ui/LiquidButton";
 import { GitHubIcon } from "../icons/BrandIcons";
 
 export const ResumeModal: React.FC = () => {
   const { resumeModalOpen, closeResumeModal, showToast } = usePortfolio();
+  const { reducedMotion } = usePerformance();
 
   useEffect(() => {
     if (!resumeModalOpen) return;
@@ -22,31 +25,41 @@ export const ResumeModal: React.FC = () => {
     };
   }, [resumeModalOpen, closeResumeModal]);
 
-  if (!resumeModalOpen) return null;
-
   return (
-    <div
-      id="resume-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="resume-modal-title"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeResumeModal();
-      }}
-      className="fixed inset-0 z-[2200] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md"
-    >
-      <div
-        className="relative w-full max-w-[820px] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl p-6 min-[901px]:p-10 border border-[var(--hairline-strong)]"
-        style={{ backgroundColor: "var(--bg-canvas)" }}
-      >
-        <button
-          type="button"
-          onClick={closeResumeModal}
-          aria-label="Close Resume Modal"
-          className="absolute top-5 right-5 inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-[var(--bg-wash)]"
+    <AnimatePresence>
+      {resumeModalOpen && (
+        <m.div
+          key="resume-backdrop"
+          id="resume-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="resume-modal-title"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeResumeModal();
+          }}
+          className="fixed inset-0 z-[2200] flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md overscroll-contain"
         >
-          <X className="w-5 h-5" />
-        </button>
+          <m.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99, y: -8 }}
+            transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+            className="relative w-full max-w-[820px] max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-3xl p-5 sm:p-7 min-[901px]:p-10 border border-[var(--hairline-strong)]"
+            style={{ backgroundColor: "var(--bg-canvas)" }}
+          >
+            <button
+              id="resume-close-btn"
+              type="button"
+              onClick={closeResumeModal}
+              aria-label="Close Resume Modal"
+              className="absolute top-4 right-4 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full hover:bg-[var(--bg-wash)] active:scale-[0.96]"
+            >
+              <X className="w-5 h-5" />
+            </button>
 
         <div className="mb-7 pb-6 border-b border-[var(--hairline)]">
           <div className="font-mono-code text-[11px] tracking-[0.16em] text-[var(--accent-cyan)] mb-2">
@@ -144,13 +157,15 @@ export const ResumeModal: React.FC = () => {
               navigator.clipboard?.writeText(CONTACT_INFO.email).catch(() => {});
               showToast(`COPIED // ${CONTACT_INFO.email}`);
             }}
-            className="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            className="inline-flex items-center gap-2 text-sm min-h-[44px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
           >
             <Copy className="w-4 h-4" />
             <span>Copy Email</span>
           </button>
         </div>
-      </div>
-    </div>
+          </m.div>
+        </m.div>
+      )}
+    </AnimatePresence>
   );
 };

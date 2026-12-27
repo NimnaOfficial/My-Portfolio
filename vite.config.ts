@@ -6,7 +6,7 @@ export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss()],
   build: {
-    target: "es2020",
+    target: ["es2020", "safari14", "chrome87", "firefox78", "edge88"],
     cssCodeSplit: true,
     sourcemap: false,
     rollupOptions: {

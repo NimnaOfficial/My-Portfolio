@@ -323,7 +323,7 @@ export const ProjectsSection: React.FC = () => {
       id="projects"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`projects-cinema-section relative overflow-hidden py-[clamp(96px,13vh,158px)] cv-auto ${
+      className={`projects-cinema-section relative overflow-hidden py-[clamp(96px,13vh,158px)] max-[900px]:pb-28 cv-auto ${
         !inView ? "anim-paused" : ""
       }`}
     >
@@ -396,7 +396,7 @@ export const ProjectsSection: React.FC = () => {
                       const first = f.key === "all" ? PROJECTS[0] : PROJECTS.find((p) => p.category === f.key);
                       if (first) selectProject(first.index);
                     }}
-                    className={`relative px-3 py-1.5 font-mono-code text-[0.78rem] whitespace-nowrap transition-colors min-h-[38px] ${
+                    className={`relative px-3 py-2 font-mono-code text-[0.78rem] whitespace-nowrap transition-colors min-h-[44px] ${
                       active ? "text-white font-semibold" : "text-slate-300/75 hover:text-white"
                     }`}
                   >
@@ -428,8 +428,8 @@ export const ProjectsSection: React.FC = () => {
           <LavaBar percent={progressPct} heightClass="h-[3px]" />
         </div>
 
-        {/* 2-Column Cinema Layout */}
-        <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1.16fr)_minmax(420px,540px)] gap-10 min-[901px]:gap-14 items-center">
+        {/* 2-Column Cinema Layout (Fluid across 1024px tablet landscape -> 1920px desktop) */}
+        <div className="grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1.14fr)_minmax(360px,460px)] xl:grid-cols-[minmax(0,1.16fr)_minmax(420px,540px)] gap-10 min-[901px]:gap-10 xl:gap-14 items-center">
           {/* Left: Active Architecture Story */}
           <AnimatePresence mode="wait" initial={false}>
             <m.div
@@ -565,7 +565,7 @@ export const ProjectsSection: React.FC = () => {
                   isDraggingDeck ? "cursor-grabbing" : "cursor-grab"
                 }`}
               >
-                <div className="proj-curved-track flex min-[901px]:flex-col max-[900px]:flex-row gap-4 px-2">
+                <div className="proj-curved-track flex min-[901px]:flex-col max-[900px]:flex-row gap-4 px-2 max-[900px]:pr-10">
                   {filtered.map((proj, idx) => {
                     const active = proj.index === currentProject.index;
                     return (
@@ -577,7 +577,7 @@ export const ProjectsSection: React.FC = () => {
                         type="button"
                         data-proj-index={proj.index}
                         onClick={() => selectProject(proj.index)}
-                        className={`iso-card group relative flex items-center gap-4 p-3.5 rounded-[20px] text-left max-[900px]:w-[260px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden backdrop-blur-md cursor-pointer ${
+                        className={`iso-card group relative flex items-center gap-3.5 min-[901px]:gap-4 p-3.5 rounded-[20px] text-left max-[900px]:w-[252px] max-[360px]:w-[228px] max-[900px]:shrink-0 max-[900px]:snap-center border overflow-hidden backdrop-blur-md cursor-pointer ${
                           active
                             ? "is-active bg-[#12152a]/88 border-cyan-400/75"
                             : "bg-[#0c0e1a]/68 border-white/12 hover:bg-[#151830]/80 hover:border-white/30"
